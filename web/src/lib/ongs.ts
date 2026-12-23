@@ -1,0 +1,46 @@
+import { isValidObjectId } from "mongoose";
+import { Animal, Ong } from "@/models";
+import { db } from "./db";
+
+export type Point = { lat: number; lng: number };
+
+export async function findOngs(near?: Point) {
+  await db();
+  const fields = { tradeName: 1, "address.district": 1, "address.city": 1 };
+  if (!near) {
+    const ongs = await Ong.find({ status: "approved" }, fields).sort({ tradeName: 1 }).limit(20);
+    return ongs.map((o) => ({ id: o.id as string, name: o.tradeName, ...place(o), km: null }));
+  }
+  const ongs = await Ong.aggregate([
+    {
+      $geoNear: {
+        near: { type: "Point", coordinates: [near.lng, near.lat] },
+        distanceField: "meters",
+        maxDistance: 50_000,
+        query: { status: "approved" },
+        spherical: true,
+      },
+    },
+    { $limit: 20 },
+    { $project: { ...fields, meters: 1 } },
+  ]);
+  return ongs.map((o) => ({
+    id: String(o._id),
+    name: o.tradeName as string,
+    ...place(o),
+    km: o.meters / 1000,
+  }));
+}
+
+function place(o: { address?: { district?: string | null; city?: string | null } | null }) {
+  return { district: o.address?.district ?? "", city: o.address?.city ?? "" };
+}
+
+export async function findOng(id: string) {
+  if (!isValidObjectId(id)) return null;
+  await db();
+  const ong = await Ong.findOne({ _id: id, status: "approved" });
+  if (!ong) return null;
+  const animals = await Animal.find({ ongId: id, available: true }).limit(50);
+  return { ong, animals };
+}
