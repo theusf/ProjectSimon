@@ -60,7 +60,8 @@ export function findOngs(near?: Point, q = "", where = "") {
       name: o.tradeName as string,
       logo: o.logoUrl as string | undefined,
       ...place(o),
-      km: o.meters / 1000,
+      // Sem bairro, o ponto é só o centro da cidade: a distância seria falsa.
+      km: o.address?.district ? o.meters / 1000 : null,
     }));
   });
 }

@@ -26,10 +26,10 @@ const sessionSchema = new Schema({
 
 const ongSchema = new Schema(
   {
-    ownerId: { ...ref("User"), index: true },
+    ownerId: { ...ref("User", false), index: true }, // vazio em ONG indexada, ainda sem conta
     legalName: { type: String, trim: true }, // preenchida na aprovação, a partir do CNPJ
     tradeName: text,
-    cnpj: { ...text, unique: true, match: /^\d{14}$/ },
+    cnpj: { type: String, trim: true, match: /^\d{14}$/ }, // opcional só em ONG indexada
     description: { type: String, maxlength: 500 },
     logoUrl: { type: String, maxlength: 500 }, // https, veja lib/links
     photoUrl: { type: String, maxlength: 500 }, // https, foto de capa do perfil
@@ -41,10 +41,11 @@ const ongSchema = new Schema(
     whatsapp: { type: String, match: /^\d{10,13}$/ }, // opcional: muitas ONGs não divulgam
     address: {
       // Opcionais: a busca usa `location`, e o cadastro pede só bairro, cidade e UF.
+      // Sem bairro, `location` é o centro da cidade e a distância não aparece.
       cep: String,
       street: String,
       number: String,
-      district: text,
+      district: { type: String, trim: true },
       city: text,
       state: { ...text, uppercase: true, maxlength: 2 },
     },
@@ -61,6 +62,8 @@ const ongSchema = new Schema(
   { timestamps: true },
 );
 ongSchema.index({ location: "2dsphere" });
+// Único só entre as que têm CNPJ. O nome próprio evita conflito com o antigo cnpj_1.
+ongSchema.index({ cnpj: 1 }, { name: "cnpj_optional_unique", unique: true, sparse: true });
 
 const animalSchema = new Schema(
   {
