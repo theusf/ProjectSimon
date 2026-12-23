@@ -3,19 +3,44 @@ import { withDb } from "./db";
 
 export type Point = { lat: number; lng: number };
 
-const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const accents: Record<string, string> = {
+  a: "aáàâã",
+  e: "eéê",
+  i: "ií",
+  o: "oóôõ",
+  u: "uúü",
+  c: "cç",
+};
+
+// "barao" encontra "Barão", e vice-versa.
+function contains(text: string) {
+  const plain = text.normalize("NFD").replace(/\p{M}/gu, "");
+  const escaped = plain.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(
+    escaped.replace(/[aeiouc]/gi, (letter) => `[${accents[letter.toLowerCase()]}]`),
+    "i",
+  );
+}
 
 export function findOngs(near?: Point, q = "", where = "") {
   return withDb(async ({ Ong }) => {
     const filter = {
       status: "approved" as const,
-      ...(q && { tradeName: new RegExp(escapeRegex(q), "i") }),
-      ...(where && { "address.district": new RegExp(escapeRegex(where), "i") }),
+      ...(q && { tradeName: contains(q) }),
+      ...(where && {
+        $or: [{ "address.district": contains(where) }, { "address.city": contains(where) }],
+      }),
     };
-    const fields = { tradeName: 1, "address.district": 1, "address.city": 1 };
+    const fields = { tradeName: 1, logoUrl: 1, "address.district": 1, "address.city": 1 };
     if (!near) {
       const ongs = await Ong.find(filter, fields).sort({ tradeName: 1 }).limit(20);
-      return ongs.map((o) => ({ id: o.id as string, name: o.tradeName, ...place(o), km: null }));
+      return ongs.map((o) => ({
+        id: o.id as string,
+        name: o.tradeName,
+        logo: o.logoUrl,
+        ...place(o),
+        km: null,
+      }));
     }
     const ongs = await Ong.aggregate([
       {
@@ -33,6 +58,7 @@ export function findOngs(near?: Point, q = "", where = "") {
     return ongs.map((o) => ({
       id: String(o._id),
       name: o.tradeName as string,
+      logo: o.logoUrl as string | undefined,
       ...place(o),
       km: o.meters / 1000,
     }));

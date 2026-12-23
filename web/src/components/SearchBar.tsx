@@ -1,0 +1,87 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+
+// Local vazio significa "perto de mim": a localização só é pedida ao buscar.
+export function SearchBar({ q, where }: { q: string; where: string }) {
+  const router = useRouter();
+  const [error, setError] = useState("");
+  const [typing, setTyping] = useState(false);
+  const [locating, setLocating] = useState(false);
+
+  function search(form: FormData) {
+    const q = String(form.get("q")).trim();
+    const where = String(form.get("where")).trim();
+    const go = (params: Record<string, string>) =>
+      router.push(`/?${new URLSearchParams({ ...(q && { q }), ...params })}`);
+
+    setError("");
+    if (where) return go({ where });
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        setLocating(false);
+        // ~100 m de precisão: suficiente para a busca e expõe menos a localização na URL.
+        go({ lat: coords.latitude.toFixed(3), lng: coords.longitude.toFixed(3) });
+      },
+      () => {
+        setLocating(false);
+        setError("Não conseguimos sua localização. Digite um bairro ou uma cidade.");
+        if (q) go({});
+      },
+      { timeout: 10_000 },
+    );
+  }
+
+  return (
+    <div className="mx-auto w-full max-w-3xl">
+      <form
+        className="flex flex-wrap gap-0.5 overflow-hidden rounded-3xl"
+        onSubmit={(event) => {
+          event.preventDefault();
+          search(new FormData(event.currentTarget));
+        }}
+      >
+        <input
+          name="q"
+          defaultValue={q}
+          aria-label="Nome da ONG"
+          placeholder="Encontre uma ONG"
+          className="min-w-0 flex-1 basis-56 bg-neutral-100 px-5 py-3"
+        />
+        <label className="flex min-w-0 flex-1 basis-56 items-center gap-2 bg-neutral-100 px-5 focus-within:bg-neutral-200">
+          <svg
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            className="size-5 shrink-0 text-green-800"
+            aria-hidden="true"
+          >
+            <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+          </svg>
+          <input
+            name="where"
+            defaultValue={where}
+            aria-label="Local: deixe vazio para buscar perto de você, ou digite um bairro ou cidade"
+            placeholder={typing ? "Bairro ou cidade" : "Perto de mim"}
+            onFocus={() => setTyping(true)}
+            onBlur={() => setTyping(false)}
+            className="min-w-0 flex-1 bg-transparent py-3 outline-none placeholder:text-neutral-900 focus:placeholder:text-neutral-500"
+          />
+        </label>
+        <button
+          type="submit"
+          disabled={locating}
+          className="grow bg-green-800 px-6 py-3 font-semibold text-white sm:grow-0"
+        >
+          {locating ? "Localizando…" : "Buscar"}
+        </button>
+      </form>
+      {error && (
+        <p role="alert" className="mt-2 text-center">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}

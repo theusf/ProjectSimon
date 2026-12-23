@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ActionForm } from "@/components/ActionForm";
 import { Field } from "@/components/Field";
@@ -30,6 +31,9 @@ export default async function Panel() {
       <div>
         <h1 className="font-bold text-2xl">{ong.tradeName}</h1>
         <p>{status[ong.status]}</p>
+        <Link href="/painel/perfil" className="font-semibold text-green-800 underline">
+          Editar perfil
+        </Link>
       </div>
       <section className="flex flex-col gap-3">
         <h2 className="font-semibold text-lg">Adicionar animal</h2>

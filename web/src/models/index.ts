@@ -31,7 +31,13 @@ const ongSchema = new Schema(
     tradeName: text,
     cnpj: { ...text, unique: true, match: /^\d{14}$/ },
     description: { type: String, maxlength: 500 },
-    logoUrl: String,
+    logoUrl: { type: String, maxlength: 500 }, // https, veja lib/links
+    photoUrl: { type: String, maxlength: 500 }, // https, foto de capa do perfil
+    // Detalhes opcionais do perfil público, editados no painel.
+    since: { type: Number, min: 1900, max: 2100, validate: Number.isInteger },
+    visitInfo: { type: String, maxlength: 200 },
+    website: { type: String, maxlength: 200 }, // sempre http(s), veja lib/links
+    instagram: { type: String, maxlength: 30 }, // só o nome do perfil
     whatsapp: { type: String, match: /^\d{10,13}$/ }, // opcional: muitas ONGs não divulgam
     address: {
       // Opcionais: a busca usa `location`, e o cadastro pede só bairro, cidade e UF.
