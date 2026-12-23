@@ -41,10 +41,11 @@ const ongSchema = new Schema(
     whatsapp: { type: String, match: /^\d{10,13}$/ }, // opcional: muitas ONGs não divulgam
     address: {
       // Opcionais: a busca usa `location`, e o cadastro pede só bairro, cidade e UF.
+      // Sem bairro, `location` é o centro da cidade e a distância não aparece.
       cep: String,
       street: String,
       number: String,
-      district: text,
+      district: { type: String, trim: true },
       city: text,
       state: { ...text, uppercase: true, maxlength: 2 },
     },

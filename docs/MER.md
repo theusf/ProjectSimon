@@ -40,7 +40,7 @@ erDiagram
         string visitInfo "opcional, dias e horários"
         string website "opcional"
         string instagram "opcional, nome do perfil"
-        object address "bairro, cidade, uf; cep, rua e numero opcionais"
+        object address "cidade e uf; bairro, cep, rua e numero opcionais"
         object location "GeoJSON Point [lng, lat]"
         string status "pending, approved, rejected"
         object paymentAccount "provedor, id externo, status"
@@ -98,7 +98,7 @@ erDiagram
 - O status de pagamento só muda pelo webhook do provedor, nunca pelo navegador.
 - Dados de cartão não são armazenados.
 - Só ONGs `approved` aparecem na busca.
-- Toda ONG precisa de endereço e ponto no mapa, inclusive as indexadas sem conta.
+- Toda ONG precisa de cidade e ponto no mapa. O bairro só pode faltar em ONG indexada: aí o ponto é o centro da cidade e a distância não aparece.
 - Todo apadrinhamento é uma doação à ONG. O `animalId` é figurativo: não há saldo, meta ou ranking por animal.
 - Se houver `animalId`, o animal precisa pertencer à `ongId`.
 - A tela de pagamento informa que o valor vai para a ONG, não para o animal, e qual é a taxa da plataforma.

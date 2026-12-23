@@ -63,9 +63,7 @@ export function OngDetail({ ong, animals, km }: Props) {
           <h1 className="font-bold text-2xl">{ong.tradeName}</h1>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Tag>
-            {district}, {city}
-          </Tag>
+          <Tag>{[district, city].filter(Boolean).join(", ")}</Tag>
           {km != null && <Tag>{km.toFixed(1).replace(".", ",")} km de você</Tag>}
           {ong.since && <Tag>Desde {ong.since}</Tag>}
         </div>

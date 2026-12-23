@@ -47,7 +47,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
                     <span>
                       <b>{ong.name}</b>
                       <br />
-                      {ong.district}, {ong.city}
+                      {[ong.district, ong.city].filter(Boolean).join(", ")}
                       {ong.km !== null && ` · ${ong.km.toFixed(1).replace(".", ",")} km`}
                     </span>
                   </Link>

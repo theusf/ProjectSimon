@@ -13,6 +13,7 @@ export async function createOng(_: State, form: FormData): Promise<State> {
   const email = get("email").toLowerCase();
   const password = String(form.get("password") ?? "");
   if (!get("lat") || !get("lng")) return fail("Marque a localização da ONG.");
+  if (!get("district")) return fail("Informe o bairro.");
   if (digits("cnpj").length !== 14) return fail("Confira o CNPJ.");
   if (!/^\S+@\S+\.\S+$/.test(email)) return fail("Confira o e-mail.");
   if (password.length < 8 || password.length > 200)
