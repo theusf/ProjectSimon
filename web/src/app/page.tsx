@@ -26,6 +26,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
 
   return (
     <div className="flex flex-col gap-4">
+      <h1 className="text-center font-bold text-2xl">Ajude todo mês uma ONG perto de você.</h1>
       <form className="mx-auto flex w-full max-w-3xl flex-wrap gap-0.5 overflow-hidden rounded-3xl">
         {near && <input type="hidden" name="lat" value={lat} />}
         {near && <input type="hidden" name="lng" value={lng} />}
