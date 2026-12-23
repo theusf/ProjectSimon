@@ -102,9 +102,11 @@ export function OngDetail({ ong, animals, km }: Props) {
               <External href={`https://wa.me/55${ong.whatsapp}`}>Conversar</External>
             </Info>
           )}
-          <Info label="CNPJ">
-            {ong.cnpj.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5")}
-          </Info>
+          {ong.cnpj && (
+            <Info label="CNPJ">
+              {ong.cnpj.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5")}
+            </Info>
+          )}
         </dl>
       </Box>
 

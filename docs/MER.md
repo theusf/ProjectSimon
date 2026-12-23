@@ -5,7 +5,7 @@ Escopo: cadastro de ONGs, busca de ONGs perto e apadrinhamento.
 ```mermaid
 erDiagram
     USER ||--o{ SESSION : "entra com"
-    USER ||--o| ONG : administra
+    USER |o--o| ONG : administra
     ONG ||--o{ ANIMAL : cadastra
     USER ||--o{ SPONSORSHIP : apadrinha
     ONG ||--o{ SPONSORSHIP : recebe
@@ -28,10 +28,10 @@ erDiagram
     }
     ONG {
         ObjectId _id PK
-        ObjectId ownerId FK
+        ObjectId ownerId FK "vazio em ONG indexada, sem conta"
         string legalName "opcional, preenchida na aprovação"
         string tradeName
-        string cnpj UK
+        string cnpj UK "vazio só em ONG indexada que não informa"
         string description
         string logoUrl "opcional"
         string photoUrl "opcional, capa do perfil"
@@ -88,7 +88,7 @@ erDiagram
 |---|---|
 | users | `email` único |
 | sessions | `tokenHash` único, `expiresAt` TTL |
-| ongs | `cnpj` único, `location` 2dsphere, `ownerId` |
+| ongs | `cnpj` único (só quando preenchido), `location` 2dsphere, `ownerId` |
 | animals | `ongId` + `available` |
 | sponsorships | `userId` + `status`, `ongId` |
 | payments | `providerPaymentId` único, `sponsorshipId` |
@@ -98,6 +98,7 @@ erDiagram
 - O status de pagamento só muda pelo webhook do provedor, nunca pelo navegador.
 - Dados de cartão não são armazenados.
 - Só ONGs `approved` aparecem na busca.
+- Toda ONG precisa de endereço e ponto no mapa, inclusive as indexadas sem conta.
 - Todo apadrinhamento é uma doação à ONG. O `animalId` é figurativo: não há saldo, meta ou ranking por animal.
 - Se houver `animalId`, o animal precisa pertencer à `ongId`.
 - A tela de pagamento informa que o valor vai para a ONG, não para o animal, e qual é a taxa da plataforma.
