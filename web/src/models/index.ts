@@ -30,7 +30,7 @@ const ongSchema = new Schema(
     legalName: { type: String, trim: true }, // preenchida na aprovação, a partir do CNPJ
     tradeName: text,
     cnpj: { type: String, trim: true, match: /^\d{14}$/ }, // opcional só em ONG indexada
-    description: { type: String, maxlength: 500 },
+    description: { type: String, maxlength: 1000 },
     logoUrl: { type: String, maxlength: 500 }, // https, veja lib/links
     photoUrl: { type: String, maxlength: 500 }, // https, foto de capa do perfil
     // Detalhes opcionais do perfil público, editados no painel.
