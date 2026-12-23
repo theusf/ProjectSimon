@@ -34,7 +34,7 @@ erDiagram
         string cnpj UK
         string description
         string logoUrl
-        string whatsapp
+        string whatsapp "opcional"
         object address "bairro, cidade, uf; cep, rua e numero opcionais"
         object location "GeoJSON Point [lng, lat]"
         string status "pending, approved, rejected"
