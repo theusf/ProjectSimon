@@ -16,7 +16,7 @@ export default async function Profile() {
   const fields = [
     ["logoUrl", "Link do logo", ong.logoUrl, 500],
     ["photoUrl", "Link da foto de capa", ong.photoUrl, 500],
-    ["description", "Sobre a ONG", ong.description, 500],
+    ["description", "Sobre a ONG", ong.description, 1000],
     ["since", "Ano em que começou", ong.since, 4],
     ["street", "Rua", ong.address?.street, 120],
     ["number", "Número", ong.address?.number, 20],
