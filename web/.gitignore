@@ -7,3 +7,8 @@ node_modules
 !.env.example
 next-env.d.ts
 *.tsbuildinfo
+
+# Só Bun: lockfiles de outros gerenciadores não entram
+package-lock.json
+yarn.lock
+pnpm-lock.yaml

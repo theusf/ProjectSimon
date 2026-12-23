@@ -18,3 +18,7 @@ Exemplos:
 - `🐛 fix(web): corrige redirecionamento após login`
 - `🔧 chore(web): lê credenciais do banco de DB_USER/DB_PASS`
 - `📝 docs: atualiza README`
+
+## Gerenciador de pacotes (web)
+
+Use só **Bun**: `bun install`, `bun dev`, `bun run <script>`, `bunx <pacote>`. Nunca npm/npx/yarn/pnpm, nem crie `package-lock.json`. O lockfile é `web/bun.lock`.
