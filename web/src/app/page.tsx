@@ -43,7 +43,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           placeholder="Bairro"
           className="min-w-0 flex-1 basis-56 bg-neutral-100 px-5 py-3"
         />
-        <button type="submit" className="bg-neutral-900 px-5 py-3 font-semibold text-white">
+        <button type="submit" className="bg-green-800 px-5 py-3 font-semibold text-white">
           Buscar
         </button>
       </form>
@@ -56,7 +56,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
               <Link
                 href={link(ong.id)}
                 aria-current={ong.id === result?.ong.id ? "true" : undefined}
-                className="block border-b p-4 aria-[current]:rounded-xl aria-[current]:border"
+                className="block border-b p-4 aria-[current]:rounded-xl aria-[current]:border aria-[current]:border-green-800 aria-[current]:bg-green-50"
               >
                 <b>{ong.name}</b>
                 <br />

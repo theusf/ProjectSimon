@@ -32,7 +32,7 @@ const variants = {
 };
 
 // Troque o padrão aqui para testar em todo o app.
-const DEFAULT: keyof typeof variants = "patinha";
+const DEFAULT: keyof typeof variants = "trio";
 
 // Coroa do Simon. Herda a cor do texto; tamanho via width/height ou className.
 export function CrownIcon({

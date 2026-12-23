@@ -3,6 +3,8 @@
 @import "@fontsource-variable/inter";
 
 :root {
+  --accent: #146c43;
+  --accent-foreground: #ffffff;
   --font-sans: "Inter Variable", system-ui, sans-serif;
 }
 
