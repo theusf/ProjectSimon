@@ -1,5 +1,6 @@
 import { Button, Card } from "@heroui/react";
 import { notFound } from "next/navigation";
+import { CrownIcon } from "@/components/CrownIcon";
 import { findOng } from "@/lib/ongs";
 
 export default async function OngPage({ params }: PageProps<"/ongs/[id]">) {
@@ -19,7 +20,8 @@ export default async function OngPage({ params }: PageProps<"/ongs/[id]">) {
         retém uma taxa.
       </p>
       <Button isDisabled fullWidth>
-        Apadrinhar (em breve)
+        Apadrinhar <CrownIcon />
+        (em breve)
       </Button>
       {animals.map((animal) => (
         <Card key={animal.id}>
