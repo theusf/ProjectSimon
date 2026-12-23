@@ -6,8 +6,11 @@ const cache = globalThis as unknown as { mongo?: Promise<Connection> };
 function connect() {
   const uri = process.env.MONGODB_URI;
   if (!uri) throw new Error("Defina MONGODB_URI");
+  const { DB_USER: user, DB_PASS: pass } = process.env;
   return mongoose
     .createConnection(uri, {
+      // Credenciais fora da URI: a senha não precisa ser codificada.
+      ...(user && pass ? { auth: { username: user, password: pass } } : {}),
       serverSelectionTimeoutMS: 5000,
       maxPoolSize: 5,
       autoIndex: process.env.NODE_ENV === "development",
