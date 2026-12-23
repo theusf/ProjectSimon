@@ -14,14 +14,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="pt-BR" data-theme="light" className="light">
       <body className="bg-white text-neutral-900">
         <header className="border-b">
-          <nav className="mx-auto flex max-w-6xl items-center justify-between p-4 font-semibold">
+          <nav className="mx-auto flex max-w-7xl items-center justify-between p-4 font-semibold">
             <Link href="/" className="flex items-center gap-2 text-xl">
               <CrownIcon className="text-amber-500" /> Me Apadrinha
             </Link>
             <Link href="/painel">Sou uma ONG</Link>
           </nav>
         </header>
-        <main className="mx-auto max-w-6xl p-4">{children}</main>
+        <main className="mx-auto max-w-7xl p-4">{children}</main>
       </body>
     </html>
   );

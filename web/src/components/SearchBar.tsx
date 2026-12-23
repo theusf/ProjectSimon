@@ -37,7 +37,7 @@ export function SearchBar({ q, where }: { q: string; where: string }) {
   return (
     <div className="mx-auto w-full max-w-3xl">
       <form
-        className="flex flex-wrap gap-0.5 overflow-hidden rounded-3xl"
+        className="flex flex-wrap gap-0.5 overflow-hidden rounded-2xl"
         onSubmit={(event) => {
           event.preventDefault();
           search(new FormData(event.currentTarget));

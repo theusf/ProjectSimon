@@ -1,9 +1,8 @@
-import { Button } from "@heroui/react";
 import type { ReactNode } from "react";
 import type { findOng } from "@/lib/ongs";
 import { speciesLabels } from "@/lib/species";
-import { CrownIcon } from "./CrownIcon";
 import { OngLogo } from "./OngLogo";
+import { SponsorButton } from "./SponsorButton";
 
 type Props = NonNullable<Awaited<ReturnType<typeof findOng>>> & { km?: number | null };
 
@@ -71,10 +70,7 @@ export function OngDetail({ ong, animals, km }: Props) {
           {ong.since && <Tag>Desde {ong.since}</Tag>}
         </div>
         {ong.description && <p className="whitespace-pre-line">{ong.description}</p>}
-        <Button isDisabled fullWidth>
-          Apadrinhar <CrownIcon className="text-amber-400" />
-          (em breve)
-        </Button>
+        <SponsorButton />
         <p className="text-neutral-600 text-sm">
           O apadrinhamento é uma doação para a ONG. A escolha do animal é simbólica, e a plataforma
           retém uma taxa.
