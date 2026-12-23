@@ -1,5 +1,6 @@
 import { Button, Card } from "@heroui/react";
 import type { findOng } from "@/lib/ongs";
+import { speciesLabels } from "@/lib/species";
 import { CrownIcon } from "./CrownIcon";
 
 export function OngDetail({ ong, animals }: NonNullable<Awaited<ReturnType<typeof findOng>>>) {
@@ -21,7 +22,9 @@ export function OngDetail({ ong, animals }: NonNullable<Awaited<ReturnType<typeo
       {animals.map((animal) => (
         <Card key={animal.id}>
           <Card.Header>
-            <Card.Title>{animal.name}</Card.Title>
+            <Card.Title>
+              {animal.name} · {speciesLabels[animal.species]}
+            </Card.Title>
             <Card.Description>{animal.description}</Card.Description>
           </Card.Header>
         </Card>

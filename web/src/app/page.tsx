@@ -27,6 +27,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
   return (
     <div className="flex flex-col gap-4">
       <h1 className="text-center font-bold text-2xl">Ajude todo mês uma ONG perto de você.</h1>
+      <NearMeButton />
       <form className="mx-auto flex w-full max-w-3xl flex-wrap gap-0.5 overflow-hidden rounded-3xl">
         {near && <input type="hidden" name="lat" value={lat} />}
         {near && <input type="hidden" name="lng" value={lng} />}
@@ -48,7 +49,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           Buscar
         </button>
       </form>
-      <NearMeButton />
+      {near && <p>ONGs a até 50 km de você, da mais perto para a mais longe.</p>}
       {ongs.length === 0 && <p>Nenhuma ONG encontrada.</p>}
       <div className="grid items-start gap-8 md:grid-cols-[2fr_3fr]">
         <ul className={selected ? "hidden md:block" : ""}>

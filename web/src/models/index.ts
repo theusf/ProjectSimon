@@ -18,20 +18,26 @@ const userSchema = new Schema(
   { timestamps: true },
 );
 
+const sessionSchema = new Schema({
+  tokenHash: { ...text, unique: true },
+  userId: ref("User"),
+  expiresAt: { type: Date, required: true, expires: 0 },
+});
+
 const ongSchema = new Schema(
   {
-    // Passa a ser obrigatório quando houver login.
-    ownerId: { ...ref("User", false), index: true },
-    legalName: text,
+    ownerId: { ...ref("User"), index: true },
+    legalName: { type: String, trim: true }, // preenchida na aprovação, a partir do CNPJ
     tradeName: text,
     cnpj: { ...text, unique: true, match: /^\d{14}$/ },
     description: { type: String, maxlength: 500 },
     logoUrl: String,
     whatsapp: { ...text, match: /^\d{10,13}$/ },
     address: {
-      cep: text,
-      street: text,
-      number: text,
+      // Opcionais: a busca usa `location`, e o cadastro pede só bairro, cidade e UF.
+      cep: String,
+      street: String,
+      number: String,
       district: text,
       city: text,
       state: { ...text, uppercase: true, maxlength: 2 },
@@ -106,6 +112,7 @@ export function modelsFor(connection: Connection) {
   }
   return {
     User: define("User", userSchema),
+    Session: define("Session", sessionSchema),
     Ong: define("Ong", ongSchema),
     Animal: define("Animal", animalSchema),
     Sponsorship: define("Sponsorship", sponsorshipSchema),

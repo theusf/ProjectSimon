@@ -11,7 +11,9 @@ function connect() {
     .asPromise();
 }
 
-export async function withDb<T>(run: (models: ReturnType<typeof modelsFor>) => Promise<T>) {
+export type Models = ReturnType<typeof modelsFor>;
+
+export async function withDb<T>(run: (models: Models) => Promise<T>) {
   // O Workers não permite reaproveitar um socket em outra requisição.
   if (globalThis.navigator?.userAgent === "Cloudflare-Workers") {
     const connection = await connect();

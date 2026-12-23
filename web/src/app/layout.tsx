@@ -18,7 +18,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/" className="flex items-center gap-2 text-xl">
               <CrownIcon className="text-amber-500" /> Apadrinhe.me
             </Link>
-            <Link href="/ongs/nova">Sou uma ONG</Link>
+            <Link href="/painel">Sou uma ONG</Link>
           </nav>
         </header>
         <main className="mx-auto max-w-6xl p-4">{children}</main>

@@ -4,7 +4,8 @@ Escopo: cadastro de ONGs, busca de ONGs perto e apadrinhamento.
 
 ```mermaid
 erDiagram
-    USER ||--o{ ONG : administra
+    USER ||--o{ SESSION : "entra com"
+    USER ||--o| ONG : administra
     ONG ||--o{ ANIMAL : cadastra
     USER ||--o{ SPONSORSHIP : apadrinha
     ONG ||--o{ SPONSORSHIP : recebe
@@ -19,16 +20,22 @@ erDiagram
         string role "donor, ong, admin"
         date createdAt
     }
+    SESSION {
+        ObjectId _id PK
+        string tokenHash UK
+        ObjectId userId FK
+        date expiresAt
+    }
     ONG {
         ObjectId _id PK
         ObjectId ownerId FK
-        string legalName
+        string legalName "opcional, preenchida na aprovação"
         string tradeName
         string cnpj UK
         string description
         string logoUrl
         string whatsapp
-        object address "cep, rua, numero, bairro, cidade, uf"
+        object address "bairro, cidade, uf; cep, rua e numero opcionais"
         object location "GeoJSON Point [lng, lat]"
         string status "pending, approved, rejected"
         object paymentAccount "provedor, id externo, status"
@@ -75,6 +82,7 @@ erDiagram
 | Coleção | Índice |
 |---|---|
 | users | `email` único |
+| sessions | `tokenHash` único, `expiresAt` TTL |
 | ongs | `cnpj` único, `location` 2dsphere, `ownerId` |
 | animals | `ongId` + `available` |
 | sponsorships | `userId` + `status`, `ongId` |
