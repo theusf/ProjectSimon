@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { findOng } from "@/lib/ongs";
 import { speciesLabels } from "@/lib/species";
+import { CrownIcon } from "./CrownIcon";
 import { OngLogo } from "./OngLogo";
 import { SponsorButton } from "./SponsorButton";
 
@@ -39,6 +40,25 @@ const External = ({ href, children }: { href: string; children: ReactNode }) => 
   </a>
 );
 
+// Capa padrão por baixo da foto: aparece se a ONG não tem foto ou se o link dela quebrar.
+const Cover = ({ src }: { src?: string | null }) => (
+  <div className="relative flex aspect-video w-full items-center justify-around overflow-hidden rounded-xl bg-green-800 text-white/15 md:aspect-[5/2]">
+    {["-rotate-12", "rotate-12", "-rotate-12"].map((tilt, i) => (
+      // biome-ignore lint/suspicious/noArrayIndexKey: lista fixa
+      <CrownIcon key={i} className={`size-1/4 ${tilt}`} />
+    ))}
+    {src && (
+      // biome-ignore lint/performance/noImgElement: a imagem fica no site da ONG
+      <img
+        src={src}
+        alt=""
+        referrerPolicy="no-referrer"
+        className="absolute inset-0 size-full object-cover"
+      />
+    )}
+  </div>
+);
+
 export function OngDetail({ ong, animals, km }: Props) {
   const { street, number, district, city, state } = ong.address ?? {};
   const address = [street && [street, number].filter(Boolean).join(", "), district, city, state]
@@ -49,15 +69,7 @@ export function OngDetail({ ong, animals, km }: Props) {
   return (
     <div className="flex flex-col gap-4">
       <Box>
-        {ong.photoUrl && (
-          // biome-ignore lint/performance/noImgElement: a imagem fica no site da ONG
-          <img
-            src={ong.photoUrl}
-            alt={`Foto da ONG ${ong.tradeName}`}
-            referrerPolicy="no-referrer"
-            className="aspect-video w-full md:aspect-[5/2] rounded-xl bg-neutral-100 object-cover"
-          />
-        )}
+        <Cover src={ong.photoUrl} />
         <div className="flex items-center gap-4">
           <OngLogo name={ong.tradeName} src={ong.logoUrl} />
           <h1 className="font-bold text-2xl">{ong.tradeName}</h1>
