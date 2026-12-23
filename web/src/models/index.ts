@@ -1,4 +1,4 @@
-import { type InferSchemaType, type Model, model, models, Schema } from "mongoose";
+import { type Connection, type InferSchemaType, type Model, Schema } from "mongoose";
 
 const ref = (name: string, required = true) => ({
   type: Schema.Types.ObjectId,
@@ -100,12 +100,15 @@ const paymentSchema = new Schema(
   { timestamps: true },
 );
 
-function define<S extends Schema>(name: string, schema: S) {
-  return (models[name] ?? model(name, schema)) as Model<InferSchemaType<S>>;
+export function modelsFor(connection: Connection) {
+  function define<S extends Schema>(name: string, schema: S) {
+    return (connection.models[name] ?? connection.model(name, schema)) as Model<InferSchemaType<S>>;
+  }
+  return {
+    User: define("User", userSchema),
+    Ong: define("Ong", ongSchema),
+    Animal: define("Animal", animalSchema),
+    Sponsorship: define("Sponsorship", sponsorshipSchema),
+    Payment: define("Payment", paymentSchema),
+  };
 }
-
-export const User = define("User", userSchema);
-export const Ong = define("Ong", ongSchema);
-export const Animal = define("Animal", animalSchema);
-export const Sponsorship = define("Sponsorship", sponsorshipSchema);
-export const Payment = define("Payment", paymentSchema);

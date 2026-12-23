@@ -1,7 +1,6 @@
 "use server";
 
-import { db } from "@/lib/db";
-import { Ong } from "@/models";
+import { withDb } from "@/lib/db";
 
 export type State = { ok: boolean; message: string };
 
@@ -11,24 +10,25 @@ export async function createOng(_: State, form: FormData): Promise<State> {
   if (!get("lat") || !get("lng")) return { ok: false, message: "Marque a localização da ONG." };
 
   try {
-    await db();
     // Campos escolhidos um a um: status e conta de pagamento nunca vêm do formulário.
-    await Ong.create({
-      legalName: get("legalName"),
-      tradeName: get("tradeName"),
-      cnpj: digits("cnpj"),
-      whatsapp: digits("whatsapp"),
-      description: get("description"),
-      address: {
-        cep: digits("cep"),
-        street: get("street"),
-        number: get("number"),
-        district: get("district"),
-        city: get("city"),
-        state: get("state"),
-      },
-      location: { type: "Point", coordinates: [Number(get("lng")), Number(get("lat"))] },
-    });
+    await withDb(({ Ong }) =>
+      Ong.create({
+        legalName: get("legalName"),
+        tradeName: get("tradeName"),
+        cnpj: digits("cnpj"),
+        whatsapp: digits("whatsapp"),
+        description: get("description"),
+        address: {
+          cep: digits("cep"),
+          street: get("street"),
+          number: get("number"),
+          district: get("district"),
+          city: get("city"),
+          state: get("state"),
+        },
+        location: { type: "Point", coordinates: [Number(get("lng")), Number(get("lat"))] },
+      }),
+    );
   } catch (error) {
     console.error(error);
     return { ok: false, message: "Não foi possível cadastrar. Confira CNPJ e WhatsApp." };
