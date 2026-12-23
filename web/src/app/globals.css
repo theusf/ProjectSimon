@@ -8,6 +8,11 @@
   --font-sans: "Inter Variable", system-ui, sans-serif;
 }
 
+/* Botões com o mesmo canto dos containers, em vez de pílula. */
+.button {
+  border-radius: 0.75rem;
+}
+
 body {
   font-family: var(--font-sans);
 }
