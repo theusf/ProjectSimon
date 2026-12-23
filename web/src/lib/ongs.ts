@@ -4,11 +4,18 @@ import { db } from "./db";
 
 export type Point = { lat: number; lng: number };
 
-export async function findOngs(near?: Point) {
+const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+export async function findOngs(near?: Point, q = "", where = "") {
   await db();
+  const filter = {
+    status: "approved" as const,
+    ...(q && { tradeName: new RegExp(escapeRegex(q), "i") }),
+    ...(where && { "address.district": new RegExp(escapeRegex(where), "i") }),
+  };
   const fields = { tradeName: 1, "address.district": 1, "address.city": 1 };
   if (!near) {
-    const ongs = await Ong.find({ status: "approved" }, fields).sort({ tradeName: 1 }).limit(20);
+    const ongs = await Ong.find(filter, fields).sort({ tradeName: 1 }).limit(20);
     return ongs.map((o) => ({ id: o.id as string, name: o.tradeName, ...place(o), km: null }));
   }
   const ongs = await Ong.aggregate([
@@ -17,7 +24,7 @@ export async function findOngs(near?: Point) {
         near: { type: "Point", coordinates: [near.lng, near.lat] },
         distanceField: "meters",
         maxDistance: 50_000,
-        query: { status: "approved" },
+        query: filter,
         spherical: true,
       },
     },

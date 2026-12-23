@@ -1,38 +1,82 @@
-import { Card } from "@heroui/react";
 import Link from "next/link";
 import { NearMeButton } from "@/components/NearMeButton";
-import { findOngs } from "@/lib/ongs";
+import { OngDetail } from "@/components/OngDetail";
+import { findOng, findOngs } from "@/lib/ongs";
 
 export const dynamic = "force-dynamic";
 
 export default async function Home({ searchParams }: PageProps<"/">) {
   const params = await searchParams;
-  const lat = Number(params.lat);
-  const lng = Number(params.lng);
+  const text = (name: string) => {
+    const value = params[name];
+    return typeof value === "string" ? value.slice(0, 80) : "";
+  };
+  const lat = Number(text("lat"));
+  const lng = Number(text("lng"));
   const near =
-    params.lat && params.lng && Math.abs(lat) <= 90 && Math.abs(lng) <= 180
+    text("lat") && text("lng") && Math.abs(lat) <= 90 && Math.abs(lng) <= 180
       ? { lat, lng }
       : undefined;
-  const ongs = await findOngs(near);
+  const ongs = await findOngs(near, text("q"), text("where"));
+  const selected = text("ong");
+  const result = await findOng(selected || (ongs[0]?.id ?? ""));
+  const link = (id: string) => ({
+    query: { q: text("q"), where: text("where"), lat: text("lat"), lng: text("lng"), ong: id },
+  });
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="font-bold text-2xl">{near ? "ONGs perto de você" : "ONGs"}</h1>
+      <form className="mx-auto flex w-full max-w-3xl flex-wrap gap-0.5 overflow-hidden rounded-3xl">
+        {near && <input type="hidden" name="lat" value={lat} />}
+        {near && <input type="hidden" name="lng" value={lng} />}
+        <input
+          name="q"
+          defaultValue={text("q")}
+          aria-label="Nome da ONG"
+          placeholder="Encontre uma ONG"
+          className="min-w-0 flex-1 basis-56 bg-neutral-100 px-5 py-3"
+        />
+        <input
+          name="where"
+          defaultValue={text("where")}
+          aria-label="Bairro"
+          placeholder="Bairro"
+          className="min-w-0 flex-1 basis-56 bg-neutral-100 px-5 py-3"
+        />
+        <button type="submit" className="bg-neutral-900 px-5 py-3 font-semibold text-white">
+          Buscar
+        </button>
+      </form>
       <NearMeButton />
       {ongs.length === 0 && <p>Nenhuma ONG encontrada.</p>}
-      {ongs.map((ong) => (
-        <Link key={ong.id} href={`/ongs/${ong.id}`}>
-          <Card>
-            <Card.Header>
-              <Card.Title>{ong.name}</Card.Title>
-              <Card.Description>
+      <div className="grid items-start gap-8 md:grid-cols-[2fr_3fr]">
+        <ul className={selected ? "hidden md:block" : ""}>
+          {ongs.map((ong) => (
+            <li key={ong.id}>
+              <Link
+                href={link(ong.id)}
+                aria-current={ong.id === result?.ong.id ? "true" : undefined}
+                className="block border-b p-4 aria-[current]:rounded-xl aria-[current]:border"
+              >
+                <b>{ong.name}</b>
+                <br />
                 {ong.district}, {ong.city}
                 {ong.km !== null && ` · ${ong.km.toFixed(1)} km`}
-              </Card.Description>
-            </Card.Header>
-          </Card>
-        </Link>
-      ))}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        {result && (
+          <div className={selected ? "" : "hidden md:block"}>
+            {selected && (
+              <Link href={link("")} className="mb-3 inline-block underline md:hidden">
+                Voltar
+              </Link>
+            )}
+            <OngDetail {...result} />
+          </div>
+        )}
+      </div>
     </div>
   );
 }
