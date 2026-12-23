@@ -7,7 +7,11 @@ function connect() {
   const uri = process.env.MONGODB_URI;
   if (!uri) throw new Error("Defina MONGODB_URI");
   return mongoose
-    .createConnection(uri, { serverSelectionTimeoutMS: 5000, maxPoolSize: 5, autoIndex: false })
+    .createConnection(uri, {
+      serverSelectionTimeoutMS: 5000,
+      maxPoolSize: 5,
+      autoIndex: process.env.NODE_ENV === "development",
+    })
     .asPromise();
 }
 

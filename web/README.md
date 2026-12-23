@@ -14,7 +14,8 @@ db.ongs.updateOne({ cnpj: "00000000000000" }, { $set: { status: "approved" } });
 
 ## Cloudflare (Workers)
 
-Crie os índices uma vez no Atlas (mongosh). A aplicação não os cria sozinha:
+`npm run dev` cria os índices que faltam no banco da `MONGODB_URI` quando uma página que usa o banco abre.
+Em produção a aplicação não cria índices. Se for usar outro banco lá, crie-os uma vez (mongosh):
 
 ```js
 db.ongs.createIndex({ location: "2dsphere" });
