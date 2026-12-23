@@ -18,9 +18,7 @@ export function WithAds({ children }: { children: ReactNode }) {
         <div className="min-w-0 flex-1">{children}</div>
         <AdSlot className="sticky top-4 hidden h-[600px] w-40 shrink-0 xl:grid" />
       </div>
-      <footer>
-        <AdSlot className="mt-8 grid h-24" />
-      </footer>
+      <AdSlot className="mt-8 grid h-24" />
     </>
   );
 }

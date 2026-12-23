@@ -1,11 +1,11 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 // Local vazio significa "perto de mim": a localização só é pedida ao buscar.
-export function SearchBar({ q, where }: { q: string; where: string }) {
-  const router = useRouter();
+type Props = { q: string; where: string; onSearch: (params: Record<string, string>) => void };
+
+export function SearchBar({ q, where, onSearch }: Props) {
   const [error, setError] = useState("");
   const [typing, setTyping] = useState(false);
   const [locating, setLocating] = useState(false);
@@ -13,8 +13,7 @@ export function SearchBar({ q, where }: { q: string; where: string }) {
   function search(form: FormData) {
     const q = String(form.get("q")).trim();
     const where = String(form.get("where")).trim();
-    const go = (params: Record<string, string>) =>
-      router.push(`/?${new URLSearchParams({ ...(q && { q }), ...params })}`);
+    const go = (params: Record<string, string>) => onSearch({ q, ...params });
 
     setError("");
     if (where) return go({ where });
@@ -22,7 +21,7 @@ export function SearchBar({ q, where }: { q: string; where: string }) {
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
         setLocating(false);
-        // ~100 m de precisão: suficiente para a busca e expõe menos a localização na URL.
+        // ~100 m de precisão: suficiente para a busca e expõe menos a localização se o link for compartilhado.
         go({ lat: coords.latitude.toFixed(3), lng: coords.longitude.toFixed(3) });
       },
       () => {
@@ -37,7 +36,7 @@ export function SearchBar({ q, where }: { q: string; where: string }) {
   return (
     <div className="mx-auto w-full max-w-3xl">
       <form
-        className="flex flex-wrap gap-0.5 overflow-hidden rounded-2xl"
+        className="flex flex-wrap gap-px overflow-hidden rounded-2xl border border-neutral-300 bg-neutral-300 shadow-sm"
         onSubmit={(event) => {
           event.preventDefault();
           search(new FormData(event.currentTarget));
@@ -48,9 +47,9 @@ export function SearchBar({ q, where }: { q: string; where: string }) {
           defaultValue={q}
           aria-label="Nome da ONG"
           placeholder="Encontre uma ONG"
-          className="min-w-0 flex-1 basis-56 bg-neutral-100 px-5 py-3"
+          className="min-w-0 flex-1 basis-56 bg-white px-5 py-3"
         />
-        <label className="flex min-w-0 flex-1 basis-56 items-center gap-2 bg-neutral-100 px-5 focus-within:bg-neutral-200">
+        <label className="flex min-w-0 flex-1 basis-56 items-center gap-2 bg-white px-5 focus-within:bg-neutral-100">
           <svg
             viewBox="0 0 24 24"
             fill="currentColor"

@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import type { State } from "@/components/ActionForm";
-import { hashPassword, startSession } from "@/lib/auth";
+import { hashPassword, isPasswordKey, startSession } from "@/lib/auth";
 import { withDb } from "@/lib/db";
 
 const fail = (message: string): State => ({ ok: false, message });
@@ -16,8 +16,7 @@ export async function createOng(_: State, form: FormData): Promise<State> {
   if (!get("district")) return fail("Informe o bairro.");
   if (digits("cnpj").length !== 14) return fail("Confira o CNPJ.");
   if (!/^\S+@\S+\.\S+$/.test(email)) return fail("Confira o e-mail.");
-  if (password.length < 8 || password.length > 200)
-    return fail("Use uma senha de 8 a 200 caracteres.");
+  if (!isPasswordKey(password)) return fail("Confira a senha.");
 
   let error: string | null;
   try {
@@ -39,7 +38,7 @@ export async function createOng(_: State, form: FormData): Promise<State> {
       const user = new User({
         name: get("tradeName"),
         email,
-        passwordHash: await hashPassword(password),
+        passwordHash: hashPassword(password),
         role: "ong",
       });
       ong.ownerId = user._id;

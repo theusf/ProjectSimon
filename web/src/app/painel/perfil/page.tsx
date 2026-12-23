@@ -2,13 +2,14 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ActionForm } from "@/components/ActionForm";
 import { Field } from "@/components/Field";
-import { currentOng } from "@/lib/auth";
+import { currentOng, hasSession } from "@/lib/auth";
 import { withDb } from "@/lib/db";
 import { updateProfile } from "../actions";
 
 export const dynamic = "force-dynamic";
 
 export default async function Profile() {
+  if (!(await hasSession())) redirect("/entrar");
   const ong = await withDb(currentOng);
   if (!ong) redirect("/entrar");
 

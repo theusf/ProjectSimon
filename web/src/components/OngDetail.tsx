@@ -1,16 +1,17 @@
 import type { ReactNode } from "react";
-import type { findOng } from "@/lib/ongs";
+import type { PublicOng } from "@/lib/ongs";
 import { speciesLabels } from "@/lib/species";
+import { formatKm } from "@/lib/text";
 import { CrownIcon } from "./CrownIcon";
 import { OngLogo } from "./OngLogo";
 import { SponsorButton } from "./SponsorButton";
 
-type Props = NonNullable<Awaited<ReturnType<typeof findOng>>> & { km?: number | null };
+type Props = { ong: PublicOng; km?: number | null; heading?: "h1" | "h2" };
 
 function Box({ title, children }: { title?: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-3 rounded-2xl border p-6">
-      {title && <h2 className="font-semibold text-lg">{title}</h2>}
+      {title && <h3 className="font-semibold text-lg">{title}</h3>}
       {children}
     </section>
   );
@@ -59,32 +60,26 @@ const Cover = ({ src }: { src?: string | null }) => (
   </div>
 );
 
-export function OngDetail({ ong, animals, km }: Props) {
-  const { street, number, district, city, state } = ong.address ?? {};
-  const address = [street && [street, number].filter(Boolean).join(", "), district, city, state]
-    .filter(Boolean)
-    .join(", ");
+export function OngDetail({ ong, km, heading: Heading = "h2" }: Props) {
+  const { animals, district, city } = ong;
+  const address = [ong.street, district, city, ong.state].filter(Boolean).join(", ");
   const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 
   return (
     <div className="flex flex-col gap-4">
       <Box>
-        <Cover src={ong.photoUrl} />
+        <Cover src={ong.photo} />
         <div className="flex items-center gap-4">
-          <OngLogo name={ong.tradeName} src={ong.logoUrl} />
-          <h1 className="font-bold text-2xl">{ong.tradeName}</h1>
+          <OngLogo name={ong.name} src={ong.logo} />
+          <Heading className="font-bold text-2xl">{ong.name}</Heading>
         </div>
         <div className="flex flex-wrap gap-2">
           <Tag>{[district, city].filter(Boolean).join(", ")}</Tag>
-          {km != null && <Tag>{km.toFixed(1).replace(".", ",")} km de você</Tag>}
+          {km != null && <Tag>{formatKm(km)} de você</Tag>}
           {ong.since && <Tag>Desde {ong.since}</Tag>}
         </div>
         {ong.description && <p className="whitespace-pre-line">{ong.description}</p>}
         <SponsorButton />
-        <p className="text-neutral-600 text-sm">
-          O apadrinhamento é uma doação para a ONG. A escolha do animal é simbólica, e a plataforma
-          retém uma taxa.
-        </p>
       </Box>
 
       <Box title="Sobre a ONG">

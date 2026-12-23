@@ -1,29 +1,21 @@
-import { createHash, randomBytes, type ScryptOptions, scrypt, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import type { Types } from "mongoose";
 import { cookies } from "next/headers";
 import type { Models } from "./db";
 
 const COOKIE = "sessao";
 const SESSION_MS = 30 * 24 * 60 * 60 * 1000;
-const COST = { N: 2 ** 14, r: 8, p: 5 };
-
 const sha256 = (value: string) => createHash("sha256").update(value).digest("hex");
 
-function derive(password: string, salt: Buffer, options: ScryptOptions) {
-  return new Promise<Buffer>((resolve, reject) => {
-    scrypt(password, salt, 32, options, (error, key) => (error ? reject(error) : resolve(key)));
-  });
-}
+// O navegador já fez o cálculo caro (lib/password). Aqui basta um hash rápido, que cabe no
+// limite de CPU do plano gratuito do Workers e impede usar o valor do banco para entrar.
+export const isPasswordKey = (value: string) => /^[0-9a-f]{64}$/.test(value);
+export const hashPassword = (key: string) => sha256(key);
 
-export async function hashPassword(password: string) {
-  const salt = randomBytes(16);
-  const key = await derive(password, salt, COST);
-  return `${salt.toString("base64")}:${key.toString("base64")}`;
-}
-
-export async function verifyPassword(password: string, stored: string) {
-  const [salt, key] = stored.split(":").map((part) => Buffer.from(part, "base64"));
-  return timingSafeEqual(await derive(password, salt, COST), key);
+export function verifyPassword(key: string, stored: string) {
+  const hash = Buffer.from(sha256(key));
+  const expected = Buffer.from(stored);
+  return hash.length === expected.length && timingSafeEqual(hash, expected);
 }
 
 // O banco guarda só o hash do token: um vazamento da coleção não dá acesso às contas.
@@ -46,6 +38,9 @@ export async function endSession({ Session }: Models) {
   if (token) await Session.deleteOne({ tokenHash: sha256(token) });
   jar.delete(COOKIE);
 }
+
+// Sem cookie não há o que buscar: evita abrir conexão com o banco à toa.
+export const hasSession = async () => (await cookies()).has(COOKIE);
 
 // ONG da pessoa logada, ou null. Toda ação do painel parte daqui.
 export async function currentOng({ Session, Ong }: Models) {

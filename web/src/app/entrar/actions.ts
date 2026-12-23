@@ -9,12 +9,12 @@ export async function login(_: State, form: FormData): Promise<State> {
   const email = String(form.get("email") ?? "")
     .trim()
     .toLowerCase();
-  const password = String(form.get("password") ?? "").slice(0, 200);
+  const password = String(form.get("password") ?? "");
   let ok = false;
   try {
     ok = await withDb(async (models) => {
       const user = await models.User.findOne({ email }).select("+passwordHash");
-      if (!user || !(await verifyPassword(password, user.passwordHash))) return false;
+      if (!user || !verifyPassword(password, user.passwordHash)) return false;
       await startSession(models, user._id);
       return true;
     });
