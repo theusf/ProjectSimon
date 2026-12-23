@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ActionForm } from "@/components/ActionForm";
 import { Field } from "@/components/Field";
-import { currentOng } from "@/lib/auth";
+import { currentOng, hasSession } from "@/lib/auth";
 import { withDb } from "@/lib/db";
 import { speciesLabels } from "@/lib/species";
 import { logout } from "../entrar/actions";
@@ -12,11 +12,12 @@ export const dynamic = "force-dynamic";
 
 const status = {
   pending: "Cadastro em análise. Você já pode adicionar os animais.",
-  approved: "Sua ONG está aparecendo nas buscas.",
+  approved: "Sua ONG está aprovada. Mudanças no perfil aparecem na próxima atualização do site.",
   rejected: "Cadastro não aprovado.",
 };
 
 export default async function Panel() {
+  if (!(await hasSession())) redirect("/entrar");
   const data = await withDb(async (models) => {
     const ong = await currentOng(models);
     if (!ong) return null;

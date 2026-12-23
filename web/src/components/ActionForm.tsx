@@ -2,6 +2,7 @@
 
 import { Button } from "@heroui/react";
 import { type ReactNode, startTransition, useActionState, useEffect, useRef } from "react";
+import { derivePassword } from "@/lib/password";
 
 export type State = { ok: boolean; message: string };
 
@@ -24,12 +25,19 @@ export function ActionForm({
   return (
     <form
       ref={form}
+      method="post" // se o JavaScript falhar, a senha não vai parar na URL
       className="flex flex-col gap-3"
       onSubmit={(event) => {
         // onSubmit em vez de action: mantém o que foi digitado se o envio falhar.
         event.preventDefault();
         const data = new FormData(event.currentTarget);
-        startTransition(() => run(data));
+        startTransition(async () => {
+          const password = data.get("password");
+          if (password) {
+            data.set("password", await derivePassword(String(data.get("email")), String(password)));
+          }
+          startTransition(() => run(data));
+        });
       }}
     >
       {children}

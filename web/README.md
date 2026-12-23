@@ -14,31 +14,34 @@ ONGs nascem com `status: "pending"`. Para aprovar, no mongosh:
 db.ongs.updateOne({ cnpj: "00000000000000" }, { $set: { status: "approved" } });
 ```
 
+## Como funciona
+
+As páginas públicas (início, cidade e ONG) são geradas no build com as ONGs `approved` do banco. A busca
+roda no navegador. Por isso, **aprovar ou mudar uma ONG só aparece no site depois de um novo deploy**.
+Só a área da ONG (`/entrar`, `/ongs/nova`, `/painel`) usa o banco com o site no ar.
+
+A senha passa por PBKDF2 (600 mil iterações) no navegador, e o servidor guarda só um hash do resultado.
+
 ## Cloudflare (Workers)
 
-`bun dev` cria os índices que faltam no banco da `MONGODB_URI` quando uma página que usa o banco abre.
-Em produção a aplicação não cria índices. Se for usar outro banco lá, crie-os uma vez (mongosh):
-
-```js
-db.ongs.createIndex({ location: "2dsphere" });
-db.ongs.createIndex({ cnpj: 1 }, { unique: true });
-db.users.createIndex({ email: 1 }, { unique: true });
-db.sessions.createIndex({ tokenHash: 1 }, { unique: true });
-db.sessions.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 });
-db.payments.createIndex({ providerPaymentId: 1 }, { unique: true });
-```
+1. Em `.env.local`, preencha `MONGODB_URI`, `DB_USER` e `DB_PASS`. O build lê o banco do seu computador,
+   então seu IP precisa estar liberado no Atlas.
+2. Preencha `SITE_URL` quando o site puder aparecer no Google. Vazio, ele pede para não ser indexado.
+3. Preencha `CONTACT_EMAIL` para ONGs pedirem correção ou remoção.
 
 ```bash
 bunx wrangler login
-bunx wrangler secret put MONGODB_URI
 bun run deploy
 ```
 
-O login calcula o hash da senha (scrypt), cerca de 135 ms de CPU em um teste local. O plano gratuito do
-Workers limita a 10 ms por requisição, então entrar e cadastrar podem falhar nele com o erro 1102.
+- O OpenNext não tem suporte completo a Windows. Se o build falhar, use o WSL.
+- O build copia as variáveis do `.env.local` para dentro do Worker. Elas não ficam públicas, mas use um
+  usuário do banco com permissão só no `simon`.
+- Para a área da ONG funcionar no ar, o Atlas precisa aceitar os IPs do Cloudflare, que variam.
+- O plano gratuito permite 10 ms de CPU por requisição. As páginas públicas cabem; a área da ONG abre
+  uma conexão com o banco a cada acesso e pode passar do limite (erro 1102).
 
-No Atlas, o acesso de rede precisa aceitar os IPs do Cloudflare, que variam. Use uma senha forte
-e um usuário com permissão só neste banco. Para `bun run preview`, coloque a URI em `.dev.vars`.
+`bun dev` cria os índices que faltam no banco da `MONGODB_URI` quando uma página que usa o banco abre.
 
-Ainda falta: fotos dos animais, recuperação de senha, pagamento e painel de aprovação.
+Ainda falta: recuperação de senha, limite de tentativas de login, pagamento e painel de aprovação.
 O MER está em `../docs/MER.md`.

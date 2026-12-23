@@ -16,7 +16,7 @@ erDiagram
         ObjectId _id PK
         string name
         string email UK
-        string passwordHash
+        string passwordHash "hash da chave derivada no navegador"
         string role "donor, ong, admin"
         date createdAt
     }
