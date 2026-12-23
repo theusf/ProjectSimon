@@ -25,7 +25,7 @@ export async function createOng(_: State, form: FormData): Promise<State> {
       const ong = new Ong({
         tradeName: get("tradeName"),
         cnpj: digits("cnpj"),
-        whatsapp: digits("whatsapp"),
+        whatsapp: digits("whatsapp") || undefined,
         description: get("description"),
         address: {
           district: get("district"),

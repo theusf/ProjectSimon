@@ -32,7 +32,7 @@ const ongSchema = new Schema(
     cnpj: { ...text, unique: true, match: /^\d{14}$/ },
     description: { type: String, maxlength: 500 },
     logoUrl: String,
-    whatsapp: { ...text, match: /^\d{10,13}$/ },
+    whatsapp: { type: String, match: /^\d{10,13}$/ }, // opcional: muitas ONGs não divulgam
     address: {
       // Opcionais: a busca usa `location`, e o cadastro pede só bairro, cidade e UF.
       cep: String,

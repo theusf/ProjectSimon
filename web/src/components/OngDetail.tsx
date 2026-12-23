@@ -8,9 +8,11 @@ export function OngDetail({ ong, animals }: NonNullable<Awaited<ReturnType<typeo
     <div className="flex flex-col gap-4 rounded-2xl border p-6">
       <h1 className="font-bold text-2xl">{ong.tradeName}</h1>
       <p>{ong.description}</p>
-      <a className="underline" href={`https://wa.me/55${ong.whatsapp}`}>
-        Falar no WhatsApp
-      </a>
+      {ong.whatsapp && (
+        <a className="underline" href={`https://wa.me/55${ong.whatsapp}`}>
+          Falar no WhatsApp
+        </a>
+      )}
       <p className="text-sm">
         O apadrinhamento é uma doação para a ONG. A escolha do animal é simbólica, e a plataforma
         retém uma taxa.

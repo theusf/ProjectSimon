@@ -7,10 +7,11 @@ import { ActionForm } from "@/components/ActionForm";
 import { Field } from "@/components/Field";
 import { createOng } from "./actions";
 
+const optional = ["whatsapp", "description"];
 const fields = [
   ["tradeName", "Nome da ONG"],
   ["cnpj", "CNPJ"],
-  ["whatsapp", "WhatsApp com DDD"],
+  ["whatsapp", "WhatsApp com DDD (opcional)"],
   ["description", "Sobre a ONG (opcional)"],
   ["district", "Bairro"],
   ["city", "Cidade"],
@@ -32,7 +33,7 @@ export default function NewOng() {
       </p>
       <ActionForm action={createOng} submit="Cadastrar">
         {fields.map(([name, label]) => (
-          <Field key={name} name={name} label={label} isRequired={name !== "description"} />
+          <Field key={name} name={name} label={label} isRequired={!optional.includes(name)} />
         ))}
         <input type="hidden" name="lat" value={point.lat} />
         <input type="hidden" name="lng" value={point.lng} />
