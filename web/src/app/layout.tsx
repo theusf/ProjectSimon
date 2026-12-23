@@ -4,7 +4,7 @@ import { CrownIcon } from "@/components/CrownIcon";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Apadrinhe.me",
+  title: "Me Apadrinha",
   description: "Apadrinhe animais por meio de ONGs perto de você",
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
@@ -16,7 +16,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <header className="border-b">
           <nav className="mx-auto flex max-w-6xl items-center justify-between p-4 font-semibold">
             <Link href="/" className="flex items-center gap-2 text-xl">
-              <CrownIcon className="text-amber-500" /> Apadrinhe.me
+              <CrownIcon className="text-amber-500" /> Me Apadrinha
             </Link>
             <Link href="/painel">Sou uma ONG</Link>
           </nav>
