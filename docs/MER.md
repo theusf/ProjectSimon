@@ -33,8 +33,13 @@ erDiagram
         string tradeName
         string cnpj UK
         string description
-        string logoUrl
+        string logoUrl "opcional"
+        string photoUrl "opcional, capa do perfil"
         string whatsapp "opcional"
+        int since "opcional, ano de início"
+        string visitInfo "opcional, dias e horários"
+        string website "opcional"
+        string instagram "opcional, nome do perfil"
         object address "bairro, cidade, uf; cep, rua e numero opcionais"
         object location "GeoJSON Point [lng, lat]"
         string status "pending, approved, rejected"
