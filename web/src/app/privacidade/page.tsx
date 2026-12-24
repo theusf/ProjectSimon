@@ -16,6 +16,11 @@ export default function Privacy() {
         aparelho, e nós não guardamos sua localização. Ela aparece arredondada no endereço da
         página, então quem receber esse link pode ver a sua região.
       </p>
+      <p>
+        Para mostrar seu endereço aproximado na busca, o navegador envia essa localização
+        arredondada ao serviço BigDataCloud, que também recebe seu endereço IP. Se você já deu a
+        permissão, isso acontece ao abrir a página.
+      </p>
       <h2>Contas de ONGs</h2>
       <p>
         Guardamos o e-mail e os dados que a ONG informa no cadastro. A senha não chega até nós: só
