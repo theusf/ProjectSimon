@@ -30,9 +30,9 @@ export default async function Panel() {
   return (
     <div className="mx-auto flex max-w-md flex-col gap-6">
       <div>
-        <h1 className="font-bold text-2xl">{ong.tradeName}</h1>
+        <h1 className="font-semibold text-2xl">{ong.tradeName}</h1>
         <p>{status[ong.status]}</p>
-        <Link href="/painel/perfil" className="font-semibold text-green-800 underline">
+        <Link href="/painel/perfil" className="link font-semibold text-accent">
           Editar perfil
         </Link>
       </div>
@@ -64,10 +64,10 @@ export default async function Panel() {
           {animals.map((animal) => (
             <li key={animal.id} className="flex items-center justify-between border-b py-3">
               <span>
-                <b>{animal.name}</b> · {speciesLabels[animal.species]}
+                <b className="font-semibold">{animal.name}</b> · {speciesLabels[animal.species]}
               </span>
               <form action={removeAnimal.bind(null, animal.id)}>
-                <button type="submit" aria-label={`Remover ${animal.name}`} className="underline">
+                <button type="submit" aria-label={`Remover ${animal.name}`} className="link">
                   Remover
                 </button>
               </form>
@@ -76,7 +76,7 @@ export default async function Panel() {
         </ul>
       </section>
       <form action={logout}>
-        <button type="submit" className="underline">
+        <button type="submit" className="link">
           Sair
         </button>
       </form>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { placeName } from "@/lib/place";
+import { PinIcon, SearchIcon } from "./Icons";
 
 // ~100 m de precisão: suficiente para a busca e expõe menos a localização se o link for compartilhado.
 const round = ({ coords }: GeolocationPosition) => ({
@@ -63,44 +64,41 @@ export function SearchBar({ q, where, onSearch }: Props) {
   return (
     <div className="mx-auto w-full max-w-3xl">
       <form
-        className="flex flex-wrap gap-px overflow-hidden rounded-2xl border border-neutral-300 bg-neutral-300 shadow-sm"
+        className="flex items-center rounded-3xl border bg-white pr-1.5 focus-within:border-muted sm:rounded-full"
         onSubmit={(event) => {
           event.preventDefault();
           search(new FormData(event.currentTarget));
         }}
       >
-        <input
-          name="q"
-          defaultValue={q}
-          aria-label="Nome da ONG"
-          placeholder="Encontre uma ONG"
-          className="min-w-0 flex-1 basis-56 bg-white px-5 py-3"
-        />
-        <label className="flex min-w-0 flex-1 basis-56 items-center gap-2 bg-white px-5 focus-within:bg-neutral-100">
-          <svg
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            className="size-5 shrink-0 text-green-800"
-            aria-hidden="true"
-          >
-            <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
-          </svg>
+        <div className="flex min-w-0 flex-1 flex-col divide-y sm:flex-row sm:divide-x sm:divide-y-0">
           <input
-            name="where"
-            defaultValue={where}
-            aria-label="Local: deixe vazio para buscar perto de você, ou digite um bairro ou cidade"
-            placeholder={typing ? "Bairro ou cidade" : place || "Perto de mim"}
-            onFocus={() => setTyping(true)}
-            onBlur={() => setTyping(false)}
-            className="min-w-0 flex-1 bg-transparent py-3 text-ellipsis outline-none placeholder:text-neutral-500"
+            name="q"
+            defaultValue={q}
+            aria-label="Nome da ONG"
+            placeholder="Encontre uma ONG"
+            className="min-w-0 flex-1 bg-transparent px-5 py-3 outline-none placeholder:text-muted"
           />
-        </label>
+          <label className="flex min-w-0 flex-1 items-center gap-2 px-5">
+            <PinIcon className="size-5 text-muted" />
+            <input
+              name="where"
+              defaultValue={where}
+              aria-label="Local: deixe vazio para buscar perto de você, ou digite um bairro ou cidade"
+              placeholder={typing ? "Bairro ou cidade" : place || "Perto de mim"}
+              onFocus={() => setTyping(true)}
+              onBlur={() => setTyping(false)}
+              className="min-w-0 flex-1 bg-transparent py-3 text-ellipsis outline-none placeholder:text-muted"
+            />
+          </label>
+        </div>
         <button
           type="submit"
           disabled={locating}
-          className="grow bg-green-800 px-6 py-3 font-semibold text-white sm:grow-0"
+          aria-label={locating ? "Localizando" : "Buscar"}
+          title="Buscar"
+          className="grid size-10 shrink-0 place-items-center rounded-full text-muted hover:bg-neutral-100 hover:text-foreground"
         >
-          {locating ? "Localizando…" : "Buscar"}
+          <SearchIcon className={locating ? "size-5 animate-pulse" : "size-5"} />
         </button>
       </form>
       {error && (

@@ -32,7 +32,7 @@ export default async function OngPage({ params }: PageProps<"/ongs/[slug]">) {
   const ong = await load(params);
   return (
     <>
-      <Link href={`/${slugify(ong.city)}`} className="mb-3 inline-block underline">
+      <Link href={`/${slugify(ong.city)}`} className="link mb-3">
         ONGs em {ong.city}
       </Link>
       <WithAds>

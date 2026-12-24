@@ -28,10 +28,10 @@ export default async function Profile() {
 
   return (
     <div className="mx-auto flex max-w-md flex-col gap-4">
-      <Link href="/painel" className="underline">
+      <Link href="/painel" className="link">
         Voltar
       </Link>
-      <h1 className="font-bold text-2xl">Editar perfil</h1>
+      <h1 className="font-semibold text-2xl">Editar perfil</h1>
       <p>Tudo aqui é opcional e aparece na página pública da ONG.</p>
       <ActionForm action={updateProfile} submit="Salvar">
         {fields.map(([name, label, value, maxLength]) => (
