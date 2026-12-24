@@ -4,7 +4,6 @@ import { speciesLabels } from "@/lib/species";
 import { formatKm } from "@/lib/text";
 import { CrownIcon } from "./CrownIcon";
 import { OngLogo } from "./OngLogo";
-import { SponsorButton } from "./SponsorButton";
 
 type Props = { ong: PublicOng; km?: number | null; heading?: "h1" | "h2" };
 
@@ -74,7 +73,6 @@ export function OngDetail({ ong, km, heading: Heading = "h2" }: Props) {
           {ong.since && <Tag>Desde {ong.since}</Tag>}
         </div>
         {ong.description && <p className="whitespace-pre-line">{ong.description}</p>}
-        <SponsorButton />
       </Box>
 
       <Box title="Sobre a ONG">
