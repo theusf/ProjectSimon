@@ -6,6 +6,7 @@
       "name": "simon-web",
       "dependencies": {
         "@fontsource-variable/inter": "^5.3.2",
+        "@fontsource/erica-one": "^5.3.1",
         "@heroui/react": "^3.2.9",
         "@heroui/styles": "^3.2.9",
         "@internationalized/date": "^3.12.4",
@@ -247,6 +248,8 @@
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.28.2", "", { "os": "win32", "cpu": "x64" }, "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="],
 
     "@fontsource-variable/inter": ["@fontsource-variable/inter@5.3.2", "", {}, "sha512-uCZvVMkXSHx/ZIfx4ahVFFH1iyI+Lm2utPI5X12NXXfoAjWBm50tC6N9clm5vBrAl0Fm0sa5Vrnr1qYGcEs67A=="],
+
+    "@fontsource/erica-one": ["@fontsource/erica-one@5.3.1", "", {}, "sha512-FSmo8IRfQwJUgEh42kQKLbF42ewYPb8Ik5cOhiyh0JsmYPndntaisQXQSnJ72dzq69YicfU7hmbOXvrQkJZdJQ=="],
 
     "@heroui/react": ["@heroui/react@3.2.9", "", { "dependencies": { "@heroui/styles": "3.2.9", "input-otp": "1.5.0", "tailwind-variants": "4.1.0" }, "peerDependencies": { "@internationalized/date": "^3.12.4", "react": ">=19.0.0", "react-aria": "^3.54.0", "react-aria-components": "^1.23.0", "react-dom": ">=19.0.0", "tailwindcss": ">=4.0.0" } }, "sha512-VNsZQaLj8k8hF14hjiwU6+n5VD97wYOV09Z4VohVRR8RAPGSVu6wy1Ux/vjvB08si4J44BC0olkox4FPbCw1hA=="],
 
