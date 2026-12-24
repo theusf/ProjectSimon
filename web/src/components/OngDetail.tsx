@@ -30,7 +30,12 @@ const Info = ({ label, children }: { label: string; children: ReactNode }) => (
 );
 
 const External = ({ href, children }: { href: string; children: ReactNode }) => (
-  <a href={href} target="_blank" rel="noopener nofollow" className="link font-semibold text-accent">
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener nofollow"
+    className="link font-semibold text-accent-strong"
+  >
     {children}
   </a>
 );
@@ -120,14 +125,6 @@ export function OngDetail({ ong, km, heading: Heading = "h2" }: Props) {
           </ul>
         </Box>
       )}
-
-      <Box title="Como seu apadrinhamento ajuda">
-        <ul className="flex flex-col gap-1">
-          <li>✓ Alimentação e vermífugo</li>
-          <li>✓ Vacinas e castração</li>
-          <li>✓ Tratamentos veterinários</li>
-        </ul>
-      </Box>
     </div>
   );
 }

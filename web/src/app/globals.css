@@ -3,9 +3,14 @@
 @import "@fontsource-variable/noto-sans";
 @import "@fontsource/coiny";
 
+@theme {
+  --color-accent-strong: #23783b; /* texto verde: o --accent é claro demais para ler no branco */
+}
+
 :root {
   --accent: #3fb55d;
   --accent-foreground: #22272b;
+  --accent-soft-foreground: var(--color-accent-strong);
   --foreground: #3a4045; /* títulos e texto */
   --muted: #646b72; /* texto secundário */
   --font-sans: "Noto Sans Variable", system-ui, sans-serif;

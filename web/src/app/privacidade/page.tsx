@@ -38,7 +38,7 @@ export default function Privacy() {
           <>
             {" "}
             Para corrigir ou remover um perfil, ou falar sobre seus dados, escreva para{" "}
-            <a href={`mailto:${contactEmail}`} className="link text-accent">
+            <a href={`mailto:${contactEmail}`} className="link text-accent-strong">
               {contactEmail}
             </a>
             .

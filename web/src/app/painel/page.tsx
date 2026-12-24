@@ -32,7 +32,7 @@ export default async function Panel() {
       <div>
         <h1 className="font-semibold text-2xl">{ong.tradeName}</h1>
         <p>{status[ong.status]}</p>
-        <Link href="/painel/perfil" className="link font-semibold text-accent">
+        <Link href="/painel/perfil" className="link font-semibold text-accent-strong">
           Editar perfil
         </Link>
       </div>

@@ -13,7 +13,7 @@ export default function Login() {
       </ActionForm>
       <p>
         Ainda não tem conta?{" "}
-        <Link href="/ongs/nova" className="link font-semibold text-accent">
+        <Link href="/ongs/nova" className="link font-semibold text-accent-strong">
           Cadastrar ONG
         </Link>
       </p>
