@@ -38,6 +38,7 @@ bun run deploy
 - O build copia as variáveis do `.env.local` para dentro do Worker. Elas não ficam públicas, mas use um
   usuário do banco com permissão só no `simon`.
 - Para a área da ONG funcionar no ar, o Atlas precisa aceitar os IPs do Cloudflare, que variam.
+  Até lá, o link "SOU ONG" fica fora do topo (`src/app/layout.tsx`), mas `/entrar` continua existindo.
 - O plano gratuito permite 10 ms de CPU por requisição. As páginas públicas cabem; a área da ONG abre
   uma conexão com o banco a cada acesso e pode passar do limite (erro 1102).
 

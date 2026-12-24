@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { OngIcon } from "@/components/Icons";
 import { Logo } from "@/components/Logo";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -24,10 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/">
               <Logo className="text-2xl" />
             </Link>
-            <Link href="/painel" className="-m-2 flex items-center gap-2 p-2 font-extrabold">
-              SOU ONG
-              <OngIcon className="size-6" />
-            </Link>
+            {/* "SOU ONG" (link para /painel, com OngIcon) volta quando o banco aceitar o Cloudflare. */}
           </nav>
         </header>
         <main className="mx-auto max-w-7xl p-4">{children}</main>
