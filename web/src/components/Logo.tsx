@@ -10,7 +10,7 @@ const LETTERS = [
   { char: "O", gap: -0.015 },
 ];
 
-// Tamanho pelo font-size (className). A sombra de cada letra fica em globals.css.
+// Tamanho pelo font-size (className). Cor e sombra ficam em globals.css.
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <span className={`logo ${className}`}>
