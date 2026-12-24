@@ -14,7 +14,7 @@ export default async function Profile() {
   if (!ong) redirect("/entrar");
 
   const fields = [
-    ["logoUrl", "Link do logo", ong.logoUrl, 500],
+    ["logoUrl", "Link do logo (versão para fundo branco)", ong.logoUrl, 500],
     ["photoUrl", "Link da foto de capa", ong.photoUrl, 500],
     ["description", "Sobre a ONG", ong.description, 1000],
     ["since", "Ano em que começou", ong.since, 4],
