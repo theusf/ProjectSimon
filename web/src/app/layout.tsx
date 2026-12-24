@@ -7,8 +7,9 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
-  title: { default: "Padrinho: ONGs de animais em Campinas", template: "%s | Padrinho" },
-  description: "Encontre ONGs de proteção animal em Campinas, com endereço, site e redes sociais.",
+  title: { default: "Padrinho: ONGs de animais em Campinas e região", template: "%s | Padrinho" },
+  description:
+    "Encontre ONGs de proteção animal em Campinas e região, com endereço, site e redes sociais.",
   openGraph: { siteName: "Padrinho", locale: "pt_BR", type: "website" },
   robots: siteUrl ? undefined : { index: false },
 };
