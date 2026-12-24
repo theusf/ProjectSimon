@@ -76,7 +76,7 @@ export function SearchBar({ q, where, onSearch }: Props) {
           placeholder="Encontre uma ONG"
           className="min-w-0 flex-1 basis-56 bg-white px-5 py-3"
         />
-        <label className="group flex min-w-0 flex-1 basis-56 items-center gap-2 bg-white px-5 focus-within:bg-neutral-100">
+        <label className="flex min-w-0 flex-1 basis-56 items-center gap-2 bg-white px-5 focus-within:bg-neutral-100">
           <svg
             viewBox="0 0 24 24"
             fill="currentColor"
@@ -85,14 +85,11 @@ export function SearchBar({ q, where, onSearch }: Props) {
           >
             <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
           </svg>
-          <span className="hidden shrink-0 group-has-[:placeholder-shown:not(:focus)]:inline">
-            Perto de mim
-          </span>
           <input
             name="where"
             defaultValue={where}
             aria-label="Local: deixe vazio para buscar perto de você, ou digite um bairro ou cidade"
-            placeholder={typing ? "Bairro ou cidade" : place || " "}
+            placeholder={typing ? "Bairro ou cidade" : place || "Perto de mim"}
             onFocus={() => setTyping(true)}
             onBlur={() => setTyping(false)}
             className="min-w-0 flex-1 bg-transparent py-3 text-ellipsis outline-none placeholder:text-neutral-500"
