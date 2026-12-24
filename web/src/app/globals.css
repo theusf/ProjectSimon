@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 @import "@fontsource-variable/inter";
+@import "@fontsource/erica-one";
 
 :root {
   --accent: #146c43;
@@ -11,6 +12,20 @@
 /* Botões com o mesmo canto dos containers, em vez de pílula. */
 .button {
   border-radius: 0.75rem;
+}
+
+/* Letra branco-gelo sem contorno: no fundo branco, é a sombra que desenha o nome. */
+.logo {
+  color: #f8f8f8;
+  font-family: "Erica One", var(--font-sans);
+  font-kerning: none;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow:
+    0 0.012em 0.04em rgb(30 33 36 / 0.75),
+    0 0.05em 0.16em rgb(30 33 36 / 0.6),
+    0 0.09em 0.32em rgb(30 33 36 / 0.4);
 }
 
 body {

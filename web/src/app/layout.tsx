@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { CrownIcon } from "@/components/CrownIcon";
+import { Logo } from "@/components/Logo";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
-  title: { default: "Me Apadrinha: ONGs de animais em Campinas", template: "%s | Me Apadrinha" },
+  title: { default: "Padrinho: ONGs de animais em Campinas", template: "%s | Padrinho" },
   description: "Encontre ONGs de proteção animal em Campinas, com endereço, site e redes sociais.",
-  openGraph: { siteName: "Me Apadrinha", locale: "pt_BR", type: "website" },
+  openGraph: { siteName: "Padrinho", locale: "pt_BR", type: "website" },
   robots: siteUrl ? undefined : { index: false },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
@@ -19,8 +19,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="bg-white text-neutral-900">
         <header className="border-b">
           <nav className="mx-auto flex max-w-7xl items-center justify-between p-4 font-semibold">
-            <Link href="/" className="flex items-center gap-2 text-xl">
-              <CrownIcon className="text-amber-500" /> Me Apadrinha
+            <Link href="/">
+              <Logo className="text-4xl" />
             </Link>
             <Link href="/painel">Sou uma ONG</Link>
           </nav>
