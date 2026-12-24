@@ -18,25 +18,20 @@ function Box({ title, children }: { title?: string; children: ReactNode }) {
 }
 
 const Tag = ({ children }: { children: ReactNode }) => (
-  <span className="rounded-lg bg-green-50 px-3 py-1 font-semibold text-green-900 text-sm">
+  <span className="rounded-lg bg-accent-soft px-3 py-1 font-semibold text-accent-soft-foreground text-sm">
     {children}
   </span>
 );
 
 const Info = ({ label, children }: { label: string; children: ReactNode }) => (
   <div>
-    <dt className="text-neutral-600 text-sm">{label}</dt>
+    <dt className="text-muted text-sm">{label}</dt>
     <dd className="break-words">{children}</dd>
   </div>
 );
 
 const External = ({ href, children }: { href: string; children: ReactNode }) => (
-  <a
-    href={href}
-    target="_blank"
-    rel="noopener nofollow"
-    className="font-semibold text-green-800 underline"
-  >
+  <a href={href} target="_blank" rel="noopener nofollow" className="link font-semibold text-accent">
     {children}
   </a>
 );
@@ -71,7 +66,7 @@ export function OngDetail({ ong, km, heading: Heading = "h2" }: Props) {
         <Cover src={ong.photo} />
         <div className="flex items-center gap-4">
           <OngLogo name={ong.name} src={ong.logo} />
-          <Heading className="font-bold text-2xl">{ong.name}</Heading>
+          <Heading className="font-semibold text-2xl">{ong.name}</Heading>
         </div>
         <div className="flex flex-wrap gap-2">
           <Tag>{[district, city].filter(Boolean).join(", ")}</Tag>
@@ -120,8 +115,8 @@ export function OngDetail({ ong, km, heading: Heading = "h2" }: Props) {
           <ul>
             {animals.map((animal) => (
               <li key={animal.id} className="border-t py-3 first:border-t-0">
-                <b>{animal.name}</b> · {speciesLabels[animal.species]}
-                {animal.description && <p className="text-neutral-600">{animal.description}</p>}
+                <b className="font-semibold">{animal.name}</b> · {speciesLabels[animal.species]}
+                {animal.description && <p className="text-muted">{animal.description}</p>}
               </li>
             ))}
           </ul>

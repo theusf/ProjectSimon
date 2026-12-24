@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 const AdSlot = ({ className }: { className: string }) => (
   <aside
     aria-label="Publicidade"
-    className={`place-items-center rounded-2xl border border-dashed text-neutral-600 text-sm ${className}`}
+    className={`place-items-center rounded-2xl border border-dashed text-muted text-sm ${className}`}
   >
     Espaço para anúncio
   </aside>

@@ -15,7 +15,7 @@ export default async function Home() {
       </Suspense>
       <nav aria-label="Cidades" className="mt-8 flex flex-wrap gap-4">
         {cities.map((city) => (
-          <Link key={city.slug} href={`/${city.slug}`} className="underline">
+          <Link key={city.slug} href={`/${city.slug}`} className="link">
             ONGs de animais em {city.name}
           </Link>
         ))}

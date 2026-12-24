@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function Privacy() {
   return (
     <article className="mx-auto flex max-w-2xl flex-col gap-4 [&_h2]:font-semibold [&_h2]:text-lg">
-      <h1 className="font-bold text-2xl">Privacidade</h1>
+      <h1 className="font-semibold text-2xl">Privacidade</h1>
       <h2>Sua localização</h2>
       <p>
         Ao buscar “Perto de mim”, o navegador pede sua permissão. A distância é calculada no seu
@@ -38,7 +38,7 @@ export default function Privacy() {
           <>
             {" "}
             Para corrigir ou remover um perfil, ou falar sobre seus dados, escreva para{" "}
-            <a href={`mailto:${contactEmail}`} className="underline">
+            <a href={`mailto:${contactEmail}`} className="link text-accent">
               {contactEmail}
             </a>
             .

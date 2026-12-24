@@ -4,7 +4,7 @@ import { CrownIcon } from "./CrownIcon";
 export function SponsorButton() {
   return (
     <Button variant="ghost" size="lg" fullWidth isDisabled>
-      Apadrinhar <CrownIcon /> (em breve)
+      Apadrinhar <CrownIcon variant="contorno" /> (em breve)
     </Button>
   );
 }

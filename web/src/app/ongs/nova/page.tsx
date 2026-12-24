@@ -24,10 +24,10 @@ export default function NewOng() {
 
   return (
     <div className="mx-auto flex max-w-md flex-col gap-4">
-      <h1 className="font-bold text-2xl">Cadastrar ONG</h1>
+      <h1 className="font-semibold text-2xl">Cadastrar ONG</h1>
       <p>
         Já tem conta?{" "}
-        <Link href="/entrar" className="font-semibold text-green-800 underline">
+        <Link href="/entrar" className="link font-semibold text-accent">
           Entrar
         </Link>
       </p>

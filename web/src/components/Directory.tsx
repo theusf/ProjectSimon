@@ -5,6 +5,7 @@ import type { MouseEvent } from "react";
 import type { PublicOng } from "@/lib/ongs";
 import { searchOngs } from "@/lib/search";
 import { formatKm } from "@/lib/text";
+import { NearIcon } from "./Icons";
 import { OngDetail } from "./OngDetail";
 import { OngLogo } from "./OngLogo";
 import { SearchBar } from "./SearchBar";
@@ -44,7 +45,12 @@ export function DirectoryView({ ongs, title, intro, params }: Props & { params: 
       <SearchHero title={title} intro={intro}>
         <SearchBar key={where} q={q} where={where} onSearch={navigate} />
       </SearchHero>
-      {near && !far && <p>ONGs a até 50 km de você, da mais perto para a mais longe.</p>}
+      {near && !far && (
+        <p className="flex items-center gap-1.5 text-muted text-sm">
+          <NearIcon className="size-4" />
+          ONGs a até 50 km de você, da mais perto para a mais longe.
+        </p>
+      )}
       {far && results.length > 0 && (
         <p>Ainda não temos ONGs a até 50 km de você. Veja as que já estão aqui:</p>
       )}
@@ -59,14 +65,15 @@ export function DirectoryView({ ongs, title, intro, params }: Props & { params: 
                     href={`/ongs/${ong.slug}`}
                     onClick={(event) => open(event, ong.slug)}
                     aria-current={ong.slug === current.slug ? "true" : undefined}
-                    className="flex items-center gap-3 border-b p-4 aria-[current]:rounded-xl aria-[current]:border aria-[current]:border-green-800 aria-[current]:bg-green-50"
+                    className="flex items-center gap-3 border-b p-4 aria-[current]:rounded-xl aria-[current]:border aria-[current]:border-accent aria-[current]:bg-accent-soft"
                   >
                     <OngLogo name={ong.name} src={ong.logo} />
                     <span>
-                      <b>{ong.name}</b>
-                      <br />
-                      {[ong.district, ong.city].filter(Boolean).join(", ")}
-                      {ong.km !== null && ` · ${formatKm(ong.km)}`}
+                      <b className="font-semibold">{ong.name}</b>
+                      <span className="block text-muted text-sm">
+                        {[ong.district, ong.city].filter(Boolean).join(", ")}
+                        {ong.km !== null && ` · ${formatKm(ong.km)}`}
+                      </span>
                     </span>
                   </a>
                 </li>
@@ -77,7 +84,7 @@ export function DirectoryView({ ongs, title, intro, params }: Props & { params: 
                 <button
                   type="button"
                   onClick={() => navigate({ ...params, ong: "" })}
-                  className="mb-3 underline md:hidden"
+                  className="link mb-3 md:hidden"
                 >
                   Voltar
                 </button>
