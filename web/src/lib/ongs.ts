@@ -48,5 +48,7 @@ export type PublicOng = Awaited<ReturnType<typeof listOngs>>[number];
 
 export async function listCities() {
   const cities = new Map((await listOngs()).map((ong) => [slugify(ong.city), ong.city]));
-  return [...cities].map(([slug, name]) => ({ slug, name }));
+  return [...cities]
+    .map(([slug, name]) => ({ slug, name }))
+    .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
 }

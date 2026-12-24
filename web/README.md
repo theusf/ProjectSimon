@@ -11,7 +11,7 @@ bun dev
 ONGs nascem com `status: "pending"`. Para aprovar, no mongosh:
 
 ```js
-db.ongs.updateOne({ cnpj: "00000000000000" }, { $set: { status: "approved" } });
+db.ongs.updateOne({ tradeName: "Nome da ONG" }, { $set: { status: "approved" } });
 ```
 
 ## Como funciona
