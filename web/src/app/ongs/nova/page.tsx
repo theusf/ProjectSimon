@@ -27,7 +27,7 @@ export default function NewOng() {
       <h1 className="font-semibold text-2xl">Cadastrar ONG</h1>
       <p>
         Já tem conta?{" "}
-        <Link href="/entrar" className="link font-semibold text-accent">
+        <Link href="/entrar" className="link font-semibold text-accent-strong">
           Entrar
         </Link>
       </p>
