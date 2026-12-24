@@ -14,6 +14,8 @@ ONGs nascem com `status: "pending"`. Para aprovar, no mongosh:
 db.ongs.updateOne({ tradeName: "Nome da ONG" }, { $set: { status: "approved" } });
 ```
 
+ONG sem site próprio: ponha o logo em `public/logos/` e use `logoUrl: "/logos/nome.png"`.
+
 ## Como funciona
 
 As páginas públicas (início, cidade e ONG) são geradas no build com as ONGs `approved` do banco. A busca
