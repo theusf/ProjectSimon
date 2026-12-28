@@ -58,7 +58,7 @@ const External = ({ href, children }: { href: string; children: ReactNode }) => 
 
 // Capa padrão por baixo da foto: aparece se a ONG não tem foto ou se o link dela quebrar.
 const Cover = ({ src }: { src?: string | null }) => (
-  <div className="relative flex aspect-video w-full items-center justify-around overflow-hidden rounded-xl bg-neutral-50 text-neutral-500/20 md:aspect-[5/2] fit:in-data-fit:max-h-[24dvh]">
+  <div className="relative flex aspect-video w-full items-center justify-around overflow-hidden rounded-xl bg-neutral-50 text-neutral-500/20 md:aspect-[5/2]">
     {["-rotate-12", "rotate-12", "-rotate-12"].map((tilt, i) => (
       // biome-ignore lint/suspicious/noArrayIndexKey: lista fixa
       <CrownIcon key={i} className={`size-1/4 ${tilt}`} />

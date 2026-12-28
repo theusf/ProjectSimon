@@ -1,19 +1,16 @@
-import Link from "next/link";
 import type { MouseEvent } from "react";
 import type { searchOngs } from "@/lib/search";
 import { formatKm } from "@/lib/text";
 import { OngLogo } from "./OngLogo";
 import { ShareButton } from "./ShareButton";
 
-export type City = { slug: string; name: string };
 type Props = {
   ongs: ReturnType<typeof searchOngs>;
   current: string;
-  cities?: City[];
   onOpen: (slug: string) => void;
 };
 
-export function OngList({ ongs, current, cities = [], onOpen }: Props) {
+export function OngList({ ongs, current, onOpen }: Props) {
   function open(event: MouseEvent, slug: string) {
     if (event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
@@ -21,7 +18,7 @@ export function OngList({ ongs, current, cities = [], onOpen }: Props) {
   }
 
   return (
-    <div className="min-h-0 flex-1 overscroll-contain [scrollbar-width:thin] fit:overflow-y-auto">
+    <div className="min-h-0 [scrollbar-width:thin] md:overflow-y-auto">
       <ul>
         {ongs.map((ong) => (
           <li
@@ -47,15 +44,6 @@ export function OngList({ ongs, current, cities = [], onOpen }: Props) {
           </li>
         ))}
       </ul>
-      {cities.length > 0 && (
-        <nav aria-label="Cidades" className="flex flex-col items-start gap-2 p-4 text-sm">
-          {cities.map((city) => (
-            <Link key={city.slug} href={`/${city.slug}`} className="link">
-              ONGs de animais em {city.name}
-            </Link>
-          ))}
-        </nav>
-      )}
     </div>
   );
 }
