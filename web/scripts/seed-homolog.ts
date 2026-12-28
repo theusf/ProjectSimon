@@ -1,6 +1,6 @@
-// Enche um banco local vazio para a homologação: com as ONGs do secret HOMOLOG_ONGS
-// (JSON em gzip e base64) ou, sem ele, com ONGs fictícias.
-import { gunzipSync } from "node:zlib";
+// Enche um banco local vazio para a homologação: com as ONGs do arquivo JSON
+// em HOMOLOG_ONGS ou, sem ele, com ONGs fictícias.
+import { readFileSync } from "node:fs";
 import mongoose from "mongoose";
 import { modelsFor } from "../src/models";
 
@@ -17,9 +17,9 @@ const fictitious = [
   { name: "Abrigo Modelo", city: "Americana", district: "Centro", at: [-47.3331, -22.7392] },
 ];
 
-const secret = process.env.HOMOLOG_ONGS;
-const ongs = secret
-  ? JSON.parse(gunzipSync(Buffer.from(secret, "base64")).toString())
+const file = process.env.HOMOLOG_ONGS;
+const ongs = file
+  ? JSON.parse(readFileSync(file, "utf8"))
   : fictitious.map(({ name, city, district, at }) => ({
       tradeName: name,
       description: "ONG fictícia, criada só para testar o site.",
@@ -33,7 +33,7 @@ try {
   const { Ong } = modelsFor(connection);
   if (await Ong.countDocuments()) throw new Error("O banco já tem ONGs");
   await Ong.create(ongs);
-  console.log(`${ongs.length} ONGs ${secret ? "do secret" : "fictícias"} criadas`);
+  console.log(`${ongs.length} ONGs ${file ? "do arquivo" : "fictícias"} criadas`);
 } finally {
   await connection.close();
 }

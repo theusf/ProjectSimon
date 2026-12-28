@@ -1,4 +1,4 @@
-// Entrada só da homologação: ninguém passa sem estar na lista do secret HOMOLOG_IP.
+// Entrada só da homologação: ninguém passa sem estar na lista do secret HOMOLOG_IP do Worker.
 import app from "./.open-next/worker.js";
 
 export * from "./.open-next/worker.js";
