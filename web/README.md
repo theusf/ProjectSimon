@@ -44,6 +44,15 @@ bun run deploy
 - O plano gratuito permite 10 ms de CPU por requisição. As páginas públicas cabem; a área da ONG abre
   uma conexão com o banco a cada acesso e pode passar do limite (erro 1102).
 
+## Homologação
+
+Todo merge na `main` que mexe em `web/` publica o Worker `padrinho-homolog` pela GitHub Action
+"Homologação" (`.github/workflows/homolog.yml`). Também dá para rodar pelo botão **Run workflow**.
+
+- Os secrets `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` ficam no repositório. Sem eles, a Action
+  testa o build e não publica.
+- As ONGs são fictícias (`scripts/seed-homolog.ts`). O Atlas não é usado, então a área da ONG não funciona lá.
+
 `bun dev` cria os índices que faltam no banco da `MONGODB_URI` quando uma página que usa o banco abre.
 
 Ainda falta: recuperação de senha, limite de tentativas de login, pagamento e painel de aprovação.

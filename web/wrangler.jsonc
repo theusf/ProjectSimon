@@ -7,5 +7,7 @@
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
-  }
+  },
+  // Vira o Worker "padrinho-homolog", separado do site de verdade.
+  "env": { "homolog": {} }
 }
