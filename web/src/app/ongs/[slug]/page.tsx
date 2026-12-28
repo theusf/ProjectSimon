@@ -30,13 +30,14 @@ export async function generateMetadata({ params }: PageProps<"/ongs/[slug]">): P
 
 export default async function OngPage({ params }: PageProps<"/ongs/[slug]">) {
   const ong = await load(params);
+  const peers = (await listOngs()).map(({ slug, name, since }) => ({ slug, name, since }));
   return (
     <>
       <Link href={`/${slugify(ong.city)}`} className="link mb-3">
         ONGs em {ong.city}
       </Link>
       <WithAds>
-        <OngDetail ong={ong} heading="h1" />
+        <OngDetail ong={ong} peers={peers} heading="h1" />
       </WithAds>
     </>
   );

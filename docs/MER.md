@@ -38,6 +38,7 @@ erDiagram
         string whatsapp "opcional"
         int since "opcional, ano de início"
         string visitInfo "opcional, dias e horários"
+        string[] helpWays "opcional, formas de ajudar"
         string website "opcional"
         string instagram "opcional, nome do perfil"
         object address "cidade e uf; bairro, cep, rua e numero opcionais"

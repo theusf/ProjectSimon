@@ -1,64 +1,52 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { isAllowed, locate, locateOnArrival } from "@/lib/location";
 import { placeName } from "@/lib/place";
 import { PinIcon, SearchIcon } from "./Icons";
 
-// ~100 m de precisão: suficiente para a busca e expõe menos a localização se o link for compartilhado.
-const round = ({ coords }: GeolocationPosition) => ({
-  lat: coords.latitude.toFixed(3),
-  lng: coords.longitude.toFixed(3),
-});
+type Search = (params: Record<string, string>) => void;
+// `onArrival`: recebe a localização logo ao abrir a página. Sem ela, nada é pedido antes da busca.
+type Props = { q: string; where: string; onSearch: Search; onArrival?: Search };
 
-// Local vazio significa "perto de mim": a permissão de localização só é pedida ao buscar.
-type Props = { q: string; where: string; onSearch: (params: Record<string, string>) => void };
-
-export function SearchBar({ q, where, onSearch }: Props) {
+// Local vazio significa "perto de mim".
+export function SearchBar({ q, where, onSearch, onArrival }: Props) {
   const [error, setError] = useState("");
   const [typing, setTyping] = useState(false);
   const [locating, setLocating] = useState(false);
   const [place, setPlace] = useState("");
 
-  // Quem já deu a permissão antes vê o endereço ao abrir a página, sem nenhum aviso do navegador.
+  // Só ao montar: depois disso, quem decide é a busca da pessoa.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: roda uma vez, ao abrir a página
   useEffect(() => {
-    navigator.permissions
-      ?.query({ name: "geolocation" })
-      .then(({ state }) => {
-        if (state !== "granted") return;
-        navigator.geolocation.getCurrentPosition(
-          async (position) => {
-            const { lat, lng } = round(position);
-            setPlace(await placeName(lat, lng));
-          },
-          () => {},
-          { timeout: 10_000, maximumAge: 60_000 },
-        );
-      })
-      .catch(() => {});
+    async function arrive() {
+      const near = onArrival
+        ? await locateOnArrival()
+        : (await isAllowed()) && (await locate().catch(() => null));
+      if (!near) return;
+      onArrival?.(near);
+      setPlace(await placeName(near.lat, near.lng));
+    }
+    arrive();
   }, []);
 
-  function search(form: FormData) {
+  async function search(form: FormData) {
     const q = String(form.get("q")).trim();
     const where = String(form.get("where")).trim();
-    const go = (params: Record<string, string>) => onSearch({ q, ...params });
 
     setError("");
-    if (where) return go({ where });
+    if (where) return onSearch({ q, where });
     setLocating(true);
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const near = round(position);
-        setLocating(false);
-        go(near);
-        placeName(near.lat, near.lng).then(setPlace);
-      },
-      () => {
-        setLocating(false);
-        setError("Não conseguimos sua localização. Digite um bairro ou uma cidade.");
-        if (q) go({});
-      },
-      { timeout: 10_000, maximumAge: 60_000 },
-    );
+    try {
+      const near = await locate();
+      onSearch({ q, ...near });
+      placeName(near.lat, near.lng).then(setPlace);
+    } catch {
+      setError("Não conseguimos sua localização. Digite um bairro ou uma cidade.");
+      if (q) onSearch({ q });
+    } finally {
+      setLocating(false);
+    }
   }
 
   return (

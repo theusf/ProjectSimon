@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { withDb } from "./db";
+import type { HelpWay } from "./help";
 import { slugify } from "./text";
 
 // Só o que pode aparecer no site: nada de dono, status ou conta de pagamento.
@@ -21,6 +22,7 @@ export const listOngs = cache(() =>
         description: o.description ?? null,
         since: o.since ?? null,
         visitInfo: o.visitInfo ?? null,
+        helpWays: [...(o.helpWays ?? [])] as HelpWay[],
         website: o.website ?? null,
         instagram: o.instagram ?? null,
         whatsapp: o.whatsapp ?? null,
