@@ -1,0 +1,51 @@
+name: Homologação
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/homolog.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: homolog
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    services:
+      mongo:
+        image: mongo:8
+        ports: ["27017:27017"]
+    env:
+      # Banco descartável, só com ONGs fictícias: o Atlas não é usado aqui.
+      MONGODB_URI: mongodb://127.0.0.1:27017/simon
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: web/package.json
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run typecheck
+      - run: bun scripts/seed-homolog.ts
+      # As ONGs reais ainda não autorizaram: os logos delas não vão para o ar.
+      - run: rm -rf public/logos
+      - run: bunx opennextjs-cloudflare build --env homolog
+      - name: Publica no Cloudflare
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        run: bunx opennextjs-cloudflare deploy --env homolog
+      - name: Avisa que faltam as chaves
+        if: env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == ''
+        run: echo "::warning::Nada foi publicado. Cadastre CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID nos secrets do repositório."
