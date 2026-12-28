@@ -39,19 +39,20 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run lint
       - run: bun run typecheck
+      # As ONGs ficam no KV "padrinho-homolog" do Cloudflare, fora do repositório.
+      - name: Baixa as ONGs
+        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
+        run: |
+          bunx wrangler kv key get ongs --remote --text --namespace-id 8c424f524a334f49b10c741ad7623375 > "$RUNNER_TEMP/ongs.json"
+          echo "HOMOLOG_ONGS=$RUNNER_TEMP/ongs.json" >> "$GITHUB_ENV"
       - run: bun scripts/seed-homolog.ts
-        env:
-          HOMOLOG_ONGS: ${{ secrets.HOMOLOG_ONGS }}
       # O log é público: a lista de páginas, com o nome das ONGs, fica fora dele.
       - run: bunx opennextjs-cloudflare build --env homolog | grep -v "/ongs/"
         shell: bash
       - name: Publica no Cloudflare
         if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
-        env:
-          HOMOLOG_IP: ${{ secrets.HOMOLOG_IP }}
-        run: |
-          jq -n '{HOMOLOG_IP: env.HOMOLOG_IP}' > "$RUNNER_TEMP/secrets.json"
-          bunx opennextjs-cloudflare deploy --env homolog --secrets-file "$RUNNER_TEMP/secrets.json"
+        run: bunx opennextjs-cloudflare deploy --env homolog | grep -v "workers.dev"
+        shell: bash
       - name: Avisa que faltam as chaves
         if: env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == ''
         run: echo "::warning::Nada foi publicado. Cadastre CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID nos secrets do repositório."
