@@ -9,5 +9,16 @@
     "binding": "ASSETS"
   },
   // Vira o Worker "padrinho-homolog", separado do site de verdade.
-  "env": { "homolog": {} }
+  // O bloqueio por IP roda antes de tudo, inclusive das imagens e do cache.
+  "env": {
+    "homolog": {
+      "main": "homolog-worker.js",
+      "assets": {
+        "directory": ".open-next/assets",
+        "binding": "ASSETS",
+        "run_worker_first": true,
+        "html_handling": "none"
+      }
+    }
+  }
 }
