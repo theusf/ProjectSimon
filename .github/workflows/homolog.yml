@@ -25,7 +25,7 @@ jobs:
         image: mongo:8
         ports: ["27017:27017"]
     env:
-      # Banco descartável, só com ONGs fictícias: o Atlas não é usado aqui.
+      # Banco descartável: o Atlas não é usado aqui.
       MONGODB_URI: mongodb://127.0.0.1:27017/simon
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -40,12 +40,18 @@ jobs:
       - run: bun run lint
       - run: bun run typecheck
       - run: bun scripts/seed-homolog.ts
-      # As ONGs reais ainda não autorizaram: os logos delas não vão para o ar.
-      - run: rm -rf public/logos
-      - run: bunx opennextjs-cloudflare build --env homolog
+        env:
+          HOMOLOG_ONGS: ${{ secrets.HOMOLOG_ONGS }}
+      # O log é público: a lista de páginas, com o nome das ONGs, fica fora dele.
+      - run: bunx opennextjs-cloudflare build --env homolog | grep -v "/ongs/"
+        shell: bash
       - name: Publica no Cloudflare
         if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
-        run: bunx opennextjs-cloudflare deploy --env homolog
+        env:
+          HOMOLOG_IP: ${{ secrets.HOMOLOG_IP }}
+        run: |
+          jq -n '{HOMOLOG_IP: env.HOMOLOG_IP}' > "$RUNNER_TEMP/secrets.json"
+          bunx opennextjs-cloudflare deploy --env homolog --secrets-file "$RUNNER_TEMP/secrets.json"
       - name: Avisa que faltam as chaves
         if: env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == ''
         run: echo "::warning::Nada foi publicado. Cadastre CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID nos secrets do repositório."
