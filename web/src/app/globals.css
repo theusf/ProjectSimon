@@ -3,9 +3,6 @@
 @import "@fontsource-variable/noto-sans";
 @import "@fontsource/coiny";
 
-/* Tela alta o bastante para a busca caber sem rolar a página. */
-@custom-variant fit (@media (min-height: 35rem));
-
 @theme {
   --color-accent-strong: #23783b; /* texto verde: o --accent é claro demais para ler no branco */
 }
@@ -36,29 +33,4 @@
 
 body {
   font-family: var(--font-sans);
-}
-
-/* Página da busca: ocupa a tela, e só a lista e os detalhes rolam. */
-@media (min-height: 35rem) {
-  body:has([data-fit]) {
-    display: flex;
-    flex-direction: column;
-    height: 100dvh;
-  }
-
-  body:has([data-fit]) > main {
-    flex: 1;
-    width: 100%;
-    min-height: 0;
-    padding-block: 0.75rem;
-  }
-
-  body:has([data-fit]) > footer {
-    width: 100%;
-    padding-block: 0 0.5rem;
-  }
-
-  [data-fit] {
-    height: 100%;
-  }
 }
