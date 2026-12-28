@@ -11,7 +11,19 @@ const AdSlot = ({ className }: { className: string }) => (
 );
 
 // Só para páginas públicas com conteúdo: o Google não permite anúncios em telas vazias ou de login.
-export function WithAds({ children }: { children: ReactNode }) {
+// `fit`: ocupa a altura que sobra na tela, em vez de crescer com o conteúdo.
+export function WithAds({ children, fit = false }: { children: ReactNode; fit?: boolean }) {
+  if (fit) {
+    return (
+      <>
+        <div className="flex min-h-0 flex-1 gap-8">
+          <div className="min-w-0 flex-1">{children}</div>
+          <AdSlot className="hidden w-40 shrink-0 xl:grid" />
+        </div>
+        <AdSlot className="grid h-14 shrink-0" />
+      </>
+    );
+  }
   return (
     <>
       <div className="flex items-start gap-8">

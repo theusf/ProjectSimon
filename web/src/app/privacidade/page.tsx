@@ -12,9 +12,10 @@ export default function Privacy() {
       <h1 className="font-semibold text-2xl">Privacidade</h1>
       <h2>Sua localização</h2>
       <p>
-        Ao buscar “Perto de mim”, o navegador pede sua permissão. A distância é calculada no seu
-        aparelho, e nós não guardamos sua localização. Ela aparece arredondada no endereço da
-        página, então quem receber esse link pode ver a sua região.
+        Na primeira visita e ao buscar “Perto de mim”, o navegador pede sua permissão. A distância é
+        calculada no seu aparelho, e nós não guardamos sua localização. Ela aparece arredondada no
+        endereço da página, então quem receber esse endereço copiado do navegador pode ver a sua
+        região. Os botões de compartilhar tiram a localização do link.
       </p>
       <p>
         Para mostrar seu endereço aproximado na busca, o navegador envia essa localização

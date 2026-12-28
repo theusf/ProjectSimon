@@ -1,11 +1,18 @@
-import type { ReactNode } from "react";
+import type { ComponentType, ReactNode } from "react";
+import { compareDistance, compareSince, type Peer } from "@/lib/compare";
 import type { PublicOng } from "@/lib/ongs";
 import { speciesLabels } from "@/lib/species";
 import { formatKm } from "@/lib/text";
 import { CrownIcon } from "./CrownIcon";
+import { Description } from "./Description";
+import { HelpWays } from "./HelpWays";
+import { ChatIcon, ClockIcon, DocumentIcon, GlobeIcon, InstagramIcon, PinIcon } from "./Icons";
 import { OngLogo } from "./OngLogo";
+import { Overview } from "./Overview";
+import { ShareButton } from "./ShareButton";
 
-type Props = { ong: PublicOng; km?: number | null; heading?: "h1" | "h2" };
+// `peers`: as ONGs com que esta é comparada nos gráficos.
+type Props = { ong: PublicOng; peers: Peer[]; km?: number | null; heading?: "h1" | "h2" };
 
 function Box({ title, children }: { title?: string; children: ReactNode }) {
   return (
@@ -22,10 +29,19 @@ const Tag = ({ children }: { children: ReactNode }) => (
   </span>
 );
 
-const Info = ({ label, children }: { label: string; children: ReactNode }) => (
-  <div>
-    <dt className="text-muted text-sm">{label}</dt>
-    <dd className="break-words">{children}</dd>
+type InfoProps = {
+  icon: ComponentType<{ className?: string }>;
+  label: string;
+  children: ReactNode;
+};
+
+const Info = ({ icon: Icon, label, children }: InfoProps) => (
+  <div className="flex gap-3">
+    <Icon className="mt-0.5 size-5 text-accent-strong" />
+    <div className="min-w-0">
+      <dt className="text-muted text-sm">{label}</dt>
+      <dd className="break-words">{children}</dd>
+    </div>
   </div>
 );
 
@@ -42,7 +58,7 @@ const External = ({ href, children }: { href: string; children: ReactNode }) => 
 
 // Capa padrão por baixo da foto: aparece se a ONG não tem foto ou se o link dela quebrar.
 const Cover = ({ src }: { src?: string | null }) => (
-  <div className="relative flex aspect-video w-full items-center justify-around overflow-hidden rounded-xl bg-neutral-50 text-neutral-500/20 md:aspect-[5/2]">
+  <div className="relative flex aspect-video w-full items-center justify-around overflow-hidden rounded-xl bg-neutral-50 text-neutral-500/20 md:aspect-[5/2] fit:in-data-fit:max-h-[24dvh]">
     {["-rotate-12", "rotate-12", "-rotate-12"].map((tilt, i) => (
       // biome-ignore lint/suspicious/noArrayIndexKey: lista fixa
       <CrownIcon key={i} className={`size-1/4 ${tilt}`} />
@@ -59,8 +75,10 @@ const Cover = ({ src }: { src?: string | null }) => (
   </div>
 );
 
-export function OngDetail({ ong, km, heading: Heading = "h2" }: Props) {
-  const { animals, district, city } = ong;
+export function OngDetail({ ong, peers, km, heading: Heading = "h2" }: Props) {
+  const { animals, district, city, helpWays } = ong;
+  const distance = compareDistance(peers, ong.slug);
+  const since = compareSince(peers, ong.slug);
   const address = [ong.street, district, city, ong.state].filter(Boolean).join(", ");
   const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 
@@ -71,42 +89,59 @@ export function OngDetail({ ong, km, heading: Heading = "h2" }: Props) {
         <div className="flex items-center gap-4">
           <OngLogo name={ong.name} src={ong.logo} />
           <Heading className="font-semibold text-2xl">{ong.name}</Heading>
+          <ShareButton title={ong.name} path={`/ongs/${ong.slug}`} className="ml-auto" />
         </div>
         <div className="flex flex-wrap gap-2">
           <Tag>{[district, city].filter(Boolean).join(", ")}</Tag>
           {km != null && <Tag>{formatKm(km)} de você</Tag>}
           {ong.since && <Tag>Desde {ong.since}</Tag>}
         </div>
-        {ong.description && <p className="whitespace-pre-line">{ong.description}</p>}
+        {ong.description && <Description text={ong.description} />}
       </Box>
 
+      {helpWays.length > 0 && (
+        <Box title="Como ajudar">
+          <HelpWays ways={helpWays} />
+        </Box>
+      )}
+
+      {(distance || since) && (
+        <Box title="Visão geral">
+          <Overview slug={ong.slug} distance={distance} since={since} />
+        </Box>
+      )}
+
       <Box title="Sobre a ONG">
-        <dl className="grid gap-4 sm:grid-cols-2">
-          <Info label="Endereço">
+        <dl className="flex flex-col gap-4">
+          <Info icon={PinIcon} label="Endereço">
             {address}
             <br />
             <External href={map}>Ver no mapa</External>
           </Info>
-          {ong.visitInfo && <Info label="Quando visitar">{ong.visitInfo}</Info>}
+          {ong.visitInfo && (
+            <Info icon={ClockIcon} label="Quando visitar">
+              {ong.visitInfo}
+            </Info>
+          )}
           {ong.website && (
-            <Info label="Site">
+            <Info icon={GlobeIcon} label="Site">
               <External href={ong.website}>{new URL(ong.website).hostname}</External>
             </Info>
           )}
           {ong.instagram && (
-            <Info label="Instagram">
+            <Info icon={InstagramIcon} label="Instagram">
               <External href={`https://www.instagram.com/${ong.instagram}/`}>
                 @{ong.instagram}
               </External>
             </Info>
           )}
           {ong.whatsapp && (
-            <Info label="WhatsApp">
+            <Info icon={ChatIcon} label="WhatsApp">
               <External href={`https://wa.me/55${ong.whatsapp}`}>Conversar</External>
             </Info>
           )}
           {ong.cnpj && (
-            <Info label="CNPJ">
+            <Info icon={DocumentIcon} label="CNPJ">
               {ong.cnpj.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5")}
             </Info>
           )}

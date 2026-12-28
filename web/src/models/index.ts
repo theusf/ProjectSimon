@@ -1,4 +1,5 @@
 import { type Connection, type InferSchemaType, type Model, Schema } from "mongoose";
+import { helpWays } from "@/lib/help";
 
 const ref = (name: string, required = true) => ({
   type: Schema.Types.ObjectId,
@@ -36,6 +37,7 @@ const ongSchema = new Schema(
     // Detalhes opcionais do perfil público, editados no painel.
     since: { type: Number, min: 1900, max: 2100, validate: Number.isInteger },
     visitInfo: { type: String, maxlength: 200 },
+    helpWays: [{ type: String, enum: helpWays }], // formas de ajudar, veja lib/help
     website: { type: String, maxlength: 200 }, // sempre http(s), veja lib/links
     instagram: { type: String, maxlength: 30 }, // só o nome do perfil
     whatsapp: { type: String, match: /^\d{10,13}$/ }, // opcional: muitas ONGs não divulgam
