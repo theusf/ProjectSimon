@@ -1,4 +1,5 @@
 // Entrada só da homologação: ninguém passa sem estar na lista do secret HOMOLOG_IP do Worker.
+// Com * na lista, abre para qualquer pessoa.
 import app from "./.open-next/worker.js";
 
 export * from "./.open-next/worker.js";
@@ -20,7 +21,8 @@ export default {
   fetch(request, env, ctx) {
     const ip = request.headers.get("cf-connecting-ip") ?? "";
     const allowed = (env.HOMOLOG_IP ?? "").split(/[\s,]+/).filter(Boolean);
-    if (ip && allowed.some((item) => network(item) === network(ip))) {
+    const open = allowed.includes("*");
+    if (open || (ip && allowed.some((item) => network(item) === network(ip)))) {
       return app.fetch(request, env, ctx);
     }
     return new Response(`Homologação fechada.\nSeu IP é ${ip}\n`, {
