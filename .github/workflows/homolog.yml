@@ -51,7 +51,7 @@ jobs:
         shell: bash
       - name: Publica no Cloudflare
         if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
-        run: bunx opennextjs-cloudflare deploy --env homolog | grep -v "workers.dev"
+        run: bunx opennextjs-cloudflare deploy --env homolog | grep -vE "workers\.dev|/ongs/|/logos/"
         shell: bash
       - name: Avisa que faltam as chaves
         if: env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == ''
