@@ -44,6 +44,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/">
               <Logo className="text-3xl" />
             </Link>
+            <Link
+              href="/apoie"
+              className="link font-extrabold text-accent-foreground text-sm uppercase"
+            >
+              Apoie o projeto
+            </Link>
             {/* "SOU ONG" (link para /painel, com OngIcon) volta quando o banco aceitar o Cloudflare. */}
           </nav>
         </header>
