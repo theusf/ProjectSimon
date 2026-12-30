@@ -24,7 +24,7 @@ export default function Terms() {
           Apoie o projeto
         </Link>{" "}
         paga os custos do Padrinho, como o domínio e o registro da marca, e não é repassado a ONGs.
-        É voluntário e não dá nada em troca.
+        O apoio é voluntário.
       </p>
       <h2>Informações das ONGs</h2>
       <p>

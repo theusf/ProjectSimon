@@ -33,9 +33,7 @@ export default function Support() {
         <p className="break-all">{pixKey}</p>
         <CopyButton text={pixKey} label="Copiar chave Pix" />
       </div>
-      <p className="text-muted text-sm">
-        A contribuição é voluntária e não dá nada em troca. O site continua gratuito para todos.
-      </p>
+      <p className="text-muted text-sm">Seu apoio é voluntário.</p>
     </TextPage>
   );
 }
