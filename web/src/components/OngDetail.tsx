@@ -17,16 +17,14 @@ type Props = { ong: PublicOng; peers: Peer[]; km?: number | null; heading?: "h1"
 function Box({ title, children }: { title?: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-3 rounded-2xl border p-6">
-      {title && <h3 className="font-semibold text-lg">{title}</h3>}
+      {title && <h3 className="typography--h5">{title}</h3>}
       {children}
     </section>
   );
 }
 
 const Tag = ({ children }: { children: ReactNode }) => (
-  <span className="rounded-lg bg-accent-soft px-3 py-1 font-semibold text-accent-soft-foreground text-sm">
-    {children}
-  </span>
+  <span className="chip chip--lg chip--accent chip--soft">{children}</span>
 );
 
 type InfoProps = {
@@ -46,12 +44,7 @@ const Info = ({ icon: Icon, label, children }: InfoProps) => (
 );
 
 const External = ({ href, children }: { href: string; children: ReactNode }) => (
-  <a
-    href={href}
-    target="_blank"
-    rel="noopener nofollow"
-    className="link font-semibold text-accent-strong"
-  >
+  <a href={href} target="_blank" rel="noopener nofollow" className="link link--accent">
     {children}
   </a>
 );
@@ -88,7 +81,7 @@ export function OngDetail({ ong, peers, km, heading: Heading = "h2" }: Props) {
         <Cover src={ong.photo} />
         <div className="flex items-center gap-4">
           <OngLogo name={ong.name} src={ong.logo} />
-          <Heading className="font-semibold text-2xl">{ong.name}</Heading>
+          <Heading className="typography--h3">{ong.name}</Heading>
           <ShareButton title={ong.name} path={`/ongs/${ong.slug}`} className="ml-auto" />
         </div>
         <div className="flex flex-wrap gap-2">

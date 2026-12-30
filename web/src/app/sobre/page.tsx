@@ -33,7 +33,7 @@ export default function About() {
         Técnico de Campinas. Hoje é um projeto independente, que começa por Campinas e região.
       </p>
       <p>
-        <Link href="/" className="link font-semibold text-accent-strong">
+        <Link href="/" className="link link--accent">
           Buscar ONGs
         </Link>
       </p>

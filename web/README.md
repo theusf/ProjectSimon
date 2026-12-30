@@ -24,6 +24,17 @@ Só a área da ONG (`/entrar`, `/ongs/nova`, `/painel`) usa o banco com o site n
 
 A senha passa por PBKDF2 (600 mil iterações) no navegador, e o servidor guarda só um hash do resultado.
 
+## HeroUI
+
+Os componentes e estilos vêm do [HeroUI v3](https://heroui.com/en/docs/react/getting-started/design-principles).
+Antes de criar um componente ou repetir classes, veja se ele já tem um pronto.
+
+- Cores, bordas e cantos: variáveis no `:root` de `src/app/globals.css`, como `--accent` e `--field-border`.
+- Ajuste que vale para o site todo: classe BEM do HeroUI em `@layer components`, no mesmo arquivo. Assim, uma
+  classe do Tailwind no componente ainda ganha dela.
+- O que não tem interação (links, títulos, etiquetas) usa só as classes, como `link link--accent`,
+  `typography--h3` e `chip chip--lg`: o visual é o mesmo, sem JavaScript a mais. Botões e campos usam o componente.
+
 ## Cloudflare (Workers)
 
 1. Em `.env.local`, preencha `MONGODB_URI`, `DB_USER` e `DB_PASS`. O build lê o banco do seu computador,

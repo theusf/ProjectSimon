@@ -16,12 +16,29 @@
   --accent-soft-foreground: var(--color-accent-strong);
   --foreground: #3a4045; /* títulos e texto */
   --muted: #646b72; /* texto secundário */
+  --field-border: var(--color-neutral-400);
+  --field-border-hover: var(--field-border);
+  --field-border-focus: var(--field-border);
+  --field-border-width: 1px;
   --font-sans: "Noto Sans Variable", system-ui, sans-serif;
 }
 
-/* Botões com o mesmo canto dos containers, em vez de pílula. */
-.button {
-  border-radius: 0.75rem;
+/* Ajustes nos componentes do HeroUI, pelas classes BEM dele. */
+@layer components {
+  /* O mesmo canto dos containers, em vez de pílula. */
+  .button {
+    @apply rounded-xl;
+  }
+  .chip--lg {
+    @apply rounded-lg font-semibold;
+  }
+  .link--accent {
+    @apply font-semibold text-accent-strong;
+  }
+  .typography--h3,
+  .typography--h5 {
+    @apply tracking-normal;
+  }
 }
 
 /* O espaço entre palavras da Fairly OddFont é largo demais. */
