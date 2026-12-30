@@ -36,6 +36,7 @@
     @apply font-semibold text-accent-strong;
   }
   .typography--h3,
+  .typography--h4,
   .typography--h5 {
     @apply tracking-normal;
   }

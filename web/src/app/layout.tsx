@@ -6,7 +6,7 @@ import { Logo } from "@/components/Logo";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-// Fairly OddFont, de Aryel Filipe: logo, título da busca e links das cidades.
+// Fairly OddFont, de Aryel Filipe: logo e links das cidades.
 const fairly = localFont({ src: "../fonts/fairlyoddfont.woff2", variable: "--font-fairly" });
 
 export const metadata: Metadata = {
