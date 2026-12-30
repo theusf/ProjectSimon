@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CopyButton } from "@/components/CopyButton";
-import { CatCrown } from "@/components/Logo";
 import { QrCode } from "@/components/QrCode";
 import { TextPage } from "@/components/TextPage";
 import { pixCode, pixKey } from "@/lib/pix";
@@ -17,17 +16,14 @@ export default function Support() {
   return (
     <TextPage title="Apoie o projeto">
       {/* Foto livre do Unsplash: photo-1450778869180-41d0601e046e. */}
-      <div className="relative">
-        {/* biome-ignore lint/performance/noImgElement: já está no tamanho certo */}
-        <img
-          src="/apoie.webp"
-          alt="Um gato faz carinho em um cachorrinho deitado na grama"
-          width={1344}
-          height={740}
-          className="h-auto w-full rounded-xl"
-        />
-        <CatCrown className="absolute bottom-4 left-4 text-4xl sm:bottom-6 sm:left-6 sm:text-6xl" />
-      </div>
+      {/* biome-ignore lint/performance/noImgElement: já está no tamanho certo */}
+      <img
+        src="/apoie.webp"
+        alt="Um gato faz carinho em um cachorrinho deitado na grama"
+        width={1344}
+        height={740}
+        className="h-auto w-full rounded-xl"
+      />
       <p>
         O Padrinho é gratuito e independente. Se ele ajudou você, dá para contribuir com qualquer
         valor para pagar o domínio e o registro da marca no INPI.
