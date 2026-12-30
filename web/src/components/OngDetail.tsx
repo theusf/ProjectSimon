@@ -1,5 +1,6 @@
 import type { ComponentType, ReactNode } from "react";
 import { compareDistance, compareSince, type Peer } from "@/lib/compare";
+import { contactUrl, instagramUrl, whatsappUrl } from "@/lib/links";
 import type { PublicOng } from "@/lib/ongs";
 import { speciesLabels } from "@/lib/species";
 import { formatKm } from "@/lib/text";
@@ -102,7 +103,7 @@ export function OngDetail({ ong, peers, km, heading: Heading = "h2" }: Props) {
 
       {helpWays.length > 0 && (
         <Box heading={section} title="Como ajudar">
-          <HelpWays ways={helpWays} />
+          <HelpWays ways={helpWays} href={contactUrl(ong)} />
         </Box>
       )}
 
@@ -131,14 +132,12 @@ export function OngDetail({ ong, peers, km, heading: Heading = "h2" }: Props) {
           )}
           {ong.instagram && (
             <Info icon={InstagramIcon} label="Instagram">
-              <External href={`https://www.instagram.com/${ong.instagram}/`}>
-                @{ong.instagram}
-              </External>
+              <External href={instagramUrl(ong.instagram)}>@{ong.instagram}</External>
             </Info>
           )}
           {ong.whatsapp && (
             <Info icon={ChatIcon} label="WhatsApp">
-              <External href={`https://wa.me/55${ong.whatsapp}`}>Conversar</External>
+              <External href={whatsappUrl(ong.whatsapp)}>Conversar</External>
             </Info>
           )}
           {ong.cnpj && (
