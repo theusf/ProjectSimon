@@ -1,6 +1,7 @@
 {
   "name": "simon-web",
   "private": true,
+  "license": "SEE LICENSE IN ../LICENSE",
   "type": "module",
   "scripts": {
     "preinstall": "node scripts/only-bun.cjs",

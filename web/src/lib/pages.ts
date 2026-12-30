@@ -1,7 +1,7 @@
-// Páginas institucionais: aparecem no rodapé e no sitemap.
+// Páginas institucionais: aparecem no sitemap e no rodapé, na coluna de cada grupo.
 export const pages = [
-  { path: "/sobre", title: "Sobre nós" },
-  { path: "/seguranca", title: "Segurança" },
-  { path: "/privacidade", title: "Privacidade" },
-  { path: "/termos", title: "Termos de uso" },
+  { path: "/sobre", title: "Sobre nós", group: "Padrinho" },
+  { path: "/seguranca", title: "Segurança", group: "Padrinho" },
+  { path: "/termos", title: "Termos de uso", group: "Informações" },
+  { path: "/privacidade", title: "Privacidade", group: "Informações" },
 ];

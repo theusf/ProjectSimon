@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function Terms() {
   return (
-    <TextPage title="Termos de uso" updated="29 de dezembro de 2026">
+    <TextPage title="Termos de uso" updated="30 de dezembro de 2026">
       <p>Ao usar o Padrinho, você concorda com estes termos.</p>
       <h2>O que o Padrinho faz</h2>
       <p>
@@ -26,6 +26,12 @@ export default function Terms() {
       <p>
         Pertencem às ONGs ou aos seus autores e aparecem só para identificar cada uma. A ONG pode
         pedir a correção ou a remoção do perfil, do logo ou das fotos.
+      </p>
+      <h2>Direitos do Padrinho</h2>
+      <p>
+        O nome Padrinho, os textos, o visual e o código do site têm todos os direitos reservados. Só
+        podem ser copiados ou usados em outro projeto com autorização. Compartilhar links do site é
+        livre.
       </p>
       <h2>Contas de ONGs</h2>
       <p>
