@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { breadcrumb, JsonLd } from "@/components/JsonLd";
 import { OngDetail } from "@/components/OngDetail";
 import { WithAds } from "@/components/WithAds";
+import { instagramUrl } from "@/lib/links";
 import { listOngs } from "@/lib/ongs";
 import { shorten, slugify } from "@/lib/text";
 
@@ -32,7 +33,7 @@ export default async function OngPage({ params }: PageProps<"/ongs/[slug]">) {
   const ong = await load(params);
   const peers = (await listOngs()).map(({ slug, name, since }) => ({ slug, name, since }));
   const path = `/ongs/${ong.slug}`;
-  const instagram = ong.instagram && `https://www.instagram.com/${ong.instagram}/`;
+  const instagram = ong.instagram && instagramUrl(ong.instagram);
   return (
     <>
       <JsonLd

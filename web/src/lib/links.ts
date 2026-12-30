@@ -15,6 +15,18 @@ export function parseImage(input: string) {
   return url?.startsWith("https://") ? url : null;
 }
 
+export const instagramUrl = (handle: string) => `https://www.instagram.com/${handle}/`;
+export const whatsappUrl = (number: string) => `https://wa.me/55${number}`;
+
+type Contacts = Record<"website" | "instagram" | "whatsapp", string | null>;
+
+// Onde falar com a ONG: o site dela (ou o Facebook, salvo como site) e, sem ele, as redes.
+export function contactUrl({ website, instagram, whatsapp }: Contacts) {
+  if (website) return website;
+  if (instagram) return instagramUrl(instagram);
+  return whatsapp ? whatsappUrl(whatsapp) : null;
+}
+
 // Aceita "@perfil", "perfil" ou o link do Instagram. Devolve só o nome do perfil, ou null.
 export function parseInstagram(input: string) {
   const handle = input
