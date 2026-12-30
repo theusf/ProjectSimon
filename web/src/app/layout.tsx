@@ -6,7 +6,7 @@ import { pages } from "@/lib/pages";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-// Fairly OddFont, de Aryel Filipe: logo, título da busca e rodapé.
+// Fairly OddFont, de Aryel Filipe: logo, título da busca e links das cidades.
 const fairly = localFont({ src: "../fonts/fairlyoddfont.woff2", variable: "--font-fairly" });
 
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </nav>
         </header>
         <main className="mx-auto max-w-7xl p-4">{children}</main>
-        <footer className="mx-auto max-w-7xl p-4 font-brand text-sm">
+        <footer className="mx-auto max-w-7xl p-4 text-sm">
           <nav aria-label="Sobre o site" className="flex flex-wrap gap-x-4 gap-y-3">
             {pages.map(({ path, title }) => (
               <Link key={path} href={path} className="link text-muted">
