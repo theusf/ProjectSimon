@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { TextPage } from "@/components/TextPage";
 
 export const metadata: Metadata = {
-  title: "Segurança",
+  title: "Segurança ao doar e adotar",
   description: "Cuidados antes de doar, visitar ou adotar, e o que fazer ao ver maus-tratos.",
   alternates: { canonical: "/seguranca" },
 };
@@ -23,7 +23,7 @@ export default function Safety() {
         <li>Pergunte sobre vacinas, castração e a saúde do animal.</li>
         <li>Desconfie de quem cobra adiantado para reservar ou entregar um animal.</li>
       </ul>
-      <h2>Se você vir maus-tratos</h2>
+      <h2>O que fazer ao ver maus-tratos?</h2>
       <p>
         Maltratar animais é crime. Se estiver acontecendo agora, ligue 190. Se já passou, registre
         um boletim de ocorrência e guarde fotos, vídeos e o endereço. O Padrinho não recebe

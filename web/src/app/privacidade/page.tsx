@@ -3,6 +3,8 @@ import { TextPage } from "@/components/TextPage";
 
 export const metadata: Metadata = {
   title: "Privacidade",
+  description:
+    "Como o Padrinho trata sua localização e seus dados. Não precisa de conta para buscar ONGs.",
   alternates: { canonical: "/privacidade" },
 };
 

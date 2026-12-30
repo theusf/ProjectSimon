@@ -5,7 +5,7 @@ export type Point = { lat: number; lng: number };
 
 const MAX_KM = 50;
 
-function distanceKm(a: Point, b: Point) {
+export function distanceKm(a: Point, b: Point) {
   const rad = (degrees: number) => (degrees * Math.PI) / 180;
   const h =
     Math.sin(rad(b.lat - a.lat) / 2) ** 2 +
