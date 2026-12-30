@@ -1,9 +1,13 @@
 const INK = "#22272b";
 
 // Coroa-gato do Padrinho. O dourado é mais fechado que um amarelo puro de propósito.
-function CatCrown() {
+export function CatCrown({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="54 246 1146 754" className="h-[1.05em] w-auto shrink-0" aria-hidden="true">
+    <svg
+      viewBox="54 246 1146 754"
+      className={`h-[1.05em] w-auto shrink-0 ${className}`}
+      aria-hidden="true"
+    >
       <path
         fill={INK}
         stroke={INK}
