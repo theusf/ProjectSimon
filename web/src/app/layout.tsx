@@ -14,7 +14,19 @@ export const metadata: Metadata = {
   title: { default: "Padrinho: ONGs de animais em Campinas e região", template: "%s | Padrinho" },
   description:
     "Encontre ONGs de proteção animal em Campinas e região, com endereço, site e redes sociais.",
-  openGraph: { siteName: "Padrinho", locale: "pt_BR", type: "website" },
+  openGraph: {
+    siteName: "Padrinho",
+    locale: "pt_BR",
+    type: "website",
+    // Prévia do link no LinkedIn, WhatsApp etc. Ao trocar a imagem, mude o nome: eles guardam a antiga.
+    images: {
+      url: "/compartilhar.jpg",
+      width: 1200,
+      height: 630,
+      alt: "Padrinho: encontre e ajude uma ONG perto de você. Um gatinho olha para um cachorrinho sorrindo.",
+    },
+  },
+  twitter: { card: "summary_large_image" },
   robots: siteUrl ? undefined : { index: false },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
