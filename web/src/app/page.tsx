@@ -17,7 +17,7 @@ export default async function Home() {
       <Suspense fallback={<DirectoryView {...props} params={{}} />}>
         <Directory {...props} />
       </Suspense>
-      <nav aria-label="Cidades" className="mt-8 flex flex-wrap gap-4">
+      <nav aria-label="Cidades" className="mt-8 flex flex-wrap gap-x-4 gap-y-3 font-brand text-sm">
         {cities.map((city) => (
           <Link key={city.slug} href={`/${city.slug}`} className="link">
             ONGs de animais em {city.name}
