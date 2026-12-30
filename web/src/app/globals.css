@@ -6,6 +6,10 @@
   --color-accent-strong: #23783b; /* texto verde: o --accent é claro demais para ler no branco */
 }
 
+@theme inline {
+  --font-brand: var(--font-fairly), var(--font-sans);
+}
+
 :root {
   --accent: #3fb55d;
   --accent-foreground: #22272b;
@@ -18,6 +22,11 @@
 /* Botões com o mesmo canto dos containers, em vez de pílula. */
 .button {
   border-radius: 0.75rem;
+}
+
+/* O espaço entre palavras da Fairly OddFont é largo demais. */
+.font-brand {
+  word-spacing: -0.15em;
 }
 
 body {

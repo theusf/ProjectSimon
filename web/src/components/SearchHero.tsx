@@ -52,9 +52,11 @@ export function SearchHero({
     <section className="relative overflow-hidden rounded-2xl bg-neutral-50 px-4 py-10 md:py-16">
       <PetPattern />
       <div className="relative flex flex-col gap-4">
-        <h1 className="text-balance text-center font-semibold text-2xl md:text-3xl">{title}</h1>
-        {intro && <p className="text-center">{intro}</p>}
         {children}
+        <h1 className="text-balance text-center font-brand font-normal text-xl md:text-2xl">
+          {title}
+        </h1>
+        {intro && <p className="text-center">{intro}</p>}
       </div>
     </section>
   );
