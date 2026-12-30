@@ -4,9 +4,9 @@
 export default function ErrorPage() {
   return (
     <div className="flex flex-col items-center gap-4 py-16 text-center">
-      <h1 className="font-semibold text-2xl">Não foi possível abrir esta página agora</h1>
+      <h1 className="typography--h3">Não foi possível abrir esta página agora</h1>
       <p>Tente de novo em alguns minutos.</p>
-      <a href="/" className="link font-semibold text-accent-strong">
+      <a href="/" className="link link--accent">
         Buscar ONGs
       </a>
     </div>

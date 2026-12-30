@@ -30,14 +30,14 @@ export default async function Panel() {
   return (
     <div className="mx-auto flex max-w-md flex-col gap-6">
       <div>
-        <h1 className="font-semibold text-2xl">{ong.tradeName}</h1>
+        <h1 className="typography--h3">{ong.tradeName}</h1>
         <p>{status[ong.status]}</p>
-        <Link href="/painel/perfil" className="link font-semibold text-accent-strong">
+        <Link href="/painel/perfil" className="link link--accent">
           Editar perfil
         </Link>
       </div>
       <section className="flex flex-col gap-3">
-        <h2 className="font-semibold text-lg">Adicionar animal</h2>
+        <h2 className="typography--h5">Adicionar animal</h2>
         <ActionForm action={addAnimal} submit="Adicionar">
           <Field name="name" label="Nome" maxLength={60} />
           <label className="flex flex-col gap-1 font-medium text-sm">
@@ -59,7 +59,7 @@ export default async function Panel() {
         </ActionForm>
       </section>
       <section>
-        <h2 className="font-semibold text-lg">Animais ({animals.length})</h2>
+        <h2 className="typography--h5">Animais ({animals.length})</h2>
         <ul>
           {animals.map((animal) => (
             <li key={animal.id} className="flex items-center justify-between border-b py-3">

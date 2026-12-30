@@ -13,7 +13,7 @@ export function TextPage({
 }) {
   return (
     <article className="mx-auto flex max-w-2xl flex-col gap-4 py-4 [&_h2]:mt-2 [&_h2]:font-semibold [&_h2]:text-lg [&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-2 [&_ul]:pl-5">
-      <h1 className="font-semibold text-2xl">{title}</h1>
+      <h1 className="typography--h3">{title}</h1>
       {children}
       {contactEmail && (
         <>
