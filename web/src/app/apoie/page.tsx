@@ -25,18 +25,18 @@ export default function Support() {
         className="h-auto w-full rounded-xl"
       />
       <p>
-        O Padrinho é gratuito e independente. Se ele ajudou você, dá para contribuir com qualquer
-        valor para pagar o domínio e o registro da marca no INPI.
+        O Padrinho é gratuito e independente. Você pode contribuir com qualquer valor para custear o
+        domínio do site e o registro da marca no INPI.
       </p>
       <p>
-        <strong>Este dinheiro é para o projeto, não para as ONGs nem para os animais.</strong> Para
-        ajudar uma ONG, doe direto para ela:{" "}
+        <strong>O valor é destinado ao projeto e não é repassado às ONGs.</strong> Para ajudar uma
+        ONG, doe diretamente a ela:{" "}
         <Link href="/" className="link text-accent-strong">
           encontre uma perto de você
         </Link>
         .
       </p>
-      <h2>Pix</h2>
+      <h2>Contribua por Pix</h2>
       <div className="flex flex-col items-center gap-4 text-center">
         <QrCode text={pixCode(pixKey)} label="QR code do Pix para apoiar o projeto" />
         <p className="break-all">{pixKey}</p>

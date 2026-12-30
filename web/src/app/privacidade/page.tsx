@@ -4,79 +4,90 @@ import { TextPage } from "@/components/TextPage";
 export const metadata: Metadata = {
   title: "Privacidade",
   description:
-    "Como o Padrinho trata sua localização e seus dados. Não precisa de conta para buscar ONGs.",
+    "Como o Padrinho trata sua localização e seus dados. A busca de ONGs não exige cadastro.",
   alternates: { canonical: "/privacidade" },
 };
 
 export default function Privacy() {
   return (
-    <TextPage title="Privacidade" updated="30 de dezembro de 2026">
-      <p>Você não precisa de conta para buscar ONGs, e nós não vendemos dados.</p>
-      <h2>Sua localização</h2>
+    <TextPage
+      title="Privacidade"
+      updated="30 de dezembro de 2026"
+      contact="Para exercer seus direitos ou tirar dúvidas sobre seus dados"
+    >
       <p>
-        Na primeira visita e ao buscar “Perto de mim”, o navegador pede sua permissão. A distância é
-        calculada no seu aparelho, e nós não guardamos sua localização. Ela aparece arredondada no
-        endereço da página, então quem receber esse endereço copiado do navegador pode ver a sua
-        região. Os botões de compartilhar tiram a localização do link.
+        Esta página explica quais dados o Padrinho trata e com qual finalidade. A busca de ONGs não
+        exige cadastro, e não vendemos dados pessoais.
+      </p>
+      <h2>Localização</h2>
+      <p>
+        O navegador pede sua permissão na primeira visita e ao buscar “Perto de mim”. A distância é
+        calculada no seu aparelho, e não armazenamos sua localização. Ela aparece de forma
+        arredondada no endereço da página: se você copiar esse endereço do navegador e o enviar a
+        alguém, a pessoa poderá ver a sua região. Os botões de compartilhar removem essa informação
+        do link.
       </p>
       <p>
-        Para mostrar seu endereço aproximado na busca, o navegador envia essa localização
-        arredondada ao serviço BigDataCloud, que também recebe seu endereço IP. Se você já deu a
-        permissão, isso acontece ao abrir a página. Você pode retirar a permissão nas configurações
-        do navegador e buscar pela cidade.
+        Para exibir seu endereço aproximado na busca, o navegador envia a localização arredondada ao
+        serviço BigDataCloud, que também recebe seu endereço IP. Se a permissão já foi concedida,
+        isso ocorre ao abrir a página. Você pode retirar a permissão nas configurações do navegador
+        e buscar pela cidade.
       </p>
-      <h2>O que fica no seu aparelho</h2>
+      <h2>Cookies e dados no seu aparelho</h2>
       <p>
-        O navegador guarda apenas um aviso de que já pedimos sua localização, para não pedir de
-        novo. O único cookie nosso mantém a ONG conectada à conta dela.
+        O navegador registra apenas que a permissão de localização já foi solicitada, para não
+        repetir o pedido. O único cookie próprio do Padrinho mantém a ONG conectada à conta dela.
       </p>
-      <h2>Hospedagem e outros sites</h2>
+      <h2>Hospedagem e estatísticas de visitas</h2>
       <p>
-        O site fica na Cloudflare, que recebe dados técnicos de cada acesso, como o endereço IP e a
-        página aberta, para entregar e proteger o site. Ela pode tratar esses dados fora do Brasil.
-      </p>
-      <p>
-        Para saber quantas visitas o site recebe, usamos o Cloudflare Web Analytics, que não usa
-        cookies. Ele recebe dados como a página aberta, o site de onde você veio, o país, o
-        navegador e o tipo de aparelho. Nós vemos só os totais, e a Cloudflare informa que não
-        registra a parte do endereço onde fica sua localização arredondada.
+        O site é hospedado na Cloudflare, que recebe dados técnicos de cada acesso, como o endereço
+        IP e a página visitada, para entregar e proteger o site. Esses dados podem ser tratados fora
+        do Brasil.
       </p>
       <p>
-        Alguns logos e fotos são carregados do site da ONG ou de onde ela os hospeda, que também
-        recebe seu endereço IP. Links para mapa, redes sociais e WhatsApp seguem as regras desses
-        serviços.
+        Para medir as visitas, usamos o Cloudflare Web Analytics, que não utiliza cookies. Ele
+        recebe dados como a página visitada, o site de origem, o país, o navegador e o tipo de
+        aparelho. Temos acesso apenas aos totais, e a Cloudflare informa que não registra a parte do
+        endereço que contém a localização arredondada.
       </p>
-      <h2>Se você apoiar o projeto</h2>
+      <h2>Conteúdo e links de outros sites</h2>
       <p>
-        O Pix é feito no app do seu banco. Nós vemos o que aparece no extrato, como seu nome, o
-        valor e a mensagem, e não publicamos esses dados.
+        Alguns logos e fotos são carregados do site da ONG ou do serviço em que ela os hospeda, que
+        também recebe seu endereço IP. Mapas, redes sociais e WhatsApp seguem as políticas de
+        privacidade de cada serviço.
       </p>
-      <h2>Se você escrever para nós</h2>
+      <h2>Apoio por Pix</h2>
       <p>
-        Usamos o que você escrever no e-mail, como seu nome e seus contatos, só para responder e
-        cuidar do seu pedido. A mensagem passa pela Cloudflare e chega ao Gmail. Você pode pedir
-        para apagarmos.
+        O pagamento é feito no aplicativo do seu banco. Temos acesso aos dados que constam no
+        extrato, como nome, valor e mensagem, e não os publicamos.
+      </p>
+      <h2>Contato por e-mail</h2>
+      <p>
+        Os dados que você envia por e-mail, como nome e contatos, são usados somente para responder
+        e atender à sua solicitação. As mensagens passam pela Cloudflare e são recebidas no Gmail.
+        Você pode pedir a exclusão delas.
       </p>
       <h2>Contas de ONGs</h2>
       <p>
-        Guardamos o e-mail e os dados que a ONG informa no cadastro, enquanto a conta existir. A
-        senha não chega até nós: só um código calculado a partir dela.
+        Armazenamos o e-mail e os dados informados no cadastro enquanto a conta existir. Não temos
+        acesso à senha, apenas a um código calculado a partir dela.
       </p>
       <h2>Informações das ONGs</h2>
       <p>
-        Os dados vêm da própria ONG ou de fontes públicas, como o site dela, e servem para as
-        pessoas encontrarem e ajudarem a ONG.
+        Os dados publicados vêm da própria ONG ou de fontes públicas, como o site dela, e têm a
+        finalidade de permitir que as pessoas a encontrem e a ajudem.
+      </p>
+      <h2>Publicidade</h2>
+      <p>
+        O Padrinho não exibe anúncios no momento. Antes de qualquer mudança, esta página informará
+        quais dados serão usados e como recusar.
       </p>
       <h2>Seus direitos</h2>
       <p>
-        Pela Lei Geral de Proteção de Dados (LGPD), você pode pedir para ver, corrigir ou apagar
-        seus dados, saber com quem foram compartilhados e se opor ao uso deles. Também pode reclamar
-        à ANPD, a autoridade brasileira de proteção de dados.
-      </p>
-      <h2>Anúncios</h2>
-      <p>
-        Hoje não temos anúncios de verdade no site. Antes de isso mudar, esta página vai explicar
-        quais dados eles usam e como recusar.
+        De acordo com a Lei Geral de Proteção de Dados (LGPD), você pode solicitar o acesso, a
+        correção ou a exclusão dos seus dados, saber com quem foram compartilhados e se opor ao uso
+        deles. Também pode apresentar uma reclamação à Autoridade Nacional de Proteção de Dados
+        (ANPD).
       </p>
     </TextPage>
   );
