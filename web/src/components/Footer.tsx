@@ -36,7 +36,7 @@ export async function Footer() {
     <footer className="mt-8 border-t text-sm">
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 py-8 md:grid-cols-4 lg:grid-cols-[1.1fr_0.7fr_0.8fr_3fr]">
         <Link href="/" className="max-md:col-span-full md:max-lg:col-span-2">
-          <Logo className="text-4xl" />
+          <Logo className="text-3xl" />
         </Link>
         {groups.map((group) => (
           <FooterNav

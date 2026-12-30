@@ -26,7 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <header className="border-b">
           <nav className="mx-auto flex max-w-7xl items-center justify-between p-4 font-semibold">
             <Link href="/">
-              <Logo className="text-4xl" />
+              <Logo className="text-3xl" />
             </Link>
             {/* "SOU ONG" (link para /painel, com OngIcon) volta quando o banco aceitar o Cloudflare. */}
           </nav>
