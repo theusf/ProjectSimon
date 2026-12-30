@@ -28,9 +28,9 @@ export default function Support() {
         .
       </p>
       <h2>Pix</h2>
-      <QrCode text={pixCode(pixKey)} label="QR code do Pix para apoiar o site" />
-      <p className="break-all">{pixKey}</p>
-      <div>
+      <div className="flex flex-col items-center gap-4 text-center">
+        <QrCode text={pixCode(pixKey)} label="QR code do Pix para apoiar o site" />
+        <p className="break-all">{pixKey}</p>
         <CopyButton text={pixKey} label="Copiar chave Pix" />
       </div>
       <p className="text-muted text-sm">
