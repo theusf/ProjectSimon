@@ -51,9 +51,10 @@ Todo merge na `main` que mexe em `web/` publica o Worker `padrinho-homolog` pela
 
 - Os secrets `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` ficam no repositório. Sem eles, a Action
   testa o build e não publica.
-- **Só abre para os IPs do secret `HOMOLOG_IP` do Worker** (separe por vírgula), que fica no Cloudflare e não
-  muda com o deploy. Vazio, fecha para todos; `*` abre para todos. Quem é barrado vê o
-  próprio IP.
+- **Só abre com login do Cloudflare Access**, para os e-mails liberados no aplicativo "Padrinho homologação"
+  (Zero Trust > Access). O login é ligado ao Worker e não muda com o deploy.
+- O secret `HOMOLOG_IP` do Worker é uma segunda trava: fica em `*`, porque quem barra é o login. Vazio, fecha
+  para todos; com IPs separados por vírgula, abre só para eles.
 - As ONGs vêm da chave `ongs` do KV `padrinho-homolog`, no Cloudflare (`scripts/seed-homolog.ts`). O Atlas não é
   usado: mudança no banco não chega lá sozinha, e a área da ONG não funciona.
 
