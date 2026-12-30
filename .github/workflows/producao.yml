@@ -29,6 +29,7 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       SITE_URL: https://padrinhopet.com.br
+      CONTACT_EMAIL: contato@padrinhopet.com.br
       # Contador de visitas (Cloudflare Web Analytics). Não é segredo: aparece no HTML do site.
       NEXT_PUBLIC_ANALYTICS_TOKEN: 8e2130929744405dbeb6d645fb14937b
     steps:
