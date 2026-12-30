@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { TextPage } from "@/components/TextPage";
+import { showForOngs } from "@/lib/pages";
 
 export const metadata: Metadata = {
   title: "Privacidade",
@@ -51,11 +52,15 @@ export default function Privacy() {
         O Pix é feito no app do seu banco. Nós vemos o que aparece no extrato, como seu nome, o
         valor e a mensagem, e não publicamos esses dados.
       </p>
-      <h2>Se a sua ONG quiser participar</h2>
-      <p>
-        Usamos o que você escrever no e-mail, como seu nome, o da ONG e seus contatos, só para
-        conversar sobre o apadrinhamento. Você pode pedir para apagarmos a mensagem.
-      </p>
+      {showForOngs && (
+        <>
+          <h2>Se a sua ONG quiser participar</h2>
+          <p>
+            Usamos o que você escrever no e-mail, como seu nome, o da ONG e seus contatos, só para
+            conversar sobre o apadrinhamento. Você pode pedir para apagarmos a mensagem.
+          </p>
+        </>
+      )}
       <h2>Contas de ONGs</h2>
       <p>
         Guardamos o e-mail e os dados que a ONG informa no cadastro, enquanto a conta existir. A
