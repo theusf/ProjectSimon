@@ -46,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </Link>
             <Link
               href="/apoie"
-              className="link font-semibold text-accent-foreground text-sm uppercase"
+              className="link font-extrabold text-accent-foreground text-sm uppercase"
             >
               Apoie o projeto
             </Link>
