@@ -28,6 +28,7 @@ jobs:
       MONGODB_URI: mongodb://127.0.0.1:27017/simon
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      SITE_URL: https://padrinhopet.com.br
       # Contador de visitas (Cloudflare Web Analytics). Não é segredo: aparece no HTML do site.
       NEXT_PUBLIC_ANALYTICS_TOKEN: 8e2130929744405dbeb6d645fb14937b
     steps:
@@ -46,13 +47,6 @@ jobs:
           bunx wrangler kv key get ongs --remote --text --namespace-id 8c424f524a334f49b10c741ad7623375 > "$RUNNER_TEMP/ongs.json"
           jq -e 'length > 0' "$RUNNER_TEMP/ongs.json" > /dev/null
           echo "HOMOLOG_ONGS=$RUNNER_TEMP/ongs.json" >> "$GITHUB_ENV"
-      # Endereço grátis da conta. Com domínio próprio, trocar por SITE_URL fixo no env acima.
-      - name: Descobre o endereço do site
-        run: |
-          subdomain=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain" | jq -er .result.subdomain)
-          echo "::add-mask::$subdomain"
-          echo "SITE_URL=https://padrinho.$subdomain.workers.dev" >> "$GITHUB_ENV"
       - run: bun scripts/seed-homolog.ts
       # O log é público: a lista de páginas, com o nome das ONGs, fica fora dele.
       - run: bunx opennextjs-cloudflare build | grep -v "/ongs/"
