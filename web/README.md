@@ -44,6 +44,15 @@ bun run deploy
 - O plano gratuito permite 10 ms de CPU por requisição. As páginas públicas cabem; a área da ONG abre
   uma conexão com o banco a cada acesso e pode passar do limite (erro 1102).
 
+## Produção
+
+O site aberto é o Worker `padrinho`, publicado só pela GitHub Action "Produção"
+(`.github/workflows/producao.yml`), no botão **Run workflow**. Merge na `main` não mexe nele.
+
+- Usa as mesmas ONGs da homologação (KV `padrinho-homolog`), sem anúncios e sem login.
+- O endereço é o grátis do Cloudflare, e o site pode aparecer no Google.
+- A área da ONG não funciona lá, porque o banco não é usado.
+
 ## Homologação
 
 Todo merge na `main` que mexe em `web/` publica o Worker `padrinho-homolog` pela GitHub Action
@@ -58,7 +67,7 @@ Todo merge na `main` que mexe em `web/` publica o Worker `padrinho-homolog` pela
 - As ONGs vêm da chave `ongs` do KV `padrinho-homolog`, no Cloudflare (`scripts/seed-homolog.ts`). O Atlas não é
   usado: mudança no banco não chega lá sozinha, e a área da ONG não funciona.
 - Os espaços de publicidade mostram anúncios de teste do Google (`NEXT_PUBLIC_TEST_ADS=1`, posto pela Action), que
-  não pertencem a nenhuma conta. Sem a variável, aparece "Espaço para anúncio".
+  não pertencem a nenhuma conta. Sem a variável, os espaços somem.
 
 `bun dev` cria os índices que faltam no banco da `MONGODB_URI` quando uma página que usa o banco abre.
 

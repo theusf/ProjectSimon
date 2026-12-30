@@ -5,16 +5,14 @@ import { TestAd } from "./TestAd";
 const testing = process.env.NEXT_PUBLIC_TEST_ADS === "1";
 
 const AdSlot = ({ className, children }: { className: string; children: ReactNode }) => (
-  <aside
-    aria-label="Publicidade"
-    className={`place-items-center ${testing ? "" : "rounded-2xl border border-dashed text-muted text-sm"} ${className}`}
-  >
-    {testing ? children : "Espaço para anúncio"}
+  <aside aria-label="Publicidade" className={`place-items-center ${className}`}>
+    {children}
   </aside>
 );
 
 // Só para páginas públicas com conteúdo: o Google não permite anúncios em telas vazias ou de login.
 export function WithAds({ children }: { children: ReactNode }) {
+  if (!testing) return children;
   return (
     <>
       <div className="flex items-start gap-8">
