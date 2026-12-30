@@ -55,9 +55,9 @@ export async function Footer() {
         )}
       </div>
       <div className="border-t">
-        <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-x-8 gap-y-2 px-4 py-5 text-muted">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-baseline justify-between gap-x-8 gap-y-2 px-4 py-5 text-muted">
           <p>© 2026 Padrinho. Todos os direitos reservados.</p>
-          <p>Nomes, logos e fotos das ONGs pertencem a cada uma delas.</p>
+          <p className="text-xs">Nomes, logos e fotos das ONGs pertencem a cada uma delas.</p>
         </div>
       </div>
     </footer>
