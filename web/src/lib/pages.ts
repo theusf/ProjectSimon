@@ -1,3 +1,5 @@
+import { contactEmail } from "./site";
+
 // "Para ONGs" só existe com SHOW_FOR_ONGS=1, por enquanto na homologação.
 export const showForOngs = process.env.SHOW_FOR_ONGS === "1";
 
@@ -7,6 +9,8 @@ export const pages = [
   { path: "/seguranca", title: "Segurança", group: "Padrinho" },
   ...(showForOngs ? [{ path: "/para-ongs", title: "Para ONGs", group: "Padrinho" }] : []),
   { path: "/apoie", title: "Apoie o projeto", group: "Padrinho" },
+  // Sem CONTACT_EMAIL não há para onde escrever, e a página não existe.
+  ...(contactEmail ? [{ path: "/contato", title: "Contato", group: "Padrinho" }] : []),
   { path: "/termos", title: "Termos de uso", group: "Informações" },
   { path: "/privacidade", title: "Privacidade", group: "Informações" },
 ];
