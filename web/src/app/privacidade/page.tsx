@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { contactEmail } from "@/lib/site";
+import { TextPage } from "@/components/TextPage";
 
 export const metadata: Metadata = {
   title: "Privacidade",
@@ -8,8 +8,8 @@ export const metadata: Metadata = {
 
 export default function Privacy() {
   return (
-    <article className="mx-auto flex max-w-2xl flex-col gap-4 [&_h2]:font-semibold [&_h2]:text-lg">
-      <h1 className="font-semibold text-2xl">Privacidade</h1>
+    <TextPage title="Privacidade" updated="29 de dezembro de 2026">
+      <p>Você não precisa de conta para buscar ONGs, e nós não vendemos dados.</p>
       <h2>Sua localização</h2>
       <p>
         Na primeira visita e ao buscar “Perto de mim”, o navegador pede sua permissão. A distância é
@@ -20,32 +20,45 @@ export default function Privacy() {
       <p>
         Para mostrar seu endereço aproximado na busca, o navegador envia essa localização
         arredondada ao serviço BigDataCloud, que também recebe seu endereço IP. Se você já deu a
-        permissão, isso acontece ao abrir a página.
+        permissão, isso acontece ao abrir a página. Você pode retirar a permissão nas configurações
+        do navegador e buscar pela cidade.
+      </p>
+      <h2>O que fica no seu aparelho</h2>
+      <p>
+        O navegador guarda apenas um aviso de que já pedimos sua localização, para não pedir de
+        novo. O único cookie nosso mantém a ONG conectada à conta dela.
+      </p>
+      <h2>Hospedagem e outros sites</h2>
+      <p>
+        O site fica na Cloudflare, que recebe dados técnicos de cada acesso, como o endereço IP e a
+        página aberta, para entregar e proteger o site. Ela pode tratar esses dados fora do Brasil.
+      </p>
+      <p>
+        Alguns logos e fotos são carregados do site da ONG ou de onde ela os hospeda, que também
+        recebe seu endereço IP. Links para mapa, redes sociais e WhatsApp seguem as regras desses
+        serviços.
       </p>
       <h2>Contas de ONGs</h2>
       <p>
-        Guardamos o e-mail e os dados que a ONG informa no cadastro. A senha não chega até nós: só
-        um código calculado a partir dela. Usamos um cookie apenas para manter a ONG conectada.
-      </p>
-      <h2>Outros sites</h2>
-      <p>
-        Logos e fotos são carregados do site de cada ONG, que recebe o endereço IP de quem abre a
-        página. Links para mapa, redes sociais e WhatsApp seguem as regras desses serviços.
+        Guardamos o e-mail e os dados que a ONG informa no cadastro, enquanto a conta existir. A
+        senha não chega até nós: só um código calculado a partir dela.
       </p>
       <h2>Informações das ONGs</h2>
       <p>
-        Os dados vêm da própria ONG ou de fontes públicas, como o site dela.
-        {contactEmail && (
-          <>
-            {" "}
-            Para corrigir ou remover um perfil, ou falar sobre seus dados, escreva para{" "}
-            <a href={`mailto:${contactEmail}`} className="link text-accent-strong">
-              {contactEmail}
-            </a>
-            .
-          </>
-        )}
+        Os dados vêm da própria ONG ou de fontes públicas, como o site dela, e servem para as
+        pessoas encontrarem e ajudarem a ONG.
       </p>
-    </article>
+      <h2>Seus direitos</h2>
+      <p>
+        Pela Lei Geral de Proteção de Dados (LGPD), você pode pedir para ver, corrigir ou apagar
+        seus dados, saber com quem foram compartilhados e se opor ao uso deles. Também pode reclamar
+        à ANPD, a autoridade brasileira de proteção de dados.
+      </p>
+      <h2>Anúncios</h2>
+      <p>
+        Hoje não temos anúncios de verdade no site. Antes de isso mudar, esta página vai explicar
+        quais dados eles usam e como recusar.
+      </p>
+    </TextPage>
   );
 }
