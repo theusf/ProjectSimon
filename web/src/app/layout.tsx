@@ -18,6 +18,7 @@ export const metadata: Metadata = {
     siteName: "Padrinho",
     locale: "pt_BR",
     type: "website",
+    url: "./",
     // Prévia do link no LinkedIn, WhatsApp etc. Ao trocar a imagem, mude o nome: eles guardam a antiga.
     images: {
       url: "/compartilhar.jpg",

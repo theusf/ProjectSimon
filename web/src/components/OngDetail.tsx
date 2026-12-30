@@ -14,10 +14,12 @@ import { ShareButton } from "./ShareButton";
 // `peers`: as ONGs com que esta é comparada nos gráficos.
 type Props = { ong: PublicOng; peers: Peer[]; km?: number | null; heading?: "h1" | "h2" };
 
-function Box({ title, children }: { title?: string; children: ReactNode }) {
+type BoxProps = { title?: string; heading?: "h2" | "h3"; children: ReactNode };
+
+function Box({ title, heading: Heading = "h3", children }: BoxProps) {
   return (
     <section className="flex flex-col gap-3 rounded-2xl border p-6">
-      {title && <h3 className="typography--h5">{title}</h3>}
+      {title && <Heading className="typography--h5">{title}</Heading>}
       {children}
     </section>
   );
@@ -44,13 +46,16 @@ const Info = ({ icon: Icon, label, children }: InfoProps) => (
 );
 
 const External = ({ href, children }: { href: string; children: ReactNode }) => (
-  <a href={href} target="_blank" rel="noopener nofollow" className="link link--accent">
+  <a href={href} target="_blank" rel="noopener" className="link link--accent">
     {children}
   </a>
 );
 
 // Capa padrão por baixo da foto: aparece se a ONG não tem foto ou se o link dela quebrar.
-const Cover = ({ src }: { src?: string | null }) => (
+// Só a página da ONG tem pressa: na busca, o celular nem mostra a capa.
+type CoverProps = { src?: string | null; name: string; eager: boolean };
+
+const Cover = ({ src, name, eager }: CoverProps) => (
   <div className="relative flex aspect-video w-full items-center justify-around overflow-hidden rounded-xl bg-neutral-50 text-neutral-500/20 md:aspect-[5/2]">
     {["-rotate-12", "rotate-12", "-rotate-12"].map((tilt, i) => (
       // biome-ignore lint/suspicious/noArrayIndexKey: lista fixa
@@ -60,7 +65,9 @@ const Cover = ({ src }: { src?: string | null }) => (
       // biome-ignore lint/performance/noImgElement: a imagem fica no site da ONG
       <img
         src={src}
-        alt=""
+        alt={`Foto de capa: ${name}`}
+        loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : undefined}
         referrerPolicy="no-referrer"
         className="absolute inset-0 size-full object-cover"
       />
@@ -70,6 +77,7 @@ const Cover = ({ src }: { src?: string | null }) => (
 
 export function OngDetail({ ong, peers, km, heading: Heading = "h2" }: Props) {
   const { animals, district, city, helpWays } = ong;
+  const section = Heading === "h1" ? "h2" : "h3";
   const distance = compareDistance(peers, ong.slug);
   const since = compareSince(peers, ong.slug);
   const address = [ong.street, district, city, ong.state].filter(Boolean).join(", ");
@@ -78,7 +86,7 @@ export function OngDetail({ ong, peers, km, heading: Heading = "h2" }: Props) {
   return (
     <div className="flex flex-col gap-4">
       <Box>
-        <Cover src={ong.photo} />
+        <Cover src={ong.photo} name={ong.name} eager={Heading === "h1"} />
         <div className="flex items-center gap-4">
           <OngLogo name={ong.name} src={ong.logo} />
           <Heading className="typography--h3">{ong.name}</Heading>
@@ -93,18 +101,18 @@ export function OngDetail({ ong, peers, km, heading: Heading = "h2" }: Props) {
       </Box>
 
       {helpWays.length > 0 && (
-        <Box title="Como ajudar">
+        <Box heading={section} title="Como ajudar">
           <HelpWays ways={helpWays} />
         </Box>
       )}
 
       {(distance || since) && (
-        <Box title="Visão geral">
+        <Box heading={section} title="Visão geral">
           <Overview slug={ong.slug} distance={distance} since={since} />
         </Box>
       )}
 
-      <Box title="Sobre a ONG">
+      <Box heading={section} title="Sobre a ONG">
         <dl className="flex flex-col gap-4">
           <Info icon={PinIcon} label="Endereço">
             {address}
@@ -142,7 +150,7 @@ export function OngDetail({ ong, peers, km, heading: Heading = "h2" }: Props) {
       </Box>
 
       {animals.length > 0 && (
-        <Box title="Quem você quer apadrinhar?">
+        <Box heading={section} title="Quem você quer apadrinhar?">
           <ul>
             {animals.map((animal) => (
               <li key={animal.id} className="border-t py-3 first:border-t-0">
