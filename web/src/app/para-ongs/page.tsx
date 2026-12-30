@@ -4,9 +4,9 @@ import { HeartIcon, HomeIcon, MegaphoneIcon, RepeatIcon } from "@/components/Ico
 import { contactEmail } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Para ONGs de animais",
+  title: "Para ONGs de animais de Campinas e região",
   description:
-    "Uma página para a sua ONG receber padrinhos todo mês, sem cuidar de site nem de sistema. Em preparação: diga que quer participar.",
+    "Uma página para ONGs de Campinas e região receberem apoio todo mês, sem cuidar de site nem de sistema. Em preparação: diga que quer participar.",
   alternates: { canonical: "/para-ongs" },
 };
 
@@ -24,7 +24,7 @@ const services = [
   {
     icon: MegaphoneIcon,
     title: "Divulgação",
-    text: "Quem busca ONGs na sua cidade encontra a sua. E o link da página serve para as suas redes.",
+    text: "Quem busca ONGs em Campinas e região encontra a sua. E o link da página serve para as suas redes.",
   },
 ];
 
@@ -38,7 +38,7 @@ const questions = [
   {
     question: "Já está funcionando?",
     answer:
-      "O site de busca, sim. O apadrinhamento ainda está em preparação, e as primeiras ONGs vão ajudar a definir como ele será.",
+      "O site de busca, sim. O apadrinhamento ainda está em preparação, e as primeiras ONGs da região vão ajudar a definir como ele será.",
   },
   {
     question: "Quanto custa?",
@@ -116,7 +116,9 @@ export default function ForOngs() {
     <div className="mx-auto flex max-w-5xl flex-col gap-14 py-4 md:py-8">
       <section className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
         <div className="flex flex-col items-start gap-5">
-          <span className="chip chip--lg chip--accent chip--soft">Em preparação</span>
+          <span className="chip chip--lg chip--accent chip--soft">
+            Em preparação para Campinas e região
+          </span>
           <h1 className="text-balance font-bold text-3xl md:text-4xl">
             Você cuida dos animais. <span className="block">A gente cuida dos padrinhos.</span>
           </h1>
