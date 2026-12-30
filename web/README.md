@@ -57,6 +57,8 @@ Todo merge na `main` que mexe em `web/` publica o Worker `padrinho-homolog` pela
   para todos; com IPs separados por vírgula, abre só para eles.
 - As ONGs vêm da chave `ongs` do KV `padrinho-homolog`, no Cloudflare (`scripts/seed-homolog.ts`). O Atlas não é
   usado: mudança no banco não chega lá sozinha, e a área da ONG não funciona.
+- Os espaços de publicidade mostram anúncios de teste do Google (`NEXT_PUBLIC_TEST_ADS=1`, posto pela Action), que
+  não pertencem a nenhuma conta. Sem a variável, aparece "Espaço para anúncio".
 
 `bun dev` cria os índices que faltam no banco da `MONGODB_URI` quando uma página que usa o banco abre.
 
