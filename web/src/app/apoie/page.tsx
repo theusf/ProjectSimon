@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CopyButton } from "@/components/CopyButton";
+import { Logo } from "@/components/Logo";
 import { QrCode } from "@/components/QrCode";
 import { TextPage } from "@/components/TextPage";
 import { pixCode, pixKey } from "@/lib/pix";
@@ -15,6 +16,18 @@ export const metadata: Metadata = {
 export default function Support() {
   return (
     <TextPage title="Apoie o projeto">
+      {/* Foto livre do Unsplash, a mesma da imagem de compartilhamento. */}
+      <div className="relative">
+        {/* biome-ignore lint/performance/noImgElement: já está no tamanho certo */}
+        <img
+          src="/apoie.webp"
+          alt="Um gatinho olha para um cachorrinho sorrindo"
+          width={1344}
+          height={700}
+          className="h-auto w-full rounded-xl"
+        />
+        <Logo className="absolute top-4 left-4 text-2xl text-white sm:top-8 sm:left-8 sm:text-5xl" />
+      </div>
       <p>
         O Padrinho é gratuito e independente. Se ele ajudou você, dá para contribuir com qualquer
         valor para pagar o domínio e o registro da marca no INPI.
