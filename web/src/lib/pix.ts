@@ -1,6 +1,6 @@
 // Chave Pix para apoiar o projeto. É o único lugar para preencher ou trocar.
 // Telefone vai com +55 e CPF só com números.
-export const pixKey = "";
+export const pixKey = "db669ed7-e8a6-48dc-b3d6-cea1c219008e";
 
 const field = (id: string, value: string) =>
   `${id}${String(value.length).padStart(2, "0")}${value}`;
