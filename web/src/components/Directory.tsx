@@ -8,7 +8,6 @@ import { NearIcon } from "./Icons";
 import { OngDetail } from "./OngDetail";
 import { OngList } from "./OngList";
 import { SearchBar } from "./SearchBar";
-import { SearchHero } from "./SearchHero";
 import { ShareButton } from "./ShareButton";
 import { WithAds } from "./WithAds";
 
@@ -17,7 +16,6 @@ type Props = {
   ongs: PublicOng[];
   title: string;
   intro?: string;
-
   locate?: boolean;
 };
 
@@ -51,6 +49,8 @@ export function DirectoryView({ ongs, title, intro, locate, params }: Props & { 
   const current = results.find((ong) => ong.slug === selected) ?? results[0];
   // Os gráficos comparam com todas as ONGs da página, e não só com as que a busca achou.
   const peers = near && !far ? searchOngs(ongs, "", "", near) : ongs;
+  const count = results.length === 1 ? "1 ONG" : `${results.length} ONGs`;
+  const heading = <h1 className="typography--h4 text-balance">{title}</h1>;
   const detail = useRef<HTMLDivElement>(null);
 
   // Quem abre outra ONG com a página rolada começa pelo topo dela.
@@ -66,7 +66,7 @@ export function DirectoryView({ ongs, title, intro, locate, params }: Props & { 
 
   return (
     <div className="flex flex-col gap-4">
-      <SearchHero title={title} intro={intro}>
+      <div className="py-1 md:py-4">
         <SearchBar
           key={where}
           q={q}
@@ -74,8 +74,13 @@ export function DirectoryView({ ongs, title, intro, locate, params }: Props & { 
           onSearch={navigate}
           onArrival={arriving ? arrive : undefined}
         />
-      </SearchHero>
-      {!current && <p>Nenhuma ONG encontrada.</p>}
+      </div>
+      {!current && (
+        <div className="flex flex-col gap-2">
+          {heading}
+          <p>Nenhuma ONG encontrada.</p>
+        </div>
+      )}
       {current && (
         <WithAds>
           <div className="grid items-start gap-8 md:grid-cols-[2fr_3fr]">
@@ -84,12 +89,15 @@ export function DirectoryView({ ongs, title, intro, locate, params }: Props & { 
               className={`flex flex-col md:sticky md:top-4 md:max-h-[calc(100dvh-2rem)] ${listOnly}`}
             >
               <div className="flex items-center justify-between gap-2 pr-2 pb-2">
-                <p className="flex items-center gap-1.5 text-muted text-sm">
-                  {near && !far && <NearIcon className="size-4" />}
-                  {near && !far && "ONGs a até 50 km de você, da mais perto para a mais longe."}
-                  {far && "Ainda não temos ONGs a até 50 km de você. Veja as que já estão aqui:"}
-                  {!near && (results.length === 1 ? "1 ONG" : `${results.length} ONGs`)}
-                </p>
+                <div className="flex flex-col gap-0.5">
+                  {heading}
+                  <p className="flex items-center gap-1.5 text-muted text-sm">
+                    {near && !far && <NearIcon className="size-4" />}
+                    {near && !far && "ONGs a até 50 km de você, da mais perto para a mais longe."}
+                    {far && "Ainda não temos ONGs a até 50 km de você. Veja as que já estão aqui:"}
+                    {!near && (intro && results.length === ongs.length ? intro : count)}
+                  </p>
+                </div>
                 {/* Sem lat e lng: o link não pode levar a localização de quem compartilha. */}
                 <ShareButton title="esta busca" path={`?${queryOf({ q, where })}`} />
               </div>
