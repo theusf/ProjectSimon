@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { CrownIcon } from "@/components/CrownIcon";
 import { HeartIcon, HomeIcon, MegaphoneIcon, RepeatIcon } from "@/components/Icons";
+import { showForOngs } from "@/lib/pages";
 import { contactEmail } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -112,6 +114,7 @@ const Example = () => (
 );
 
 export default function ForOngs() {
+  if (!showForOngs) notFound();
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-14 py-4 md:py-8">
       <section className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
