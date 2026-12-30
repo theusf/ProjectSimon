@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function Privacy() {
   return (
-    <TextPage title="Privacidade" updated="29 de dezembro de 2026">
+    <TextPage title="Privacidade" updated="30 de dezembro de 2026">
       <p>Você não precisa de conta para buscar ONGs, e nós não vendemos dados.</p>
       <h2>Sua localização</h2>
       <p>
@@ -34,6 +34,12 @@ export default function Privacy() {
       <p>
         O site fica na Cloudflare, que recebe dados técnicos de cada acesso, como o endereço IP e a
         página aberta, para entregar e proteger o site. Ela pode tratar esses dados fora do Brasil.
+      </p>
+      <p>
+        Para saber quantas visitas o site recebe, usamos o Cloudflare Web Analytics, que não usa
+        cookies. Ele recebe dados como a página aberta, o site de onde você veio, o país, o
+        navegador e o tipo de aparelho. Nós vemos só os totais, e a Cloudflare informa que não
+        registra a parte do endereço onde fica sua localização arredondada.
       </p>
       <p>
         Alguns logos e fotos são carregados do site da ONG ou de onde ela os hospeda, que também
