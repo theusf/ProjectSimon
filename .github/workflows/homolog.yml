@@ -27,6 +27,8 @@ jobs:
     env:
       # Banco descartável: o Atlas não é usado aqui.
       MONGODB_URI: mongodb://127.0.0.1:27017/simon
+      # Liga os anúncios de teste do Google, que só existem aqui.
+      NEXT_PUBLIC_TEST_ADS: "1"
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
