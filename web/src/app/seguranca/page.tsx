@@ -4,47 +4,49 @@ import { TextPage } from "@/components/TextPage";
 
 export const metadata: Metadata = {
   title: "Segurança ao doar e adotar",
-  description: "Cuidados antes de doar, visitar ou adotar, e o que fazer ao ver maus-tratos.",
+  description: "Cuidados antes de doar para uma ONG, visitar um abrigo ou adotar um animal.",
   alternates: { canonical: "/seguranca" },
 };
 
 export default function Safety() {
   return (
-    <TextPage title="Segurança">
+    <TextPage
+      title="Segurança ao doar e adotar"
+      contact="Para informar um perfil suspeito ou o uso indevido do nome Padrinho"
+    >
+      <p>Alguns cuidados ajudam a evitar golpes e a proteger você e os animais.</p>
       <h2>Antes de doar</h2>
       <ul>
+        <li>Confirme a chave Pix no site ou no Instagram oficial da ONG.</li>
         <li>
-          O Padrinho não recebe doações para ONGs ou animais. Só pedimos Pix para os custos do site,
-          na página{" "}
+          Antes de concluir o pagamento, verifique se o nome do destinatário é o da ONG ou o de um
+          responsável por ela.
+        </li>
+        <li>Desconfie de pedidos com urgência e de perfis criados recentemente.</li>
+        <li>
+          O Padrinho não recebe doações em nome das ONGs. O único Pix do Padrinho é o da página{" "}
           <Link href="/apoie" className="link text-accent-strong">
             Apoie o projeto
           </Link>
-          . Qualquer outro pedido em nosso nome é falso.
+          , destinado aos custos do site.
         </li>
-        <li>Confirme a chave Pix no site ou no Instagram oficial da ONG.</li>
-        <li>Antes de concluir, confira se o nome de quem recebe é o da ONG ou de alguém dela.</li>
-        <li>Desconfie de pressa e de perfis recém-criados.</li>
       </ul>
-      <h2>Antes de visitar ou adotar</h2>
+      <h2>Antes de visitar</h2>
       <ul>
-        <li>Combine o dia e o horário com a ONG. Muitas não recebem visitas sem aviso.</li>
-        <li>Pergunte sobre vacinas, castração e a saúde do animal.</li>
-        <li>Desconfie de quem cobra adiantado para reservar ou entregar um animal.</li>
+        <li>Combine o dia e o horário com a ONG. Muitas não recebem visitas sem agendamento.</li>
+        <li>Confirme o endereço pelos canais oficiais da ONG.</li>
       </ul>
-      <h2>O que fazer ao ver maus-tratos?</h2>
+      <h2>Antes de adotar</h2>
+      <ul>
+        <li>Pergunte sobre vacinas, castração e o estado de saúde do animal.</li>
+        <li>Desconfie de cobranças antecipadas para reservar ou entregar um animal.</li>
+      </ul>
+      <h2>Em caso de maus-tratos</h2>
       <p>
-        Maltratar animais é crime. Se estiver acontecendo agora, ligue 190. Se já passou, registre
-        um boletim de ocorrência e guarde fotos, vídeos e o endereço. O Padrinho não recebe
-        denúncias.
+        Maltratar animais é crime. Em uma emergência, ligue para a Polícia Militar, no 190. Nos
+        demais casos, registre um boletim de ocorrência e guarde fotos, vídeos e o endereço. O
+        Padrinho não recebe denúncias.
       </p>
-      <h2>No site</h2>
-      <ul>
-        <li>Para buscar ONGs, não pedimos conta, senha nem dados de pagamento.</li>
-        <li>Sua localização é usada para calcular a distância, e nós não a guardamos.</li>
-        <li>
-          As senhas das contas de ONGs não chegam até nós, só um código calculado a partir delas.
-        </li>
-      </ul>
     </TextPage>
   );
 }

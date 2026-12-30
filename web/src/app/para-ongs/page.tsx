@@ -8,54 +8,54 @@ import { contactEmail } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Para ONGs de animais de Campinas e região",
   description:
-    "Uma página para ONGs de Campinas e região receberem apoio todo mês, sem cuidar de site nem de sistema. Em preparação: diga que quer participar.",
+    "Uma página para ONGs de Campinas e região receberem apoio mensal, sem precisar manter um site. Em preparação: demonstre interesse.",
   alternates: { canonical: "/para-ongs" },
 };
 
 const services = [
   {
     icon: HomeIcon,
-    title: "Sua página pronta",
-    text: "Com a história, as fotos e as formas de ajudar da sua ONG. Nós montamos e mantemos no ar.",
+    title: "Página própria",
+    text: "Com a história, as fotos e as formas de ajudar da sua ONG. Nós criamos e mantemos a página.",
   },
   {
     icon: RepeatIcon,
-    title: "Mensalidade organizada",
-    text: "O padrinho escolhe um valor e apoia todo mês. Nós cuidamos da cobrança.",
+    title: "Apoio mensal",
+    text: "O padrinho escolhe um valor e contribui todo mês. Nós cuidamos da cobrança.",
   },
   {
     icon: MegaphoneIcon,
     title: "Divulgação",
-    text: "Quem busca ONGs em Campinas e região encontra a sua. E o link da página serve para as suas redes.",
+    text: "Sua ONG aparece para quem busca em Campinas e região, e o link da página pode ser usado nas suas redes sociais.",
   },
 ];
 
 const steps = [
-  "Você escreve para a gente com o nome e a cidade da ONG.",
-  "Nós conversamos, tiramos dúvidas e mostramos a página.",
-  "Se a ONG concordar com as condições, o apadrinhamento é ligado quando estiver pronto.",
+  "Você envia um e-mail com o nome e a cidade da ONG.",
+  "Nós apresentamos a página e esclarecemos as dúvidas.",
+  "Se a ONG concordar com as condições, ativamos o apadrinhamento assim que ele estiver disponível.",
 ];
 
 const questions = [
   {
     question: "Já está funcionando?",
     answer:
-      "O site de busca, sim. O apadrinhamento ainda está em preparação, e as primeiras ONGs da região vão ajudar a definir como ele será.",
+      "A busca de ONGs, sim. O apadrinhamento está em preparação, e as primeiras ONGs participantes vão ajudar a definir como ele será.",
   },
   {
     question: "Quanto custa?",
     answer:
-      "Demonstrar interesse é grátis e não compromete a ONG. O preço do serviço ainda não foi definido, e você vai saber antes de decidir.",
+      "Demonstrar interesse é gratuito e não gera compromisso. O preço do serviço ainda não foi definido e será informado antes de qualquer decisão.",
   },
   {
     question: "Quanto a minha ONG vai receber?",
     answer:
-      "Depende de quantas pessoas apadrinharem, e isso ninguém pode garantir. Nós cuidamos da página, da cobrança e da divulgação.",
+      "O valor depende do número de padrinhos e das contribuições de cada um, por isso não é possível garantir uma quantia.",
   },
   {
     question: "Minha ONG já aparece no Padrinho. O que muda?",
     answer:
-      "Nada, se você não quiser. A busca continua gratuita, e o apadrinhamento só é ligado com a autorização da ONG.",
+      "Nada muda sem a sua autorização. A presença na busca continua gratuita, e o apadrinhamento só é ativado se a ONG concordar.",
   },
 ];
 
@@ -92,7 +92,7 @@ const Example = () => (
         height={740}
         className="aspect-video w-full rounded-xl object-cover"
       />
-      <p className="font-semibold text-xl">Sua ONG aqui</p>
+      <p className="font-semibold text-xl">Nome da sua ONG</p>
       <div className="grid grid-cols-3 gap-2 text-center">
         {[20, 40, 80].map((value) => (
           <span
@@ -123,11 +123,10 @@ export default function ForOngs() {
             Em preparação para Campinas e região
           </span>
           <h1 className="text-balance font-bold text-3xl md:text-4xl">
-            Você cuida dos animais. <span className="block">A gente cuida dos padrinhos.</span>
+            Você cuida dos animais. <span className="block">Nós cuidamos dos padrinhos.</span>
           </h1>
           <p className="text-lg">
-            Uma página para a sua ONG receber apoio todo mês, sem você precisar cuidar de site nem
-            de sistema.
+            Uma página para a sua ONG receber apoio mensal, sem precisar manter um site.
           </p>
           <Join />
         </div>
@@ -135,7 +134,7 @@ export default function ForOngs() {
       </section>
 
       <section className="flex flex-col gap-5">
-        <h2 className="typography--h3">O que vamos fazer pela sua ONG</h2>
+        <h2 className="typography--h3">O que oferecemos</h2>
         <ul className="grid gap-4 md:grid-cols-3">
           {services.map(({ icon: Icon, title, text }) => (
             <li key={title} className="flex flex-col gap-2 rounded-2xl border p-6">
@@ -179,7 +178,7 @@ export default function ForOngs() {
       {contactEmail && (
         <section className="flex flex-col items-start gap-4 rounded-2xl border p-6 md:p-8">
           <HeartIcon className="size-8 text-accent-strong" />
-          <h2 className="typography--h3">Vamos começar pela sua ONG?</h2>
+          <h2 className="typography--h3">Sua ONG quer participar?</h2>
           <Join />
         </section>
       )}
