@@ -8,10 +8,15 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  // O site aberto só atende em padrinhopet.com.br, ligado ao Worker no painel do Cloudflare.
+  "workers_dev": false,
+  "preview_urls": false,
   // Vira o Worker "padrinho-homolog", separado do site de verdade.
   // O bloqueio por IP roda antes de tudo, inclusive das imagens e do cache.
   "env": {
     "homolog": {
+      "workers_dev": true,
+      "preview_urls": true,
       "main": "homolog-worker.js",
       "assets": {
         "directory": ".open-next/assets",
