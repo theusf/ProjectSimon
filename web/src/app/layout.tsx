@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
+import { pages } from "@/lib/pages";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -27,10 +28,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </nav>
         </header>
         <main className="mx-auto max-w-7xl p-4">{children}</main>
-        <footer className="mx-auto max-w-7xl p-4 text-muted text-sm">
-          <Link href="/privacidade" className="link text-muted">
-            Privacidade
-          </Link>
+        <footer className="mx-auto max-w-7xl p-4 text-sm">
+          <nav aria-label="Sobre o site" className="flex flex-wrap gap-x-4 gap-y-3">
+            {pages.map(({ path, title }) => (
+              <Link key={path} href={path} className="link text-muted">
+                {title}
+              </Link>
+            ))}
+          </nav>
         </footer>
       </body>
     </html>

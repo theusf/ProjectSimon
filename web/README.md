@@ -29,7 +29,7 @@ A senha passa por PBKDF2 (600 mil iterações) no navegador, e o servidor guarda
 1. Em `.env.local`, preencha `MONGODB_URI`, `DB_USER` e `DB_PASS`. O build lê o banco do seu computador,
    então seu IP precisa estar liberado no Atlas.
 2. Preencha `SITE_URL` quando o site puder aparecer no Google. Vazio, ele pede para não ser indexado.
-3. Preencha `CONTACT_EMAIL` para ONGs pedirem correção ou remoção.
+3. Preencha `CONTACT_EMAIL` para ONGs pedirem correção ou remoção. Vazio, as páginas ficam sem contato.
 
 ```bash
 bunx wrangler login
