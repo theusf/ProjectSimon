@@ -17,11 +17,11 @@ export default function Terms() {
         Reunimos informações sobre ONGs de proteção animal para facilitar a busca. O uso é gratuito.
         Não recebemos doações para as ONGs, não intermediamos adoções e não falamos em nome delas.
       </p>
-      <h2>Apoio ao site</h2>
+      <h2>Apoio ao projeto</h2>
       <p>
         O Pix da página{" "}
         <Link href="/apoie" className="link text-accent-strong">
-          Apoie o site
+          Apoie o projeto
         </Link>{" "}
         paga os custos do Padrinho, como o domínio e o registro da marca, e não é repassado a ONGs.
         É voluntário e não dá nada em troca.

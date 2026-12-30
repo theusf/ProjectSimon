@@ -1,4 +1,4 @@
-// Chave Pix para apoiar o site. É o único lugar para preencher ou trocar.
+// Chave Pix para apoiar o projeto. É o único lugar para preencher ou trocar.
 // Telefone vai com +55 e CPF só com números.
 export const pixKey = "";
 

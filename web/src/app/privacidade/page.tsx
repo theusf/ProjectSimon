@@ -46,7 +46,7 @@ export default function Privacy() {
         recebe seu endereço IP. Links para mapa, redes sociais e WhatsApp seguem as regras desses
         serviços.
       </p>
-      <h2>Se você apoiar o site</h2>
+      <h2>Se você apoiar o projeto</h2>
       <p>
         O Pix é feito no app do seu banco. Nós vemos o que aparece no extrato, como seu nome, o
         valor e a mensagem, e não publicamos esses dados.

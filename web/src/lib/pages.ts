@@ -2,7 +2,7 @@
 export const pages = [
   { path: "/sobre", title: "Sobre nós", group: "Padrinho" },
   { path: "/seguranca", title: "Segurança", group: "Padrinho" },
-  { path: "/apoie", title: "Apoie o site", group: "Padrinho" },
+  { path: "/apoie", title: "Apoie o projeto", group: "Padrinho" },
   { path: "/termos", title: "Termos de uso", group: "Informações" },
   { path: "/privacidade", title: "Privacidade", group: "Informações" },
 ];

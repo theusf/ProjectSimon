@@ -17,7 +17,7 @@ export default function Safety() {
           O Padrinho não recebe doações para ONGs ou animais. Só pedimos Pix para os custos do site,
           na página{" "}
           <Link href="/apoie" className="link text-accent-strong">
-            Apoie o site
+            Apoie o projeto
           </Link>
           . Qualquer outro pedido em nosso nome é falso.
         </li>

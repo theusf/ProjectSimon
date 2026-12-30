@@ -41,7 +41,7 @@ Antes de criar um componente ou repetir classes, veja se ele já tem um pronto.
    então seu IP precisa estar liberado no Atlas.
 2. Preencha `SITE_URL` quando o site puder aparecer no Google. Vazio, ele pede para não ser indexado.
 3. Preencha `CONTACT_EMAIL` para ONGs pedirem correção ou remoção. Vazio, as páginas ficam sem contato.
-4. A chave Pix da página "Apoie o site" fica em `src/lib/pix.ts`. O QR code sai dela.
+4. A chave Pix da página "Apoie o projeto" fica em `src/lib/pix.ts`. O QR code sai dela.
 
 ```bash
 bunx wrangler login
