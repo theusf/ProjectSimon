@@ -39,4 +39,6 @@ Pensando nisso levantamos maneiras de como aplicar a tecnologia para ajudar essa
 
 TRABALHO DE CONCLUSÃO DO CURSO DE DESENVOLVIMENTO DE SISTEMAS DO COLÉGIO TÉCNICO DE CAMPINAS
 
+## 📄 Licença
 
+Todos os direitos reservados. O código está público só para consulta: veja [LICENSE](LICENSE).

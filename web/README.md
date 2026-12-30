@@ -84,3 +84,7 @@ Todo merge na `main` que mexe em `web/` publica o Worker `padrinho-homolog` pela
 
 Ainda falta: recuperação de senha, limite de tentativas de login, pagamento e painel de aprovação.
 O MER está em `../docs/MER.md`.
+
+## Licença
+
+Todos os direitos reservados: veja [`../LICENSE`](../LICENSE).
