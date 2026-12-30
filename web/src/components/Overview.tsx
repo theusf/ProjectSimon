@@ -10,10 +10,10 @@ function Chart(props: { icon: ReactNode; title: string; slug: string; data: Comp
   const { value, ...strip } = props.data;
   return (
     <div className="min-w-0 flex-1 basis-60">
-      <h4 className="flex items-center gap-2 text-muted text-sm">
+      <p className="flex items-center gap-2 text-muted text-sm">
         {props.icon}
         {props.title}
-      </h4>
+      </p>
       <p className="font-semibold text-xl">{value}</p>
       <DotStrip {...strip} current={props.slug} />
     </div>

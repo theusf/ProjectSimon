@@ -10,6 +10,7 @@ export function OngLogo({ name, src }: { name: string; src?: string | null }) {
         <img
           src={src}
           alt=""
+          loading="lazy"
           referrerPolicy="no-referrer"
           className="size-full object-contain p-1"
         />

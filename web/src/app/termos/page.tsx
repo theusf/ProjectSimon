@@ -4,6 +4,7 @@ import { TextPage } from "@/components/TextPage";
 
 export const metadata: Metadata = {
   title: "Termos de uso",
+  description: "O que o Padrinho faz, de onde vêm as informações das ONGs e os limites do site.",
   alternates: { canonical: "/termos" },
 };
 

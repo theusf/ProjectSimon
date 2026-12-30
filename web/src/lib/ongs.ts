@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { withDb } from "./db";
 import type { HelpWay } from "./help";
+import { distanceKm } from "./search";
 import { slugify } from "./text";
 
 // Só o que pode aparecer no site: nada de dono, status ou conta de pagamento.
@@ -53,4 +54,19 @@ export async function listCities() {
   return [...cities]
     .map(([slug, name]) => ({ slug, name }))
     .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+}
+
+// As 3 cidades com ONGs mais perto desta, medidas entre as próprias ONGs.
+export async function listNearbyCities(slug: string) {
+  const ongs = await listOngs();
+  const here = ongs.filter((ong) => slugify(ong.city) === slug);
+  return (await listCities())
+    .filter((city) => city.slug !== slug)
+    .map((city) => {
+      const there = ongs.filter((ong) => slugify(ong.city) === city.slug);
+      const km = Math.min(...here.flatMap((a) => there.map((b) => distanceKm(a, b))));
+      return { ...city, count: there.length, km };
+    })
+    .sort((a, b) => a.km - b.km)
+    .slice(0, 3);
 }
