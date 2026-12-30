@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { TextPage } from "@/components/TextPage";
 
 export const metadata: Metadata = {
@@ -12,7 +13,14 @@ export default function Safety() {
     <TextPage title="Segurança">
       <h2>Antes de doar</h2>
       <ul>
-        <li>O Padrinho não recebe doações nem pede Pix. Quem pedir em nosso nome está mentindo.</li>
+        <li>
+          O Padrinho não recebe doações para ONGs ou animais. Só pedimos Pix para os custos do site,
+          na página{" "}
+          <Link href="/apoie" className="link text-accent-strong">
+            Apoie o site
+          </Link>
+          . Qualquer outro pedido em nosso nome é falso.
+        </li>
         <li>Confirme a chave Pix no site ou no Instagram oficial da ONG.</li>
         <li>Antes de concluir, confira se o nome de quem recebe é o da ONG ou de alguém dela.</li>
         <li>Desconfie de pressa e de perfis recém-criados.</li>
