@@ -15,6 +15,22 @@ export function JsonLd({ graph }: { graph: (url: string) => Json[] }) {
   );
 }
 
+export const itemList = (
+  url: string,
+  name: string,
+  ongs: { name: string; slug: string }[],
+): Json => ({
+  "@type": "ItemList",
+  name,
+  numberOfItems: ongs.length,
+  itemListElement: ongs.map((ong, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: ong.name,
+    url: `${url}/ongs/${ong.slug}`,
+  })),
+});
+
 // O caminho até a página, como ["ONGs em Campinas", "/campinas"].
 export const breadcrumb = (url: string, trail: [name: string, path: string][]): Json => ({
   "@type": "BreadcrumbList",

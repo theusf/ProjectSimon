@@ -37,7 +37,9 @@ export function AdoptDog() {
       <h2>Quanto custa adotar?</h2>
       <p>
         O GAAR pede R$ 100 e aceita adotantes a partir de 18 anos. A AAAC pede R$ 50 e idade acima
-        de 21. O valor ajuda a cuidar dos próximos animais. Nas outras, pergunte antes.
+        de 21. O valor ajuda a cuidar dos próximos animais. Nas outras, pergunte antes. Prefere um
+        gato? Veja{" "}
+        <PostLink href="/blog/adotar-gato-em-campinas">onde adotar e quanto custa</PostLink>.
       </p>
       <h2>O que ter em casa no primeiro dia?</h2>
       <ul>
@@ -53,7 +55,8 @@ export function AdoptDog() {
         comer, vomitar ou tiver diarreia, fale com um veterinário.
       </p>
       <p>
-        <PostLink href="/campinas">Veja todas as ONGs de animais em Campinas</PostLink>
+        Veja todas as <PostLink href="/campinas">ONGs de animais em Campinas</PostLink> ou{" "}
+        <PostLink href="/regiao-metropolitana-de-campinas">na região</PostLink>.
       </p>
       <p className="text-muted text-sm">
         Fontes: <PostLink href="https://gaarcampinas.org/feiras-de-adocao">GAAR</PostLink>,{" "}

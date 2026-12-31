@@ -1,35 +1,29 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { BlogNav } from "@/components/BlogNav";
+import { breadcrumb, JsonLd } from "@/components/JsonLd";
+import { PostCard, PostGrid } from "@/components/PostCard";
 import { posts } from "@/posts";
 
 export const metadata: Metadata = {
-  title: "Blog",
+  title: "Blog: adoção e ajuda a animais em Campinas",
   description: "Guias curtos para adotar, cuidar e ajudar animais em Campinas e região.",
   alternates: { canonical: "/blog" },
 };
 
 export default function Blog() {
+  const [first, ...others] = posts;
   return (
-    <div className="py-4">
-      <h1 className="typography--h3 mb-6">Blog</h1>
-      <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        {posts.map(({ slug, title, description, image }) => (
-          <li key={slug}>
-            <Link href={`/blog/${slug}`} className="group flex flex-col gap-2">
-              {/* biome-ignore lint/performance/noImgElement: já está no tamanho certo */}
-              <img
-                src={image.src}
-                alt=""
-                width={1344}
-                height={740}
-                className="h-auto w-full rounded-xl"
-              />
-              <h2 className="mt-1 font-semibold text-lg group-hover:underline">{title}</h2>
-              <p className="text-muted text-sm">{description}</p>
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <div className="flex flex-col gap-8 py-4">
+      <JsonLd graph={(url) => [breadcrumb(url, [["Blog", "/blog"]])]} />
+      <header className="flex flex-col gap-4">
+        <h1 className="typography--h3">Blog do Padrinho</h1>
+        <BlogNav />
+      </header>
+      <PostCard post={first} featured />
+      <section className="border-t pt-8">
+        <h2 className="typography--h5 mb-4">Mais artigos</h2>
+        <PostGrid posts={others} />
+      </section>
     </div>
   );
 }

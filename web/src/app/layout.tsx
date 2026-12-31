@@ -11,9 +11,9 @@ const fairly = localFont({ src: "../fonts/fairlyoddfont.woff2", variable: "--fon
 
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
-  title: { default: "Padrinho: ONGs de animais em Campinas e região", template: "%s | Padrinho" },
+  title: { default: "ONGs de animais em Campinas e região | Padrinho", template: "%s | Padrinho" },
   description:
-    "Encontre ONGs de proteção animal em Campinas e região, com endereço, site e redes sociais.",
+    "Encontre ONGs de animais perto de você em Campinas e em toda a região (RMC): onde adotar, doar e ser voluntário, com endereço e contatos.",
   openGraph: {
     siteName: "Padrinho",
     locale: "pt_BR",
@@ -44,14 +44,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/">
               <Logo className="text-3xl" />
             </Link>
-            <div className="flex gap-4 text-sm uppercase sm:gap-6">
-              <Link href="/blog" className="link font-extrabold text-accent-foreground">
-                Blog
-              </Link>
-              <Link href="/apoie" className="link font-extrabold text-accent-foreground">
-                Apoie o projeto
-              </Link>
-            </div>
+            <Link
+              href="/apoie"
+              className="link font-extrabold text-accent-foreground text-sm uppercase"
+            >
+              Apoie o projeto
+            </Link>
             {/* "SOU ONG" (link para /painel, com OngIcon) volta quando o banco aceitar o Cloudflare. */}
           </nav>
         </header>

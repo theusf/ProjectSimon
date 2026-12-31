@@ -24,6 +24,12 @@ Só a área da ONG (`/entrar`, `/ongs/nova`, `/painel`) usa o banco com o site n
 
 A senha passa por PBKDF2 (600 mil iterações) no navegador, e o servidor guarda só um hash do resultado.
 
+## Blog
+
+Cada artigo é um componente em `src/posts/`, com os dados (categoria, foto, datas) em `src/posts/index.ts`. A página
+do artigo, a da categoria (`/blog/categoria/...`), o sitemap e "Mais no blog" saem dessa lista. As lojas parceiras ficam
+em `src/lib/partners.ts`; vazia, a caixa de compras não aparece.
+
 ## HeroUI
 
 Os componentes e estilos vêm do [HeroUI v3](https://heroui.com/en/docs/react/getting-started/design-principles).
@@ -40,7 +46,7 @@ Antes de criar um componente ou repetir classes, veja se ele já tem um pronto.
 1. Em `.env.local`, preencha `MONGODB_URI`, `DB_USER` e `DB_PASS`. O build lê o banco do seu computador,
    então seu IP precisa estar liberado no Atlas.
 2. Preencha `SITE_URL` quando o site puder aparecer no Google. Vazio, ele pede para não ser indexado.
-3. Preencha `CONTACT_EMAIL` para ONGs pedirem correção ou remoção. Vazio, as páginas ficam sem contato.
+3. Preencha `CONTACT_EMAIL` para ONGs pedirem correção ou remoção. Vazio, as páginas ficam sem contato e `/contato` não existe.
 4. A chave Pix da página "Apoie o projeto" fica em `src/lib/pix.ts`. O QR code sai dela.
 
 ```bash
@@ -55,6 +61,9 @@ bun run deploy
   Até lá, o link "SOU ONG" fica fora do topo (`src/app/layout.tsx`), mas `/entrar` continua existindo.
 - O plano gratuito permite 10 ms de CPU por requisição. As páginas públicas cabem; a área da ONG abre
   uma conexão com o banco a cada acesso e pode passar do limite (erro 1102).
+
+- Páginas isca (`src/lib/bait.ts`): o robô que ignora o `robots.txt` e abre uma delas fica 24 horas sem acessar o site.
+  Para liberar um IP antes, apague o registro no KV `padrinho-banidos`.
 
 ## Produção
 

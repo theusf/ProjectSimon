@@ -45,14 +45,18 @@ export function Donate() {
       <ul>
         <li>
           Junte tampinhas plásticas e lacres de latinha para a{" "}
-          <PostLink href="/ongs/gatos-da-lagoa-taquaral">Gatos da Lagoa Taquaral</PostLink>. A
+          <PostLink href="/blog/gatos-da-lagoa-do-taquaral">Gatos da Lagoa Taquaral</PostLink>. A
           coleta fica no Portão 3 do parque.
         </li>
         <li>Ofereça lar temporário ou ajude em uma feira de adoção.</li>
-        <li>Compartilhe os animais que esperam um lar.</li>
+        <li>
+          Compartilhe os animais que esperam um lar, ou{" "}
+          <PostLink href="/blog/adotar-cachorro-em-campinas">adote um cachorro</PostLink>.
+        </li>
       </ul>
       <p>
-        <PostLink href="/campinas">Veja como ajudar cada ONG de Campinas</PostLink>
+        Veja como ajudar cada <PostLink href="/campinas">ONG de Campinas</PostLink> ou{" "}
+        <PostLink href="/regiao-metropolitana-de-campinas">da região</PostLink>.
       </p>
       <p className="text-muted text-sm">
         Fontes: <PostLink href="https://gaarcampinas.org/quero-doar">GAAR</PostLink>,{" "}

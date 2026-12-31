@@ -52,7 +52,8 @@ export function AdoptCat() {
         Guarde um pouco todo mês. Uma emergência pode passar de R$ 1.500, e é ela que costuma pesar.
       </p>
       <p>
-        <PostLink href="/campinas">Veja todas as ONGs de animais em Campinas</PostLink>
+        Veja todas as <PostLink href="/campinas">ONGs de animais em Campinas</PostLink> ou{" "}
+        <PostLink href="/regiao-metropolitana-de-campinas">na região</PostLink>.
       </p>
       <p className="text-muted text-sm">
         Os preços são estimativas de 2026, e não só de Campinas. Fontes:{" "}
