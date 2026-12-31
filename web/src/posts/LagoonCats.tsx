@@ -14,8 +14,7 @@ export function LagoonCats() {
       <h2>Por que há tantos gatos na Lagoa?</h2>
       <p>
         Há gatos no parque há mais de 30 anos, e parte deles foi abandonada pelos antigos donos. A
-        ONG já chegou a cuidar de mais de 550 ao mesmo tempo. Com castração e adoção, esse número
-        caiu.
+        ONG já chegou a cuidar de mais de 550 ao mesmo tempo. Muitos foram adotados.
       </p>
       <h2>O que a ONG faz?</h2>
       <ul>
