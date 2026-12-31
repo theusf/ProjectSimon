@@ -54,6 +54,8 @@ function isWelcome(request: Request) {
 }
 
 export async function isBanned(request: Request, bans: Bans) {
+  // Um buscador ou uma IA pode dividir o IP com um robô banido.
+  if (isWelcome(request)) return false;
   const ip = request.headers.get("cf-connecting-ip");
   // Se a lista falhar, o site continua aberto.
   return ip ? (await bans.get(network(ip)).catch(() => null)) !== null : false;
