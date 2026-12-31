@@ -24,6 +24,12 @@ Só a área da ONG (`/entrar`, `/ongs/nova`, `/painel`) usa o banco com o site n
 
 A senha passa por PBKDF2 (600 mil iterações) no navegador, e o servidor guarda só um hash do resultado.
 
+## Blog
+
+Cada artigo é um componente em `src/posts/`, com os dados (categoria, foto, datas) em `src/posts/index.ts`. A página
+do artigo, a da categoria (`/blog/categoria/...`), o sitemap e "Mais no blog" saem dessa lista. As lojas parceiras ficam
+em `src/lib/partners.ts`; vazia, a caixa de compras não aparece.
+
 ## HeroUI
 
 Os componentes e estilos vêm do [HeroUI v3](https://heroui.com/en/docs/react/getting-started/design-principles).
