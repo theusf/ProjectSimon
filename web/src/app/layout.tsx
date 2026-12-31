@@ -11,9 +11,9 @@ const fairly = localFont({ src: "../fonts/fairlyoddfont.woff2", variable: "--fon
 
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
-  title: { default: "Padrinho: ONGs de animais em Campinas e região", template: "%s | Padrinho" },
+  title: { default: "ONGs de animais em Campinas e região | Padrinho", template: "%s | Padrinho" },
   description:
-    "Encontre ONGs de proteção animal em Campinas e região, com endereço, site e redes sociais.",
+    "Encontre ONGs de animais perto de você em Campinas e em toda a região (RMC): onde adotar, doar e ser voluntário, com endereço e contatos.",
   openGraph: {
     siteName: "Padrinho",
     locale: "pt_BR",

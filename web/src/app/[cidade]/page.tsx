@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CityGuide } from "@/components/CityGuide";
 import { Directory, DirectoryView } from "@/components/Directory";
-import { breadcrumb, JsonLd } from "@/components/JsonLd";
+import { breadcrumb, itemList, JsonLd } from "@/components/JsonLd";
 import { listCities, listNearbyCities, listOngs } from "@/lib/ongs";
 import { shorten, slugify } from "@/lib/text";
 
@@ -47,20 +47,7 @@ export default async function CityPage({ params }: PageProps<"/[cidade]">) {
   return (
     <>
       <JsonLd
-        graph={(url) => [
-          breadcrumb(url, [[title, `/${cidade}`]]),
-          {
-            "@type": "ItemList",
-            name: title,
-            numberOfItems: ongs.length,
-            itemListElement: ongs.map((ong, index) => ({
-              "@type": "ListItem",
-              position: index + 1,
-              name: ong.name,
-              url: `${url}/ongs/${ong.slug}`,
-            })),
-          },
-        ]}
+        graph={(url) => [breadcrumb(url, [[title, `/${cidade}`]]), itemList(url, title, ongs)]}
       />
       <Suspense fallback={<DirectoryView {...props} params={{}} />}>
         <Directory {...props} />

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { listCities } from "@/lib/ongs";
 import { pages } from "@/lib/pages";
+import { regionPath } from "@/lib/region";
 import { Logo } from "./Logo";
 
 const groups = [...new Set(pages.map((page) => page.group))];
@@ -48,7 +49,10 @@ export async function Footer() {
         {cities.length > 0 && (
           <FooterNav
             title="ONGs de animais em"
-            links={cities.map(({ slug, name }) => ({ path: `/${slug}`, title: name }))}
+            links={[
+              ...cities.map(({ slug, name }) => ({ path: `/${slug}`, title: name })),
+              { path: regionPath, title: "Toda a região" },
+            ]}
             className="max-lg:col-span-full"
             listClass="grid-cols-2 font-brand md:grid-cols-3"
           />
