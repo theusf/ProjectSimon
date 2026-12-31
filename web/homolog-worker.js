@@ -1,21 +1,9 @@
 // Entrada só da homologação: ninguém passa sem estar na lista do secret HOMOLOG_IP do Worker.
 // Com * na lista, abre para qualquer pessoa.
-import app from "./.open-next/worker.js";
+import { network } from "./src/lib/bait";
+import app from "./worker.js";
 
-export * from "./.open-next/worker.js";
-
-// Em IPv6, o fim do endereço muda sozinho; os 4 primeiros blocos identificam a rede da casa.
-function network(ip) {
-  if (!ip.includes(":")) return ip;
-  const [head, tail] = ip.toLowerCase().split("::");
-  const start = head ? head.split(":") : [];
-  const end = tail ? tail.split(":") : [];
-  const zeros = tail === undefined ? 0 : Math.max(0, 8 - start.length - end.length);
-  return [...start, ...Array(zeros).fill("0"), ...end]
-    .slice(0, 4)
-    .map((block) => block.replace(/^0+(?=.)/, ""))
-    .join(":");
-}
+export * from "./worker.js";
 
 export default {
   fetch(request, env, ctx) {
