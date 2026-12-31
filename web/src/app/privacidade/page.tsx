@@ -12,7 +12,7 @@ export default function Privacy() {
   return (
     <TextPage
       title="Privacidade"
-      updated="30 de dezembro de 2026"
+      updated="31 de dezembro de 2026"
       contact="Para exercer seus direitos ou tirar dúvidas sobre seus dados"
     >
       <p>
@@ -43,6 +43,11 @@ export default function Privacy() {
         O site é hospedado na Cloudflare, que recebe dados técnicos de cada acesso, como o endereço
         IP e a página visitada, para entregar e proteger o site. Esses dados podem ser tratados fora
         do Brasil.
+      </p>
+      <p>
+        Para barrar robôs que ignoram as regras do site, guardamos por 24 horas o endereço IP de
+        quem abre páginas proibidas a eles. Depois desse prazo, o registro é apagado
+        automaticamente.
       </p>
       <p>
         Para medir as visitas, usamos o Cloudflare Web Analytics, que não utiliza cookies. Ele

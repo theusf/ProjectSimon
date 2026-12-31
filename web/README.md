@@ -56,6 +56,9 @@ bun run deploy
 - O plano gratuito permite 10 ms de CPU por requisição. As páginas públicas cabem; a área da ONG abre
   uma conexão com o banco a cada acesso e pode passar do limite (erro 1102).
 
+- Páginas isca (`src/lib/bait.ts`): o robô que ignora o `robots.txt` e abre uma delas fica 24 horas sem acessar o site.
+  Para liberar um IP antes, apague o registro no KV `padrinho-banidos`.
+
 ## Produção
 
 O site aberto é o Worker `padrinho`, publicado só pela GitHub Action "Produção"

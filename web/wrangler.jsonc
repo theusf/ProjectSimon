@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "padrinho",
-  "main": ".open-next/worker.js",
+  "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
@@ -10,6 +10,8 @@
   },
   // O site aberto só atende em padrinhopet.com.br, ligado ao Worker no painel do Cloudflare.
   "workers_dev": false,
+  // Redes que abriram uma página isca (src/lib/bait.ts). Cada registro some sozinho em 24 horas.
+  "kv_namespaces": [{ "binding": "BANS", "id": "395014f9fd914b759e82d85639b1fa61" }],
   "preview_urls": false,
   // Vira o Worker "padrinho-homolog", separado do site de verdade.
   // O bloqueio por IP roda antes de tudo, inclusive das imagens e do cache.
@@ -18,6 +20,7 @@
       "workers_dev": true,
       "preview_urls": true,
       "main": "homolog-worker.js",
+      "kv_namespaces": [{ "binding": "BANS", "id": "ea644bf5e3334899b32358e0189f5661" }],
       "assets": {
         "directory": ".open-next/assets",
         "binding": "ASSETS",
