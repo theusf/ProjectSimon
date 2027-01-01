@@ -27,7 +27,7 @@ export function Donate() {
           produtos de limpeza.
         </li>
       </ul>
-      <h2>Onde entregar?</h2>
+      <h2>Onde entregar doações para ONGs de animais?</h2>
       <ul>
         <li>
           GAAR: na Petcamp de Barão Geraldo (Av. Albino José Barbosa de Oliveira, 948). A loja

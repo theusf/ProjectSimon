@@ -8,7 +8,7 @@ export function AdoptCat() {
         Conte com R$ 250 a R$ 720 para receber o gato e R$ 135 a R$ 200 por mês de ração e areia.
         Veterinário e imprevistos ficam por fora.
       </p>
-      <h2>Onde adotar um gato em Campinas?</h2>
+      <h2>Quais ONGs têm gatos para adoção em Campinas?</h2>
       <ul>
         <li>
           <PostLink href="/ongs/gatos-da-lagoa-taquaral">Gatos da Lagoa Taquaral</PostLink>: gatos
@@ -38,7 +38,7 @@ export function AdoptCat() {
         peça um orçamento.
       </p>
       <ShopBox />
-      <h2>Quanto custa por mês?</h2>
+      <h2>Quanto custa um gato por mês?</h2>
       <ul>
         <li>Ração premium: R$ 90 a R$ 130</li>
         <li>Areia: R$ 45 a R$ 70</li>

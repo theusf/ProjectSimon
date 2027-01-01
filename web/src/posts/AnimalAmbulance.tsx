@@ -10,21 +10,21 @@ export function AnimalAmbulance() {
         <strong>156</strong>, de segunda a sexta, das 8h às 17h. À noite, nos fins de semana e nos
         feriados, ligue para <strong>(19) 99398-4517</strong>. O serviço é gratuito.
       </p>
-      <h2>O que é o Samu Animal?</h2>
+      <h2>O que é o Samu Animal de Campinas?</h2>
       <p>
         É uma ambulância da Prefeitura de Campinas com equipe para dar os primeiros socorros e
         recolher cães e gatos de rua em emergência. Funciona desde 2017 e faz parte do Departamento
         de Proteção e Bem-Estar Animal (DPBEA). Em 2025, resgatou 836 animais.
       </p>
-      <h2>Quando ele atende?</h2>
-      <p>As três coisas precisam ser verdade:</p>
+      <h2>Como funciona o Samu Animal em Campinas?</h2>
+      <p>Ele atende quando as três coisas são verdade:</p>
       <ul>
         <li>é um cão ou gato sem tutor;</li>
         <li>ele está em local público, como rua ou praça;</li>
         <li>o caso é grave: atropelamento, ferimento sério ou risco de morte.</li>
       </ul>
       <p>Se o animal tem tutor, quem deve levar ao veterinário é o tutor.</p>
-      <h2>O que dizer na ligação?</h2>
+      <h2>O que dizer ao chamar o Samu Animal?</h2>
       <p>
         Diga se é cão ou gato, o que aconteceu e o endereço exato, com um ponto de referência. A
         equipe faz perguntas para decidir a prioridade, e o tempo de chegada pode variar.

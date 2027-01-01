@@ -5,7 +5,7 @@ import { PostCard, PostGrid } from "@/components/PostCard";
 import { posts } from "@/posts";
 
 export const metadata: Metadata = {
-  title: "Blog: adoção e ajuda a animais em Campinas",
+  title: "Blog sobre adoção e ajuda a animais em Campinas",
   description: "Guias curtos para adotar, cuidar e ajudar animais em Campinas e região.",
   alternates: { canonical: "/blog" },
 };
@@ -16,7 +16,7 @@ export default function Blog() {
     <div className="flex flex-col gap-8 py-4">
       <JsonLd graph={(url) => [breadcrumb(url, [["Blog", "/blog"]])]} />
       <header className="flex flex-col gap-4">
-        <h1 className="typography--h3">Blog do Padrinho</h1>
+        <h1 className="font-brand text-4xl">BLOG</h1>
         <BlogNav />
       </header>
       <PostCard post={first} featured />

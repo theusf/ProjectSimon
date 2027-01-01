@@ -26,7 +26,7 @@ export type Category = keyof typeof categories;
 export type Post = {
   slug: string;
   category: Category;
-  title: string; // comece pelo que se busca no Google, com a cidade; até 50 caracteres. O slug não muda depois de publicado
+  title: string; // a frase que se busca no Google, com o lugar, sem dois-pontos; até 50 caracteres. O slug não muda depois de publicado
   description: string;
   image: { src: string; alt: string };
   minutes: number; // tempo de leitura: cerca de 200 palavras por minuto
@@ -42,7 +42,7 @@ export const posts: Post[] = [
   {
     slug: "gatos-da-lagoa-do-taquaral",
     category: "como-ajudar",
-    title: "Gatos da Lagoa do Taquaral: como ajudar e adotar",
+    title: "Como ajudar os gatos da Lagoa do Taquaral",
     description:
       "Cerca de 250 gatos vivem na Lagoa do Taquaral, em Campinas. Veja como doar, adotar ou ser voluntário na ONG que cuida deles.",
     image: { src: "/blog/gatos-da-lagoa.webp", alt: "Um gato rajado de olhos verdes ao ar livre" },
@@ -54,7 +54,7 @@ export const posts: Post[] = [
   {
     slug: "samu-animal-campinas",
     category: "emergencia",
-    title: "Samu Animal Campinas: telefone e como chamar",
+    title: "Como chamar o Samu Animal em Campinas",
     description:
       "Telefones do Samu Animal, quando ele atende, como denunciar maus-tratos e as leis de Campinas.",
     image: { src: "/blog/samu-animal.webp", alt: "Um cachorro preto e branco olha para a câmera" },
@@ -66,7 +66,7 @@ export const posts: Post[] = [
   {
     slug: "adotar-cachorro-em-campinas",
     category: "adocao",
-    title: "Adoção de cachorro em Campinas: onde e como adotar",
+    title: "Onde adotar um cachorro em Campinas",
     description:
       "Feiras de adoção em Campinas, documentos, taxas e o que ter em casa antes de levar um cachorro.",
     image: { src: "/blog/cachorro.webp", alt: "Um cachorro branco e marrom de boca aberta" },
@@ -78,7 +78,7 @@ export const posts: Post[] = [
   {
     slug: "adotar-gato-em-campinas",
     category: "adocao",
-    title: "Adoção de gatos em Campinas: onde adotar e custos",
+    title: "Onde adotar um gato em Campinas",
     description:
       "ONGs com gatos para adoção em Campinas e quanto custam a chegada e cada mês com um gato.",
     image: { src: "/blog/gato.webp", alt: "Um gato branco e preto deitado olha para a câmera" },
@@ -90,7 +90,7 @@ export const posts: Post[] = [
   {
     slug: "o-que-doar-para-ong-de-animais",
     category: "como-ajudar",
-    title: "Doação para ONG de animais em Campinas: o que doar",
+    title: "O que doar para ONGs de animais em Campinas",
     description:
       "O que as ONGs de animais de Campinas pedem, onde entregar e como ajudar sem gastar.",
     image: { src: "/blog/doar.webp", alt: "Um filhote de gato levanta a pata" },
