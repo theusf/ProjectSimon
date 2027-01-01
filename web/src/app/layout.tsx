@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Logo } from "@/components/Logo";
+import { VisitCounter } from "@/components/VisitCounter";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -30,9 +31,6 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
   robots: siteUrl ? undefined : { index: false },
 };
-// Conta as visitas no Cloudflare, sem cookies. Só a produção define o código, que é público.
-const analytics = process.env.NEXT_PUBLIC_ANALYTICS_TOKEN;
-
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -55,14 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </header>
         <main className="mx-auto max-w-7xl p-4">{children}</main>
         <Footer />
-        {/* spa: false conta só a abertura do site, e não cada busca. */}
-        {analytics && (
-          <script
-            type="module"
-            src="https://static.cloudflareinsights.com/beacon.min.js"
-            data-cf-beacon={JSON.stringify({ token: analytics, spa: false })}
-          />
-        )}
+        <VisitCounter />
       </body>
     </html>
   );
