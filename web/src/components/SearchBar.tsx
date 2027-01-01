@@ -1,13 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { isAllowed, locate, locateOnArrival } from "@/lib/location";
+import { isAllowed, locate, locateOnArrival, type Near } from "@/lib/location";
 import { placeName } from "@/lib/place";
 import { PinIcon, SearchIcon } from "./Icons";
 
-type Search = (params: Record<string, string>) => void;
 // `onArrival`: recebe a localização logo ao abrir a página. Sem ela, nada é pedido antes da busca.
-type Props = { q: string; where: string; onSearch: Search; onArrival?: Search };
+type Props = {
+  q: string;
+  where: string;
+  onSearch: (params: { q: string; where: string }, near?: Near) => void;
+  onArrival?: (near: Near) => void;
+};
 
 // Local vazio significa "perto de mim".
 export function SearchBar({ q, where, onSearch, onArrival }: Props) {
@@ -39,11 +43,11 @@ export function SearchBar({ q, where, onSearch, onArrival }: Props) {
     setLocating(true);
     try {
       const near = await locate();
-      onSearch({ q, ...near });
+      onSearch({ q, where }, near);
       placeName(near.lat, near.lng).then(setPlace);
     } catch {
       setError("Não conseguimos sua localização. Digite um bairro ou uma cidade.");
-      if (q) onSearch({ q });
+      if (q) onSearch({ q, where });
     } finally {
       setLocating(false);
     }
@@ -66,7 +70,8 @@ export function SearchBar({ q, where, onSearch, onArrival }: Props) {
             placeholder="Encontre uma ONG"
             className="min-w-0 flex-1 bg-transparent px-5 py-3 outline-none placeholder:text-muted"
           />
-          <label className="flex min-w-0 flex-1 items-center gap-2 px-5">
+          {/* data-clarity-mask: some da gravação de visitas o que revela onde a pessoa está. */}
+          <label data-clarity-mask="true" className="flex min-w-0 flex-1 items-center gap-2 px-5">
             <PinIcon className="size-5 text-muted" />
             <input
               name="where"

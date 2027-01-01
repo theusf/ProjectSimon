@@ -36,7 +36,7 @@ export function OngList({ ongs, current, onOpen }: Props) {
                 <b className="font-semibold">{ong.name}</b>
                 <span className="block text-muted text-sm">
                   {[ong.district, ong.city].filter(Boolean).join(", ")}
-                  {ong.km !== null && ` · ${formatKm(ong.km)}`}
+                  {ong.km !== null && <span data-clarity-mask="true"> · {formatKm(ong.km)}</span>}
                 </span>
               </span>
             </a>

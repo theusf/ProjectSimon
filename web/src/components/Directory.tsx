@@ -1,7 +1,8 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { Near } from "@/lib/location";
 import type { PublicOng } from "@/lib/ongs";
 import { searchOngs } from "@/lib/search";
 import { NearIcon } from "./Icons";
@@ -27,22 +28,22 @@ function navigate(params: Params) {
   window.history.pushState(null, "", `${window.location.pathname}?${queryOf(params)}`);
 }
 
-// Ao abrir o site: não desfaz uma busca nem fecha uma ONG aberta enquanto a permissão era pedida.
-function arrive(near: Params) {
-  const params = Object.fromEntries(new URLSearchParams(window.location.search));
-  if (["q", "where", "lat", "ong"].some((key) => params[key])) return;
-  window.history.replaceState(null, "", `?${queryOf(near)}`);
-}
+// Ao abrir o site: não mexe na busca nem na ONG que a pessoa abriu enquanto a permissão era pedida.
+const isIdle = () => {
+  const params = new URLSearchParams(window.location.search);
+  return !["q", "where", "ong"].some((key) => params.get(key));
+};
 
 export function Directory(props: Props) {
   return <DirectoryView {...props} params={Object.fromEntries(useSearchParams())} />;
 }
 
 export function DirectoryView({ ongs, title, intro, locate, params }: Props & { params: Params }) {
-  const { q = "", where = "", lat, lng, ong: selected } = params;
-  const arriving = locate && !q && !where && !lat && !selected;
-  const point = { lat: Number(lat), lng: Number(lng) };
-  const near = lat && lng && Number.isFinite(point.lat + point.lng) ? point : undefined;
+  const { q = "", where = "", ong: selected } = params;
+  // Fica só na memória da página: no endereço, iria junto em links e nas estatísticas.
+  const [here, setHere] = useState<Near>();
+  const arriving = locate && !q && !where && !here && !selected;
+  const near = here && !where ? { lat: Number(here.lat), lng: Number(here.lng) } : undefined;
   const nearby = searchOngs(ongs, q, where, near);
   const far = near && nearby.length === 0;
   const results = far ? searchOngs(ongs, q, where) : nearby;
@@ -71,8 +72,11 @@ export function DirectoryView({ ongs, title, intro, locate, params }: Props & { 
           key={where}
           q={q}
           where={where}
-          onSearch={navigate}
-          onArrival={arriving ? arrive : undefined}
+          onSearch={(search, found) => {
+            if (found) setHere(found);
+            navigate(search);
+          }}
+          onArrival={arriving ? (found) => isIdle() && setHere(found) : undefined}
         />
       </div>
       {!current && (
@@ -98,7 +102,6 @@ export function DirectoryView({ ongs, title, intro, locate, params }: Props & { 
                     {!near && (intro && results.length === ongs.length ? intro : count)}
                   </p>
                 </div>
-                {/* Sem lat e lng: o link não pode levar a localização de quem compartilha. */}
                 <ShareButton title="esta busca" path={`?${queryOf({ q, where })}`} />
               </div>
               <OngList

@@ -26,7 +26,14 @@ export function Overview({ slug, distance, since }: Props) {
   return (
     <div className="flex flex-wrap gap-x-10 gap-y-4">
       {distance && (
-        <Chart icon={<PinIcon className={icon} />} title="Distância" slug={slug} data={distance} />
+        <div data-clarity-mask="true" className="min-w-0 flex-1 basis-60">
+          <Chart
+            icon={<PinIcon className={icon} />}
+            title="Distância"
+            slug={slug}
+            data={distance}
+          />
+        </div>
       )}
       {since && (
         <Chart

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { TextPage } from "@/components/TextPage";
+import { clarityId } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacidade",
@@ -22,10 +23,8 @@ export default function Privacy() {
       <h2>Localização</h2>
       <p>
         O navegador pede sua permissão na primeira visita e ao buscar “Perto de mim”. A distância é
-        calculada no seu aparelho, e não armazenamos sua localização. Ela aparece de forma
-        arredondada no endereço da página: se você copiar esse endereço do navegador e o enviar a
-        alguém, a pessoa poderá ver a sua região. Os botões de compartilhar removem essa informação
-        do link.
+        calculada no seu aparelho, e não armazenamos sua localização: ela some ao fechar ou
+        recarregar a página e não aparece no endereço dela.
       </p>
       <p>
         Para exibir seu endereço aproximado na busca, o navegador envia a localização arredondada ao
@@ -53,10 +52,32 @@ export default function Privacy() {
       <p>
         Para medir as visitas, usamos o Cloudflare Web Analytics, que não utiliza cookies. Ele
         recebe dados como a página visitada, o site de origem, o país, o navegador e o tipo de
-        aparelho. Temos acesso apenas aos totais, e a Cloudflare informa que não registra a parte do
-        endereço que contém a localização arredondada. Se preferir não ser contado,{" "}
+        aparelho. Temos acesso apenas aos totais.
+      </p>
+      {clarityId && (
+        <>
+          <p>
+            Para entender como o site é usado e melhorá-lo, usamos o Microsoft Clarity, que registra
+            as páginas visitadas, os toques, os cliques e a rolagem e permite rever a visita. Ele é
+            usado sem cookies. O que você digita nos campos, as distâncias e o nome do lugar onde
+            você está ficam ocultos na gravação, mas o endereço da página, que inclui o texto
+            buscado, é registrado. As gravações não identificam você pelo nome e, em geral, ficam
+            guardadas por 30 dias; algumas, por até 9 meses.
+          </p>
+          <p>
+            A Microsoft recebe esses dados, inclusive o endereço IP, e também pode usá-los para os
+            próprios fins, como publicidade, conforme a{" "}
+            <a href="https://www.microsoft.com/pt-br/privacy/privacystatement" rel="noopener">
+              Política de Privacidade da Microsoft
+            </a>
+            .
+          </p>
+        </>
+      )}
+      <p>
+        Se preferir ficar fora das estatísticas{clarityId && " e das gravações"},{" "}
         <a href="/?contar=nao" rel="nofollow">
-          desative o contador neste navegador
+          desative-as neste navegador
         </a>
         : essa escolha fica registrada só no seu aparelho.
       </p>
