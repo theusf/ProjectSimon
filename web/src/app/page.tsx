@@ -53,7 +53,7 @@ export default async function Home() {
       </p>
       <section className="mt-8 border-t pt-8">
         <div className="mb-4 flex items-baseline justify-between gap-4">
-          <h2 className="typography--h4">Blog do Padrinho</h2>
+          <h2 className="font-brand text-4xl">BLOG</h2>
           <Link href="/blog" className="link link--accent">
             Ver todos
           </Link>

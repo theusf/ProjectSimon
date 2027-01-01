@@ -19,7 +19,7 @@ async function load(params: Props["params"]) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category, title, description } = await load(params);
   return {
-    title: `${title}: artigos do blog`,
+    title: `${title} | Blog`,
     description,
     alternates: { canonical: categoryPath(category) },
   };

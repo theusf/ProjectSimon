@@ -16,7 +16,8 @@ export function LagoonCats() {
         Há gatos no parque há mais de 30 anos, e parte deles foi abandonada pelos antigos donos. A
         ONG já chegou a cuidar de mais de 550 ao mesmo tempo. Muitos foram adotados.
       </p>
-      <h2>O que a ONG faz?</h2>
+      <h2>Qual é a ONG de animais do Taquaral?</h2>
+      <p>É a Gatos da Lagoa Taquaral, que cuida dos gatos do parque. O que ela faz:</p>
       <ul>
         <li>Mantém 18 pontos de comida e água no Parque Portugal.</li>
         <li>Castra os gatos. Os ariscos voltam para o parque, onde já sabem viver.</li>
@@ -25,7 +26,7 @@ export function LagoonCats() {
         </li>
       </ul>
       <p>São mais de 40 voluntários, e tudo é pago com doações, tampinhas e venda de artesanato.</p>
-      <h2>Como ajudar os gatos da Lagoa?</h2>
+      <h2>Quais são as formas de ajudar?</h2>
       <ul>
         <li>
           <b>Pix:</b> a chave é o CNPJ da ONG, 21.657.568/0001-50. O dinheiro vai direto para ela.

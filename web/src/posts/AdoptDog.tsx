@@ -8,7 +8,7 @@ export function AdoptDog() {
         O caminho mais fácil é ir a uma feira de adoção. Em Campinas há feira quase todo sábado, e
         você conhece os cachorros antes de decidir.
       </p>
-      <h2>Onde há feira de adoção?</h2>
+      <h2>Onde há feira de adoção em Campinas?</h2>
       <ul>
         <li>
           <PostLink href="/ongs/gaar-campinas">GAAR</PostLink>: sábados, das 9h30 às 12h, na Petcamp
@@ -29,12 +29,12 @@ export function AdoptDog() {
         </li>
       </ul>
       <p>Datas mudam em feriados e dias de chuva. Confirme no Instagram da ONG antes de sair.</p>
-      <h2>O que levar?</h2>
+      <h2>O que levar para adotar um cachorro?</h2>
       <p>
         Documento com foto, CPF, comprovante de residência e uma coleira com guia. Quase sempre há
         um formulário, uma conversa e um termo para assinar.
       </p>
-      <h2>Quanto custa adotar?</h2>
+      <h2>Quanto custa adotar um cachorro?</h2>
       <p>
         O GAAR pede R$ 100 e aceita adotantes a partir de 18 anos. A AAAC pede R$ 50 e idade acima
         de 21. O valor ajuda a cuidar dos próximos animais. Nas outras, pergunte antes. Prefere um
