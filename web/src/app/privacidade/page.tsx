@@ -12,7 +12,7 @@ export default function Privacy() {
   return (
     <TextPage
       title="Privacidade"
-      updated="31 de dezembro de 2026"
+      updated="1º de janeiro de 2027"
       contact="Para exercer seus direitos ou tirar dúvidas sobre seus dados"
     >
       <p>
@@ -36,7 +36,8 @@ export default function Privacy() {
       <h2>Cookies e dados no seu aparelho</h2>
       <p>
         O navegador registra apenas que a permissão de localização já foi solicitada, para não
-        repetir o pedido. O único cookie próprio do Padrinho mantém a ONG conectada à conta dela.
+        repetir o pedido, e a sua escolha de não ser contado nas estatísticas, se você a fizer. O
+        único cookie próprio do Padrinho mantém a ONG conectada à conta dela.
       </p>
       <h2>Hospedagem e estatísticas de visitas</h2>
       <p>
@@ -53,7 +54,11 @@ export default function Privacy() {
         Para medir as visitas, usamos o Cloudflare Web Analytics, que não utiliza cookies. Ele
         recebe dados como a página visitada, o site de origem, o país, o navegador e o tipo de
         aparelho. Temos acesso apenas aos totais, e a Cloudflare informa que não registra a parte do
-        endereço que contém a localização arredondada.
+        endereço que contém a localização arredondada. Se preferir não ser contado,{" "}
+        <a href="/?contar=nao" rel="nofollow">
+          desative o contador neste navegador
+        </a>
+        : essa escolha fica registrada só no seu aparelho.
       </p>
       <h2>Conteúdo e links de outros sites</h2>
       <p>
