@@ -1,6 +1,6 @@
 export type Near = { lat: string; lng: string };
 
-// ~100 m de precisão: suficiente para a busca e expõe menos a localização se o link for compartilhado.
+// ~100 m de precisão: suficiente para a busca e para o nome do lugar (place.ts).
 const round = ({ coords }: GeolocationPosition): Near => ({
   lat: coords.latitude.toFixed(3),
   lng: coords.longitude.toFixed(3),

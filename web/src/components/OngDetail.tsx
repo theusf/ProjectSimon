@@ -95,7 +95,11 @@ export function OngDetail({ ong, peers, km, heading: Heading = "h2" }: Props) {
         </div>
         <div className="flex flex-wrap gap-2">
           <Tag>{[district, city].filter(Boolean).join(", ")}</Tag>
-          {km != null && <Tag>{formatKm(km)} de você</Tag>}
+          {km != null && (
+            <span data-clarity-mask="true">
+              <Tag>{formatKm(km)} de você</Tag>
+            </span>
+          )}
           {ong.since && <Tag>Desde {ong.since}</Tag>}
         </div>
         {ong.description && <Description text={ong.description} />}

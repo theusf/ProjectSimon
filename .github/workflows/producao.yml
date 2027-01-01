@@ -32,6 +32,8 @@ jobs:
       CONTACT_EMAIL: contato@padrinhopet.com.br
       # Contador de visitas (Cloudflare Web Analytics). Não é segredo: aparece no HTML do site.
       NEXT_PUBLIC_ANALYTICS_TOKEN: 8e2130929744405dbeb6d645fb14937b
+      # Project ID do Microsoft Clarity (gravação de visitas e mapa de calor). Também não é segredo.
+      NEXT_PUBLIC_CLARITY_ID: ""
     steps:
       - uses: actions/checkout@v7
         with:
